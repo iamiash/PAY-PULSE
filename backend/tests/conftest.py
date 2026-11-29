@@ -1,0 +1,46 @@
+import os
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+DB_PATH = ROOT / "test_paypulse.db"
+os.environ.update(
+    ENVIRONMENT="test", DATABASE_URL=f"sqlite:///{DB_PATH}", SECRET_KEY="test-secret-key-that-is-long-enough-0123456789",
+    ENCRYPTION_KEY="", SUPER_ADMIN_PASSWORD="Adm1n!Secure#2026", SUPER_ADMIN_EMAIL="root@paypulse.app", SUPER_ADMIN_USER_ID="ADM-TEST01", SCHEDULER_ENABLED="false",
+)
+if DB_PATH.exists():
+    DB_PATH.unlink()
+
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.main import app  # noqa: E402
+
+USER_PW = "Str0ng!Pass2026"
+
+
+@pytest.fixture(scope="session")
+def client():
+    with TestClient(app) as c:
+        yield c
+    if DB_PATH.exists():
+        DB_PATH.unlink()
+
+
+@pytest.fixture(scope="session")
+def user(client):
+    r = client.post("/api/v1/auth/register", json={"full_name": "Test User", "email": "user@example.com", "password": USER_PW, "confirm_password": USER_PW, "accept_terms": True})
+    assert r.status_code == 201, r.text
+    data = r.json()
+    r = client.post("/api/v1/auth/login", json={"identifier": data["user_id"], "password": USER_PW})
+    assert r.status_code == 200, r.text
+    tok = r.json()
+    return {"user_id": data["user_id"], "email": "user@example.com", "headers": {"Authorization": f"Bearer {tok['access_token']}"}, "refresh": tok.get("refresh_token"), "tokens": tok}
+
+
+@pytest.fixture(scope="session")
+def admin(client):
+    r = client.post("/api/v1/auth/admin/login", json={"identifier": "ADM-TEST01", "password": "Adm1n!Secure#2026"})
+    assert r.status_code == 200, r.text
+    return {"headers": {"Authorization": f"Bearer {r.json()['access_token']}"}, "tokens": r.json()}

@@ -1,0 +1,76 @@
+from tests.conftest import USER_PW
+
+
+def test_public_settings_no_auth(client):
+    r = client.get("/api/v1/public/settings")
+    assert r.status_code == 200
+    assert r.json()["platform.default_currency"] == "BDT"
+
+
+def test_register_rejects_weak_password(client):
+    r = client.post("/api/v1/auth/register", json={"full_name": "Weak", "email": "weak@example.com", "password": "password", "confirm_password": "password", "accept_terms": True})
+    assert r.status_code == 422
+    assert r.json()["error"]["code"] == "validation_error"
+
+
+def test_register_duplicate_email_conflict(client, user):
+    r = client.post("/api/v1/auth/register", json={"full_name": "Dup", "email": user["email"], "password": USER_PW, "confirm_password": USER_PW, "accept_terms": True})
+    assert r.status_code in (409, 422)
+
+
+def test_login_by_email_and_user_id(client, user):
+    for ident in (user["email"], user["user_id"], user["user_id"].lower()):
+        r = client.post("/api/v1/auth/login", json={"identifier": ident, "password": USER_PW})
+        assert r.status_code == 200, (ident, r.text)
+        assert r.json()["access_token"]
+
+
+def test_login_wrong_password_generic_error(client, user):
+    r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": "nope-Wrong1!"})
+    assert r.status_code == 401
+    body = r.json()["error"]
+    assert "request_id" in body and "Traceback" not in r.text
+
+
+def test_user_cannot_use_admin_login(client, user):
+    r = client.post("/api/v1/auth/admin/login", json={"identifier": user["email"], "password": USER_PW})
+    assert r.status_code in (401, 403)
+
+
+def test_refresh_rotates_and_detects_reuse(client, user):
+    refresh = user["refresh"]
+    r1 = client.post("/api/v1/auth/refresh", json={"refresh_token": refresh})
+    assert r1.status_code == 200, r1.text
+    new_refresh = r1.json()["refresh_token"]
+    assert new_refresh != refresh
+    # replaying the old one must fail (rotation) and revoke the family
+    r2 = client.post("/api/v1/auth/refresh", json={"refresh_token": refresh})
+    assert r2.status_code == 401
+    r3 = client.post("/api/v1/auth/refresh", json={"refresh_token": new_refresh})
+    assert r3.status_code == 401  # family revoked after reuse
+    # re-login for the rest of the suite
+    r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": USER_PW})
+    user["headers"] = {"Authorization": f"Bearer {r.json()['access_token']}"}
+    user["refresh"] = r.json()["refresh_token"]
+
+
+def test_me_requires_token(client):
+    assert client.get("/api/v1/auth/me").status_code == 401
+
+
+def test_sessions_list_and_logout(client, user):
+    r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": USER_PW})
+    h = {"Authorization": f"Bearer {r.json()['access_token']}"}
+    assert client.get("/api/v1/auth/sessions", headers=h).status_code == 200
+    assert client.post("/api/v1/auth/logout", headers=h, json={"refresh_token": r.json()["refresh_token"]}).status_code == 200
+    assert client.get("/api/v1/auth/me", headers=h).status_code == 401
+
+
+def test_password_strength_endpoint(client):
+    r = client.post("/api/v1/auth/password-strength", json={"password": "Tr0ub4dor&3xyz"})
+    assert r.status_code == 200 and "score" in r.json()
+
+
+def test_no_reset_backdoor(client, user):
+    r = client.post("/api/v1/auth/reset-password", json={"token": "RESET-PAYPULSE-2026", "new_password": USER_PW, "confirm_password": USER_PW})
+    assert r.status_code in (400, 401, 404, 422)

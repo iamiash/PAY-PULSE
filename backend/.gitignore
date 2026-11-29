@@ -1,0 +1,15 @@
+.env
+.dev_keys.json
+*.db
+*.db-journal
+__pycache__/
+*.pyc
+.pytest_cache/
+static/uploads/*
+static/outbox/*
+!static/uploads/.gitkeep
+!static/outbox/.gitkeep
+.venv/
+htmlcov/
+.coverage
+.env.dev-keys
