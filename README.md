@@ -4,6 +4,7 @@
 [![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-61dafb?logo=react&logoColor=white)](#tech-stack)
 [![Database](https://img.shields.io/badge/database-SQLite%20%2B%20PostgreSQL%2016-003b57?logo=postgresql&logoColor=white)](#tech-stack)
 [![Tests](https://img.shields.io/badge/backend%20tests-29%2F29%20passing-brightgreen)](#testing)
+[![CI](https://github.com/iamiash/PAY-PULSE/actions/workflows/ci.yml/badge.svg)](https://github.com/iamiash/PAY-PULSE/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 PayPulse is a full-stack, enterprise-grade web application designed to help users track, manage, and audit digital subscriptions, recurring billing cycles, and saved financial instruments in one unified dashboard — with realtime UI updates, per-category budgets, and a full admin operations suite.
