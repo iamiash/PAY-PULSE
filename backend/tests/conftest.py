@@ -24,8 +24,13 @@ USER_PW = "Str0ng!Pass2026"
 def client():
     with TestClient(app) as c:
         yield c
-    if DB_PATH.exists():
-        DB_PATH.unlink()
+    # Windows locks open SQLite files — release handles before deleting.
+    from app.db.database import engine
+    engine.dispose()
+    try:
+        DB_PATH.unlink(missing_ok=True)
+    except PermissionError:
+        pass  # leftover file is removed on the next run
 
 
 @pytest.fixture(scope="session")
