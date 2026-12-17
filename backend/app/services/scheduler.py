@@ -201,7 +201,7 @@ def monthly_digest(db: Session) -> Dict[str, int]:
 
 @_job
 def deliver_scheduled_broadcasts(db: Session) -> Dict[str, int]:
-    from app.api.v1.endpoints.admin import deliver_broadcast
+    from app.api.v1.endpoints.admin.broadcasts import deliver_broadcast
     now = utcnow()
     n = 0
     for b in db.query(Broadcast).filter(Broadcast.sent_at.is_(None), Broadcast.scheduled_for.isnot(None), Broadcast.scheduled_for <= now).all():
