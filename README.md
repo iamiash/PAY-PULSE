@@ -2,7 +2,7 @@
 
 [![Backend](https://img.shields.io/badge/backend-FastAPI%202.0-009688?logo=fastapi&logoColor=white)](#tech-stack)
 [![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-61dafb?logo=react&logoColor=white)](#tech-stack)
-[![Database](https://img.shields.io/badge/database-SQLite-003b57?logo=sqlite&logoColor=white)](#tech-stack)
+[![Database](https://img.shields.io/badge/database-SQLite%20%2B%20PostgreSQL%2016-003b57?logo=postgresql&logoColor=white)](#tech-stack)
 [![Tests](https://img.shields.io/badge/backend%20tests-29%2F29%20passing-brightgreen)](#testing)
 [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
@@ -53,7 +53,7 @@ PayPulse is a full-stack, enterprise-grade web application designed to help user
 |---|---|
 | **Backend** | Python 3.11+, FastAPI, SQLAlchemy ORM, Pydantic v2, ReportLab (PDF), Cryptography (AES Fernet), Bcrypt, PyJWT |
 | **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Axios (with DevTools interceptors), React Router 7 |
-| **Database** | SQLite (`paypulse.db`) with relational integrity constraints and client/server credential masking |
+| **Database** | SQLite (dev default) · PostgreSQL 16 via psycopg (production profile) |
 | **Auth** | Stateless JWT Bearer tokens with protected React routes + admin-gated routes |
 | **Realtime** | WebSocket broadcast (backend) + `useRealtimeRefresh` (frontend) |
 
@@ -65,7 +65,7 @@ PayPulse is a full-stack, enterprise-grade web application designed to help user
 PayPulse/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # 180 REST endpoints + WebSocket hub
+│   │   ├── api/            # 148 REST endpoints + WebSocket hub
 │   │   ├── core/           # config, security, JWT, encryption
 │   │   ├── db/             # models, session, migrations
 │   │   ├── services/       # business logic (reports, budgets, broadcast, seed)
@@ -104,7 +104,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows
 # source .venv/bin/activate     # macOS/Linux
 
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
 # generate fresh secrets + admin password candidates
 python scripts/generate_keys.py
@@ -139,7 +139,7 @@ Secrets live **only** in local `.env` files (git-ignored). Templates are committ
 
 | File | Copy from | Key entries |
 |---|---|---|
-| `backend/.env` | `backend/.env.example` | `SECRET_KEY`, `ENCRYPTION_KEY` (from `generate_keys.py`), `DATABASE_URL=sqlite:///./paypulse.db`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME`, SMTP_* (leave `SMTP_HOST` empty in dev → emails render to `backend/static/outbox/*.html`) |
+| `backend/.env` | `backend/.env.example` | `SECRET_KEY`, `ENCRYPTION_KEY` (from `generate_keys.py`), `DATABASE_URL` (SQLite default; `postgresql+psycopg://user:pass@localhost:5432/paypulse` for PostgreSQL), `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME`, SMTP_* (leave `SMTP_HOST` empty in dev → emails render to `backend/static/outbox/*.html`) |
 | `frontend/.env` | `frontend/.env.example` | `VITE_API_BASE_URL=/api/v1` |
 
 > ⚠️ Never commit `.env`. The repo's `.gitignore` enforces this.
@@ -151,7 +151,7 @@ Secrets live **only** in local `.env` files (git-ignored). Templates are committ
 ```bash
 # backend — 29 tests (auth, subscriptions, wallet, admin)
 cd backend
-pytest
+python -m pytest
 
 # frontend — type safety + production build
 cd frontend
@@ -201,7 +201,7 @@ This repo follows a standard issue-driven flow — no direct commits to `main`:
 - [x] v2.0.0 — audit fixes, realtime refresh, budgets, admin broadcasts, system settings, category taxonomy
 - [ ] v2.1.0 — email/SMS renewal reminders via SMTP, CSV import/export
 - [ ] v2.2.0 — multi-currency support, shared family workspaces
-- [ ] v3.0.0 — PostgreSQL deployment profile, Docker compose stack
+- [ ] v3.0.0 — PostgreSQL deployment profile, GitHub Actions CI/CD, Docker compose stack
 
 ---
 
