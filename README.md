@@ -96,6 +96,7 @@ PayPulse/
 ### Prerequisites
 - Python **3.11+**
 - Node.js **18+** & npm
+- Docker Desktop with Compose (optional — containerized full stack)
 
 ### 1. Backend
 
@@ -131,6 +132,17 @@ npm run dev
 App: **http://localhost:3000**
 
 Log in with the `SUPER_ADMIN_EMAIL` / `SUPER_ADMIN_PASSWORD` from your `backend/.env` to reach the admin dashboard — or register a regular account for the member experience.
+
+### 3. Docker (full stack)
+
+```bash
+docker compose up --build
+```
+
+- App: **http://localhost:3000** · API: **http://localhost:8000** (`/docs`)
+- PostgreSQL 16 runs inside the stack; `DATABASE_URL` is set by the compose file
+- First login: `admin@paypulse.app` / `ChangeMe!Admin2026` (dev defaults — override via env)
+- Stop: `docker compose down` (add `-v` to also drop the database volume)
 
 ---
 

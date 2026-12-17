@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+.env
+.env.dev-keys
+*.db
+static/outbox
+static/uploads
+.pytest_cache
+.mypy_cache
+.ruff_cache
+tests
