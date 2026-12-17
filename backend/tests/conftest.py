@@ -5,8 +5,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 DB_PATH = ROOT / "test_paypulse.db"
+# CI provides TEST_DATABASE_URL (PostgreSQL); local runs use a throwaway SQLite file.
+TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
 os.environ.update(
-    ENVIRONMENT="test", DATABASE_URL=f"sqlite:///{DB_PATH}", SECRET_KEY="test-secret-key-that-is-long-enough-0123456789",
+    ENVIRONMENT="test", DATABASE_URL=TEST_DATABASE_URL or f"sqlite:///{DB_PATH}", SECRET_KEY="test-secret-key-that-is-long-enough-0123456789",
     ENCRYPTION_KEY="", SUPER_ADMIN_PASSWORD="Adm1n!Secure#2026", SUPER_ADMIN_EMAIL="root@paypulse.app", SUPER_ADMIN_USER_ID="ADM-TEST01", SCHEDULER_ENABLED="false",
 )
 if DB_PATH.exists():
