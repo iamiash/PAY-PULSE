@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173"
 
     # ------------------------------------------------------------- database
+    # SQLite by default. Switch to PostgreSQL by setting DATABASE_URL in .env:
+    # DATABASE_URL=postgresql+psycopg://paypulse:paypulse@localhost:5432/paypulse
     DATABASE_URL: str = f"sqlite:///{BASE_DIR / 'paypulse.db'}"
     DB_ECHO: bool = False
 
