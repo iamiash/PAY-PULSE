@@ -72,12 +72,12 @@ def _token_pair(access: str, refresh: str, sess: RefreshSession, user: User, res
     )
 
 
-def _issue_email_token(db: Session, user: User, purpose: EmailTokenPurpose, hours: float, payload: str | None, request: Request) -> str:
+def _issue_email_token(db: Session, user: User, purpose: EmailTokenPurpose, hours: float, payload: str | None, request: Request, raw: str | None = None) -> str:
     # invalidate previous unused tokens of same purpose
     db.query(EmailToken).filter(EmailToken.user_id == user.id, EmailToken.purpose == purpose, EmailToken.used_at.is_(None)).update(
         {"used_at": utcnow()}
     )
-    raw = generate_opaque_token(32)
+    raw = raw or generate_opaque_token(32)
     db.add(
         EmailToken(
             user_id=user.id, token_hash=hash_token(raw), purpose=purpose, payload=payload,
@@ -95,7 +95,7 @@ def _generate_otp() -> str:
 def _consume_email_token(db: Session, raw: str, purpose: EmailTokenPurpose) -> EmailToken:
     tok = db.query(EmailToken).filter(EmailToken.token_hash == hash_token(raw), EmailToken.purpose == purpose).first()
     if not tok or tok.used_at is not None or tok.expires_at <= utcnow():
-        raise AppError("This link is invalid or has expired. Please request a new one.", code="token_expired", status_code=400)
+        raise AppError("This code is invalid or has expired. Please request a new one.", code="token_expired", status_code=400)
     tok.used_at = utcnow()
     return tok
 
@@ -400,14 +400,14 @@ def forgot_password(request: Request, body: ForgotPasswordReq, db: Session = Dep
     if not user or user.account_status in (AccountStatus.BANNED, AccountStatus.DELETED):
         # Accurate response: the client named a specific address, so tell it the truth.
         raise AppError("No account found with that e-mail address.", code="email_not_found", status_code=404)
-    raw = _issue_email_token(db, user, EmailTokenPurpose.PASSWORD_RESET, settings.PASSWORD_RESET_TOKEN_HOURS, None, request)
+    raw = _issue_email_token(db, user, EmailTokenPurpose.PASSWORD_RESET, settings.PASSWORD_RESET_TOKEN_HOURS, None, request, raw=_generate_otp())
     email_service.send_password_reset(user.email, user.full_name, raw)
     auth_service.record_security_event(db, event_type="PASSWORD_RESET_REQUESTED", severity=SecuritySeverity.LOW,
                                        description="Password reset link requested.", user=user, request=request)
     record_audit(db, action="PASSWORD_RESET_REQUESTED", resource_type="USER", actor=user, request=request)
     db.commit()
     minutes = max(1, int(settings.PASSWORD_RESET_TOKEN_HOURS * 60))
-    return Message(message=f"Reset link sent. It expires in {minutes} minutes.")
+    return Message(message=f"Reset code sent. It expires in {minutes} minutes.")
 
 
 @router.post(

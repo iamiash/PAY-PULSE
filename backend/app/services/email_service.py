@@ -32,7 +32,7 @@ class EmailResult:
 def _layout(title: str, preheader: str, body_html: str, cta_label: str | None = None, cta_url: str | None = None) -> str:
     cta = (
         f"""<tr><td align="center" style="padding:28px 0 8px">
-        <a href="{cta_url}" style="display:inline-block;background:linear-gradient(135deg,#6366F1,#8B5CF6);color:#fff;text-decoration:none;
+        <a href="{cta_url}" style="display:inline-block;background:linear-gradient(135deg,#FECB6E,#D9A45B);color:#17130C;text-decoration:none;
         font-weight:700;font-size:15px;padding:14px 32px;border-radius:12px;letter-spacing:.2px">{html.escape(cta_label)}</a></td></tr>"""
         if cta_label and cta_url
         else ""
@@ -43,17 +43,17 @@ def _layout(title: str, preheader: str, body_html: str, cta_label: str | None = 
 <span style="display:none!important;opacity:0;color:transparent;height:0;width:0">{html.escape(preheader)}</span>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0B0F1A;padding:40px 16px">
 <tr><td align="center">
-<table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;width:100%;background:#111827;border:1px solid rgba(139,92,246,.25);border-radius:20px;overflow:hidden">
+<table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;width:100%;background:#111827;border:1px solid rgba(254,203,110,.25);border-radius:20px;overflow:hidden">
 <tr><td style="padding:28px 36px 8px;text-align:center">
-  <div style="font-size:26px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#818CF8,#C084FC);-webkit-background-clip:text;color:#A78BFA">PayPulse</div>
+  <div style="font-size:26px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#FECB6E">PAY-PULSE</div>
   <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B7280;margin-top:2px">Subscription Intelligence</div>
 </td></tr>
-<tr><td style="padding:8px 36px 0"><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.5),transparent)"></div></td></tr>
+<tr><td style="padding:8px 36px 0"><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(254,203,110,.5),transparent)"></div></td></tr>
 <tr><td style="padding:24px 36px 8px;color:#E5E7EB;font-size:15px;line-height:1.65">{body_html}</td></tr>
 {cta}
 <tr><td style="padding:20px 36px 32px;color:#6B7280;font-size:12px;line-height:1.6;text-align:center">
   This message was sent by PayPulse. If you did not expect it, you can safely ignore it.<br>
-  © {datetime.now().year} PayPulse · <a href="{settings.FRONTEND_URL}" style="color:#818CF8;text-decoration:none">{settings.FRONTEND_URL}</a>
+  © {datetime.now().year} PayPulse · <a href="{settings.FRONTEND_URL}" style="color:#FECB6E;text-decoration:none">{settings.FRONTEND_URL}</a>
 </td></tr>
 </table></td></tr></table></body></html>"""
 
@@ -164,10 +164,10 @@ class EmailService:
 <div style="margin:18px 0;padding:18px;border-radius:14px;background:#0B0F1A;text-align:center;font-family:Menlo,Consolas,monospace;font-size:24px;font-weight:800;color:#A5B4FC;letter-spacing:3px">{public_id}</div>"""
         return self._send(to, "Your PayPulse User ID", _layout("User ID", public_id, body, "Sign in", f"{settings.FRONTEND_URL}/login"))
 
-    def send_password_reset(self, to: str, full_name: str, token: str) -> EmailResult:
-        url = f"{settings.FRONTEND_URL}/reset-password?token={token}"
-        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Reset your password</h2><p>Hi {html.escape(full_name)}, we received a request to reset your password. This link expires in {int(settings.PASSWORD_RESET_TOKEN_HOURS * 60)} minutes.</p><p>If you didn't request this, ignore this e-mail — your password won't change.</p>"
-        return self._send(to, "Reset your PayPulse password", _layout("Reset password", "Password reset link", body, "Choose a new password", url))
+    def send_password_reset(self, to: str, full_name: str, code: str) -> EmailResult:
+        minutes = int(settings.PASSWORD_RESET_TOKEN_HOURS * 60)
+        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Reset your password</h2><p>Hi {html.escape(full_name)}, we received a request to reset your password. Enter this code on the reset page:</p><p style='text-align:center;margin:20px 0'><span style='display:inline-block;background:#1F1A10;border:1px dashed rgba(254,203,110,.65);color:#FECB6E;font-size:34px;font-weight:800;letter-spacing:8px;padding:14px 24px;border-radius:14px;font-family:ui-monospace,Menlo,Consolas,monospace'>{html.escape(code)}</span></p><p style='text-align:center;color:#9CA3AF;font-size:13px'>It expires in {minutes} minutes.</p><p>If you didn't request this, ignore this e-mail - your password won't change.</p>"
+        return self._send(to, "Reset your PAY-PULSE password", _layout("Reset password", "Password reset code", body, "Open reset page", f"{settings.FRONTEND_URL}/reset-password"))
 
     def send_password_changed(self, to: str, full_name: str, ip: str | None) -> EmailResult:
         body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Password changed</h2><p>Hi {html.escape(full_name)}, your password was just changed{(' from IP ' + html.escape(ip)) if ip else ''}. If this wasn't you, reset it immediately and contact support.</p>"
