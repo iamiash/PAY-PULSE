@@ -1,6 +1,6 @@
 # 17. Software Requirements Specification (SRS) Summary
 
-This document binds the functional, technical, and operational requirements of PayPulse into a single architectural specification.
+This document binds the functional, technical, and operational requirements of PAY-PULSE into a single architectural specification.
 
 ### Key Architectural Boundaries
 1. **Frontend Architecture**: React 18, TypeScript, Vite, Tailwind CSS, Axios client interceptors, Context API state management (`AuthContext`, `ToastContext`, `NotificationContext`).

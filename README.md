@@ -1,4 +1,4 @@
-# PayPulse — Smart Subscription Tracker & Management Platform
+# PAY-PULSE — Smart Subscription Tracker & Management Platform
 
 [![Backend](https://img.shields.io/badge/backend-FastAPI%202.0-009688?logo=fastapi&logoColor=white)](#tech-stack)
 [![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-61dafb?logo=react&logoColor=white)](#tech-stack)
@@ -7,7 +7,7 @@
 [![CI](https://github.com/iamiash/PAY-PULSE/actions/workflows/ci.yml/badge.svg)](https://github.com/iamiash/PAY-PULSE/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
-PayPulse is a full-stack, enterprise-grade web application designed to help users track, manage, and audit digital subscriptions, recurring billing cycles, and saved financial instruments in one unified dashboard — with realtime UI updates, per-category budgets, and a full admin operations suite.
+PAY-PULSE is a full-stack, enterprise-grade web application designed to help users track, manage, and audit digital subscriptions, recurring billing cycles, and saved financial instruments in one unified dashboard — with realtime UI updates, per-category budgets, and a full admin operations suite.
 
 ---
 
@@ -63,7 +63,7 @@ PayPulse is a full-stack, enterprise-grade web application designed to help user
 ## Project Structure
 
 ```
-PayPulse/
+PAY-PULSE/
 ├── backend/
 │   ├── app/
 │   │   ├── api/            # 148 REST endpoints + WebSocket hub

@@ -2,7 +2,7 @@ import { api } from './client';
 import { WalletBank, WalletCard, WalletMobile } from '../types';
 
 /**
- * PayPulse wallet API adapter.
+ * PAY-PULSE wallet API adapter.
  *
  * This file intentionally normalizes both the preserved old frontend shape and the
  * FastAPI backend v2 shape so old pages/components keep working without losing

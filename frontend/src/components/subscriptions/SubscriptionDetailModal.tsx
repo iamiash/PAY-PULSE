@@ -54,7 +54,7 @@ export const SubscriptionDetailModal: React.FC<Props> = ({ subscription, onClose
             {getStatusBadge(subscription.status)}
           </div>
           <h2 className="text-2xl font-black text-white pt-1">{subscription.name}</h2>
-          <p className="text-xs text-[#B8B8AC] font-semibold">{subscription.plan_type || 'Standard Plan'} • Provider: {subscription.provider || 'PayPulse Partner'}</p>
+          <p className="text-xs text-[#B8B8AC] font-semibold">{subscription.plan_type || 'Standard Plan'} • Provider: {subscription.provider || 'PAY-PULSE Partner'}</p>
         </div>
 
         {/* Glossy Metrics Row */}

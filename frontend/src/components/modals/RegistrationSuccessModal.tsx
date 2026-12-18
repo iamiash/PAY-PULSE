@@ -76,7 +76,7 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
           ✓ Account Created Successfully!
         </h2>
         <p className="text-[11px] text-[#B8B8AC] mt-1 leading-relaxed">
-          Your permanent PayPulse User ID has been generated.
+          Your permanent PAY-PULSE User ID has been generated.
         </p>
 
         <div className="my-4 p-3.5 rounded-xl bg-[#141620]/90 border border-[#FECB6E]/30 relative">

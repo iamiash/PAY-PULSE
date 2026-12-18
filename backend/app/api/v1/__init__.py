@@ -1,1 +1,1 @@
-"""PayPulse backend."""
+"""PAY-PULSE backend."""

@@ -1,6 +1,6 @@
-# PayPulse — Technical & System Documentation Index
+# PAY-PULSE — Technical & System Documentation Index
 
-Welcome to the production documentation index for PayPulse: Smart Subscription Tracker and Management Platform.
+Welcome to the production documentation index for PAY-PULSE: Smart Subscription Tracker and Management Platform.
 
 ## 1. Project Idea & Business Analysis
 * [01-project-overview.md](01-project-overview.md) — System Vision, Architecture & Objectives

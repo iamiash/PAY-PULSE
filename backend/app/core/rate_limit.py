@@ -1,5 +1,5 @@
 """
-Enterprise rate limiting for PayPulse.
+Enterprise rate limiting for PAY-PULSE.
 
 WHY THIS FILE WAS REWRITTEN
 ---------------------------

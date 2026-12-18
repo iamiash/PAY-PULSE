@@ -1,6 +1,6 @@
 # 03. Stakeholder Analysis
 
-PayPulse serves primary end-users while adhering to software engineering evaluation standards.
+PAY-PULSE serves primary end-users while adhering to software engineering evaluation standards.
 
 ### Stakeholder Matrix
 * **Primary End-Users (Professionals & Students)**: Require a secure, rapid dashboard to monitor multi-channel digital expenses, receive 7-day renewal warnings, and store financial cards/accounts with zero security exposure.

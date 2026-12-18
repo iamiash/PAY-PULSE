@@ -35,7 +35,7 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `PayPulse_Report.pdf`);
+      link.setAttribute('download', `PAY-PULSE_Report.pdf`);
       document.body.appendChild(link);
       link.click();
       link.remove();

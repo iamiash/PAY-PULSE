@@ -186,7 +186,7 @@ export const Register: React.FC = () => {
           <div className="mb-4 text-center">
             <Link to="/" className="mx-auto mb-3 inline-flex items-center gap-2 rounded-2xl border border-[#FECB6E]/25 bg-white/[.035] px-3 py-2 text-xs font-black text-[#FECB6E] hover:text-white">PAYPULSE</Link>
             <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#38BDF8]">Create Account</h1>
-            <p className="mt-1 text-[11px] font-semibold text-slate-400">Generate your PayPulse User ID and start securely.</p>
+            <p className="mt-1 text-[11px] font-semibold text-slate-400">Generate your PAY-PULSE User ID and start securely.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -212,7 +212,7 @@ export const Register: React.FC = () => {
               <div className="mt-3 space-y-2"><div className="flex justify-between text-[10px] font-bold"><span className="text-slate-400">Password Strength</span><span className="text-white">{passwordStrength.label}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className={`h-full transition-all duration-300 ${passwordStrength.color}`} style={{ width: `${passwordStrength.score}%` }} /></div><div className="grid gap-1 sm:grid-cols-2">{ruleResults.map((rule) => <span key={rule.label} className={`flex items-center gap-1.5 text-[10px] font-semibold ${rule.ok ? 'text-emerald-300' : 'text-[#B8B8AC]'}`}><CheckCircle2 className="h-3 w-3" /> {rule.label}</span>)}<span className={`flex items-center gap-1.5 text-[10px] font-semibold ${passwordsMatch ? 'text-emerald-300' : 'text-[#B8B8AC]'}`}><CheckCircle2 className="h-3 w-3" /> {confirmPassword ? (passwordsMatch ? 'Password matched' : 'Password does not match') : 'Confirm password'}</span></div></div>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[.025] p-2.5 text-[11px] text-slate-300"><input type="checkbox" checked={agreeTerms} onChange={(e) => setAgreeTerms(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]" /><span>I agree to the <span className="font-bold text-[#FECB6E] underline">PayPulse Terms & Privacy Policy</span>. This creates a normal user account only.</span></label>
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[.025] p-2.5 text-[11px] text-slate-300"><input type="checkbox" checked={agreeTerms} onChange={(e) => setAgreeTerms(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]" /><span>I agree to the <span className="font-bold text-[#FECB6E] underline">PAY-PULSE Terms & Privacy Policy</span>. This creates a normal user account only.</span></label>
 
             <button type="submit" disabled={isSubmitting || !isFormValid} className="pp-premium-submit pp-shuffle-hover w-full !min-h-[2.6rem] !rounded-2xl !text-[12px]">
               {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing up...</> : <><Sparkles className="h-4 w-4" /> Sign Up</>}

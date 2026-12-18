@@ -52,7 +52,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
   const navigate = useNavigate();
   const [showSignoutConfirm, setShowSignoutConfirm] = useState(false);
 
-  const adminName = user?.full_name || 'PayPulse Admin';
+  const adminName = user?.full_name || 'PAY-PULSE Admin';
   const adminId = user?.user_id || user?.email || 'ADM-ROOT';
   const roleLabel = String(user?.role || 'ADMIN').replace('_', ' ');
 
@@ -117,7 +117,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
         className={`fixed bottom-0 left-0 top-0 z-40 flex flex-col justify-between border-r border-[#FECB6E]/25 bg-[#171B25] shadow-[4px_0_28px_rgba(0,0,0,0.58)] transition-all duration-300 ${
           isExpanded ? 'w-52' : 'w-12'
         }`}
-        aria-label="PayPulse admin navigation"
+        aria-label="PAY-PULSE admin navigation"
       >
         <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
           <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-[#FECB6E]/20 bg-[#171B25] px-2.5">
@@ -128,7 +128,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
               {isExpanded && (
                 <div className="min-w-0">
                   <span className="block truncate bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E] bg-clip-text text-xs font-black text-transparent">
-                    PayPulse Admin
+                    PAY-PULSE Admin
                   </span>
                   <span className="block -mt-0.5 truncate text-[8px] font-black uppercase tracking-[0.18em] text-[#FECB6E]/65">
                     Control Center

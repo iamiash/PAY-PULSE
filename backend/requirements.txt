@@ -1,5 +1,5 @@
 # ============================================================================
-# PayPulse backend - runtime dependencies
+# PAY-PULSE backend - runtime dependencies
 #
 # PINNING POLICY
 # --------------

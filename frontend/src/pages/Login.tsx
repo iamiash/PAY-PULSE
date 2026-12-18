@@ -149,7 +149,7 @@ export const Login: React.FC = () => {
               <LockKeyhole className="h-6 w-6" />
             </div>
             <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#CBA378]">Welcome back</h1>
-            <p className="mt-1 text-[11px] font-semibold text-[#B8B8AC]">Secure access to your PayPulse workspace</p>
+            <p className="mt-1 text-[11px] font-semibold text-[#B8B8AC]">Secure access to your PAY-PULSE workspace</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3.5">

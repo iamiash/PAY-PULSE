@@ -38,7 +38,7 @@ export const Landing: React.FC = () => {
               P
             </div>
             <span className="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#EFE6D6]">
-              PayPulse
+              PAY-PULSE
             </span>
           </Link>
 
@@ -175,7 +175,7 @@ export const Landing: React.FC = () => {
       <section id="how-it-works" className="py-16 px-4 max-w-5xl mx-auto w-full">
         <div className="text-center space-y-1 mb-12">
           <p className="text-[10px] font-bold text-[#FECB6E] uppercase tracking-widest">Simple Workflow</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#EFE6D6]">How PayPulse Works</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#EFE6D6]">How PAY-PULSE Works</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative">
@@ -232,7 +232,7 @@ export const Landing: React.FC = () => {
               <div className="w-6 h-6 rounded-lg bg-[#FECB6E] text-[#171E25] font-black flex items-center justify-center text-xs">
                 P
               </div>
-              <span className="font-bold text-sm text-[#FFD89B]">PayPulse</span>
+              <span className="font-bold text-sm text-[#FFD89B]">PAY-PULSE</span>
             </div>
             <p className="text-[11px] text-[#B8B8AC]">
               Smart Subscription Tracker and Financial Outgoing Management Platform.
@@ -268,7 +268,7 @@ export const Landing: React.FC = () => {
         </div>
 
         <div className="max-w-6xl mx-auto pt-8 mt-8 border-t border-[#CBA378]/10 text-center text-[11px] text-[#B8B8AC] flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>© {new Date().getFullYear()} PayPulse Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} PAY-PULSE Inc. All rights reserved.</p>
           <div className="flex items-center gap-2 text-[10px]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
             <span>Encrypted Data Storage</span>
@@ -289,9 +289,9 @@ export const Landing: React.FC = () => {
 
             {activeModal === 'about' && (
               <div className="space-y-2 text-left">
-                <h3 className="text-base font-bold text-[#FFD89B]">About PayPulse</h3>
+                <h3 className="text-base font-bold text-[#FFD89B]">About PAY-PULSE</h3>
                 <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                  PayPulse empowers individuals and organizations to regain control over recurring digital subscriptions. By consolidating billing cycles, tracking encrypted payment sources, and generating smart savings recommendations, PayPulse turns subscription clutter into structured financial clarity.
+                  PAY-PULSE empowers individuals and organizations to regain control over recurring digital subscriptions. By consolidating billing cycles, tracking encrypted payment sources, and generating smart savings recommendations, PAY-PULSE turns subscription clutter into structured financial clarity.
                 </p>
               </div>
             )}
@@ -302,7 +302,7 @@ export const Landing: React.FC = () => {
                   <Lock className="w-4 h-4 text-[#10B981]" /> Privacy Policy
                 </h3>
                 <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                  Your privacy is paramount. PayPulse encrypts sensitive payment account references using Fernet symmetric encryption and bcrypt password hashing. We do not sell or expose user financial data to third parties.
+                  Your privacy is paramount. PAY-PULSE encrypts sensitive payment account references using Fernet symmetric encryption and bcrypt password hashing. We do not sell or expose user financial data to third parties.
                 </p>
               </div>
             )}
@@ -313,7 +313,7 @@ export const Landing: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4 text-[#38BDF8]" /> Terms of Service
                 </h3>
                 <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                  By using PayPulse, you agree to maintain accurate account details. All tracking tools and analytics outputs are provided for informational subscription management purposes.
+                  By using PAY-PULSE, you agree to maintain accurate account details. All tracking tools and analytics outputs are provided for informational subscription management purposes.
                 </p>
               </div>
             )}

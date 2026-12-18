@@ -20,10 +20,10 @@ from app.services.seed_service import run_seed
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Create or repair PayPulse local super admin")
+    parser = argparse.ArgumentParser(description="Create or repair PAY-PULSE local super admin")
     parser.add_argument("--user-id", default=settings.SUPER_ADMIN_USER_ID or "ADM-ROOT01")
     parser.add_argument("--email", default=settings.SUPER_ADMIN_EMAIL or "admin@paypulse.app")
-    parser.add_argument("--name", default=settings.SUPER_ADMIN_NAME or "PayPulse Super Admin")
+    parser.add_argument("--name", default=settings.SUPER_ADMIN_NAME or "PAY-PULSE Super Admin")
     parser.add_argument("--password", default=settings.SUPER_ADMIN_PASSWORD or "PayPulse@Admin2026")
     args = parser.parse_args()
 

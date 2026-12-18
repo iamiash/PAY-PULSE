@@ -28,7 +28,7 @@ export const VerifyEmail: React.FC = () => {
         .verifyEmail(token, newEmail || undefined)
         .then((res) => {
           setStatus('success');
-          setMessage(res.data.message || 'Your PayPulse account is now verified.');
+          setMessage(res.data.message || 'Your PAY-PULSE account is now verified.');
         })
         .catch((err) => {
           const detail = getApiErrorMessage(err, '');
@@ -58,7 +58,7 @@ export const VerifyEmail: React.FC = () => {
     try {
       const res = await authApi.verifyEmailByCode(email.trim().toLowerCase(), code.trim());
       setStatus('success');
-      setMessage(res.data.message || 'Your PayPulse account is now verified.');
+      setMessage(res.data.message || 'Your PAY-PULSE account is now verified.');
     } catch (err) {
       setStatus('invalid');
       setMessage(getApiErrorMessage(err, 'This verification code is invalid or has expired.'));

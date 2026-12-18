@@ -59,9 +59,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const isExpanded = externalExpanded !== undefined ? externalExpanded : internalExpanded;
 
-  const displayName = user?.full_name || 'PayPulse User';
+  const displayName = user?.full_name || 'PAY-PULSE User';
   const displayId = user?.user_id || user?.email || 'PP-USER';
-  const profileTitle = user ? `${displayName} (${user.email || user.user_id || 'PayPulse'})` : 'Profile';
+  const profileTitle = user ? `${displayName} (${user.email || user.user_id || 'PAY-PULSE'})` : 'Profile';
 
   const primaryNavItems: NavItem[] = useMemo(
     () => [
@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         className={`fixed left-0 top-0 z-40 flex h-screen flex-col justify-between border-r border-[#CBA378]/25 bg-[#211F1F]/95 shadow-[6px_0_28px_rgba(0,0,0,0.58)] backdrop-blur-2xl transition-all duration-300 ${
           isExpanded ? 'w-52' : 'w-12'
         }`}
-        aria-label="PayPulse main navigation"
+        aria-label="PAY-PULSE main navigation"
       >
         <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
           <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-[#CBA378]/20 bg-[#211F1F]/95 px-2 backdrop-blur-xl">
@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
                 <div className="min-w-0">
                   <span className="block truncate bg-gradient-to-r from-[#EFE6D6] via-[#FECB6E] to-[#C86D39] bg-clip-text text-sm font-black tracking-tight text-transparent drop-shadow-md">
-                    PayPulse
+                    PAY-PULSE
                   </span>
                   <span className="block -mt-0.5 truncate text-[8px] font-bold uppercase tracking-[0.18em] text-[#CBA378]/70">
                     User Workspace
@@ -304,7 +304,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <ConfirmModal
         isOpen={showSignoutConfirm}
-        title="Sign Out of PayPulse?"
+        title="Sign Out of PAY-PULSE?"
         message="Are you sure you want to end this secure session and return to the sign in page? Any unsaved changes on the current page may be lost."
         confirmText="Yes, Sign Out"
         cancelText="Stay Logged In"

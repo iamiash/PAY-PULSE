@@ -555,7 +555,7 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
 .pp-auth-nextgen .floating-input-sm { padding-left: 1rem; height: 3.05rem; border-radius: 1rem; }
 
 /* ============================================================
-   PayPulse V8 Connected Fix Layer
+   PAY-PULSE V8 Connected Fix Layer
    Auth fit, smooth floating labels, smaller premium buttons,
    distinct focus glows, visible date picker, and no unwanted
    vertical divider lines inside email/password fields.
@@ -729,7 +729,7 @@ button[class*="absolute"]:hover,
 }
 
 /* ============================================================
-   PayPulse V9 Auth Center Override
+   PAY-PULSE V9 Auth Center Override
    This fixes the broken white/default input boxes by force-styling
    the exact auth inputs used in Login/Register. It keeps old landing
    page content separate on `/` and keeps `/login` + `/register` centered.
