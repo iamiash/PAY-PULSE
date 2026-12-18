@@ -139,7 +139,8 @@ export const Login: React.FC = () => {
     <div className={`relative min-h-screen overflow-hidden auth-bg-wrapper pp-auth-nextgen ${isFocused ? 'is-focused' : ''}`}>
       <div className="pointer-events-none absolute inset-0 pp-auth-orb-grid" />
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-6">
-        <section className="pp-auth-card mx-auto w-full max-w-[410px] rounded-[1.75rem] p-6 shadow-2xl">
+        <section className="pp-auth-card mx-auto w-full max-w-[410px] rounded-[1.75rem] p-6 shadow-2xl relative overflow-hidden">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#FECB6E] to-transparent" />
           <div className="mb-5 text-center">
             <Link to="/" className="mx-auto mb-4 inline-flex items-center gap-2 rounded-2xl border border-[#FECB6E]/25 bg-white/[.035] px-3 py-2 text-xs font-black text-[#FECB6E] hover:text-white">
               PAYPULSE
@@ -148,7 +149,7 @@ export const Login: React.FC = () => {
               <LockKeyhole className="h-6 w-6" />
             </div>
             <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#CBA378]">Welcome back</h1>
-            <p className="mt-1 text-[11px] font-semibold text-slate-400">Secure access to your PayPulse workspace</p>
+            <p className="mt-1 text-[11px] font-semibold text-[#B8B8AC]">Secure access to your PayPulse workspace</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -189,7 +190,7 @@ export const Login: React.FC = () => {
               }
             />
 
-            <div className="flex items-center justify-between gap-3 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between gap-3 text-[11px] text-[#B8B8AC]">
               <label className="flex cursor-pointer items-center gap-2">
                 <input type="checkbox" checked={rememberDevice} onChange={(e) => setRememberDevice(e.target.checked)} className="h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]" />
                 <span>Remember device</span>

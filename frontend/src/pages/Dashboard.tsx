@@ -432,7 +432,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
               {monthlyWaste > 0 ? 'Potential savings detected' : 'Duplicate scan result'}
             </p>
 
-            <div className="text-3xl font-black text-emerald-400 py-1 font-mono">
+            <div className="text-3xl font-black text-[#FECB6E] py-1 font-mono">
               {formatCurrency(monthlyWaste)}
               <span className="text-xs text-[#B8B8AC] font-normal">/month</span>
             </div>
@@ -511,7 +511,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                         onClick={() => setEditingSub(item)}
                         className="px-2.5 py-1 rounded-lg bg-[#171E25] border border-[#CBA378]/30 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Edit3 className="w-3 h-3 text-cyan-400" /> Edit
+                        <Edit3 className="w-3 h-3 text-[#FECB6E]" /> Edit
                       </button>
                     </td>
                   </tr>
@@ -532,8 +532,8 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             <div key={act.id} className="flex items-center justify-between p-2.5 rounded-xl bg-[#171E25] border border-white/5 text-xs">
               <div className="flex items-center gap-2.5">
                 {act.tone === 'warning' && <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />}
-                {act.tone === 'info' && <Calendar className="w-4 h-4 text-sky-400 shrink-0" />}
-                {act.tone === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
+                {act.tone === 'info' && <Calendar className="w-4 h-4 text-[#CBA378] shrink-0" />}
+                {act.tone === 'success' && <CheckCircle2 className="w-4 h-4 text-[#FECB6E] shrink-0" />}
                 <span className="font-semibold text-white">{act.message}</span>
               </div>
               <span className="text-[10px] text-[#B8B8AC] font-mono">{act.meta}</span>
@@ -611,9 +611,9 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                 <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Yearly Projection</p>
                 <p className="text-xs font-black text-white font-mono">{formatCurrency(yearlySpend)}</p>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#10B981]/30">
+              <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#FECB6E]/30">
                 <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Due in 7 Days</p>
-                <p className="text-xs font-black text-emerald-400 font-mono">{formatCurrency(dueSoonTotal)}</p>
+                <p className="text-xs font-black text-[#FECB6E] font-mono">{formatCurrency(dueSoonTotal)}</p>
               </div>
               <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#F59E0B]/30">
                 <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Largest Sub</p>

@@ -533,22 +533,22 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   justify-content: center;
   gap: .55rem;
   border-radius: 1.05rem;
-  border: 1px solid rgba(255,255,255,.36);
-  border-left: 4px solid #FECB6E;
-  background: linear-gradient(135deg, #FFD89B 0%, #FECB6E 24%, #38BDF8 100%);
-  color: #07111d;
+  border: 1px solid rgba(254,203,110,.65);
+  border-left: 4px solid #FFE7B8;
+  background: linear-gradient(135deg, #FECB6E 0%, #E8B264 45%, #D9A45B 100%);
+  color: #17130C;
   font-size: .78rem;
   font-weight: 1000;
   text-transform: uppercase;
   letter-spacing: .08em;
-  box-shadow: 0 18px 55px rgba(56,189,248,.16), inset 0 1px 0 rgba(255,255,255,.45);
+  box-shadow: 0 14px 40px rgba(254,203,110,.28), inset 0 1px 0 rgba(255,255,255,.45);
 }
 .pp-premium-submit:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.35); }
+.pp-premium-submit:hover { transform: translateY(-1px); box-shadow: 0 18px 55px rgba(254,203,110,.40), inset 0 1px 0 rgba(255,255,255,.45); }
 .pp-shuffle-hover { --shuffle-color: #FECB6E; }
 .pp-shuffle-hover:hover {
-  animation: ppHueGlow 1.8s steps(5, end) infinite;
-  border-color: var(--pp-hover, #FECB6E) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #FECB6E) 68%, transparent), 0 20px 70px color-mix(in srgb, var(--pp-hover, #FECB6E) 24%, transparent) !important;
+  border-color: #FFE7B8 !important;
+  box-shadow: 0 0 0 1px rgba(254,203,110,.55), 0 18px 60px rgba(254,203,110,.30) !important;
 }
 /* Disable old floating-label overlap specifically on auth pages while preserving old classes elsewhere. */
 .pp-auth-nextgen .floating-label-sm { display: none; }

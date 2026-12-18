@@ -17,8 +17,8 @@ import {
 interface JobInfo {
   id: string;
   description: string;
-  next_run: string | null;
-  last_run: string | null;
+  next_run: unknown;
+  last_run: unknown;
 }
 
 interface SystemHealth {
@@ -90,6 +90,17 @@ const fmtStamp = (value: string): string => {
   } catch {
     return value;
   }
+};
+
+const fmtWhen = (value: unknown): string => {
+  if (value === null || value === undefined || value === '') return 'n/a';
+  if (typeof value === 'object') {
+    const rec = value as Record<string, unknown>;
+    const at = typeof rec.at === 'string' ? rec.at : null;
+    return at ? fmtStamp(at) : 'n/a';
+  }
+  if (typeof value === 'string') return fmtStamp(value);
+  return 'n/a';
 };
 
 const fmtSize = (bytes: number | null): string => {
@@ -382,12 +393,12 @@ export const AdminSystemHealth = () => {
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-black text-[#FECB6E]">{job.id}</span>
                       <span className="text-[10px] font-bold text-[#8A8F9E]">
-                        last: {job.last_run ? fmtStamp(job.last_run) : 'never'}
+                        last: {job.last_run ? fmtWhen(job.last_run) : 'never'}
                       </span>
                     </div>
                     <p className="text-[11px] font-semibold text-[#B8B8AC] mt-0.5">{job.description}</p>
                     <p className="text-[10px] font-bold text-[#8A8F9E] mt-0.5">
-                      next: {job.next_run ? fmtStamp(job.next_run) : 'n/a'}
+                      next: {fmtWhen(job.next_run)}
                     </p>
                   </div>
                 ))}
