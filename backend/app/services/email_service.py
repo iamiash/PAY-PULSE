@@ -134,7 +134,7 @@ class EmailService:
         return n
 
     # ------------------------------------------------------------ templates
-    def send_welcome(self, to: str, full_name: str, public_id: str, verify_token: str) -> EmailResult:
+    def send_welcome(self, to: str, full_name: str, public_id: str, verify_token: str, otp: str) -> EmailResult:
         url = f"{settings.FRONTEND_URL}/verify-email?token={verify_token}"
         body = f"""<h2 style="margin:0 0 8px;font-size:20px;color:#fff">Welcome, {html.escape(full_name)}!</h2>
 <p>Your PayPulse account is ready. Sign in with your permanent <b>User ID</b> or your e-mail address.</p>
@@ -142,12 +142,21 @@ class EmailService:
   <div style="font-size:11px;letter-spacing:2px;color:#9CA3AF;text-transform:uppercase">Your User ID</div>
   <div style="font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:26px;font-weight:800;color:#A5B4FC;letter-spacing:3px;margin-top:6px">{public_id}</div>
 </div>
+<div style="margin:18px 0;padding:18px;border-radius:14px;background:#0B0F1A;border:1px solid rgba(165,180,252,.45);text-align:center">
+  <div style="font-size:11px;letter-spacing:2px;color:#9CA3AF;text-transform:uppercase">Verification code</div>
+  <div style="font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:30px;font-weight:800;color:#A5B4FC;letter-spacing:10px;margin-top:6px">{otp}</div>
+</div>
+<p>Enter this code on the verification page - or use the button below to verify in one click.</p>
 <p>Please verify your e-mail within {settings.EMAIL_VERIFY_TOKEN_HOURS} hours to unlock reminders and reports.</p>"""
         return self._send(to, "Welcome to PayPulse — your User ID inside", _layout("Welcome", f"Your User ID is {public_id}", body, "Verify e-mail", url))
 
-    def send_verification(self, to: str, full_name: str, verify_token: str) -> EmailResult:
+    def send_verification(self, to: str, full_name: str, verify_token: str, otp: str) -> EmailResult:
         url = f"{settings.FRONTEND_URL}/verify-email?token={verify_token}"
-        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Verify your e-mail</h2><p>Hi {html.escape(full_name)}, confirm this address to secure your PayPulse account.</p>"
+        body = f"""<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Verify your e-mail</h2><p>Hi {html.escape(full_name)}, confirm this address to secure your PayPulse account.</p>
+<div style='margin:18px 0;padding:18px;border-radius:14px;background:#0B0F1A;border:1px solid rgba(165,180,252,.45);text-align:center'>
+  <div style='font-size:11px;letter-spacing:2px;color:#9CA3AF;text-transform:uppercase'>Verification code</div>
+  <div style="font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:30px;font-weight:800;color:#A5B4FC;letter-spacing:10px;margin-top:6px">{otp}</div>
+</div>"""
         return self._send(to, "Verify your PayPulse e-mail", _layout("Verify", "Confirm your e-mail", body, "Verify e-mail", url))
 
     def send_user_id_reminder(self, to: str, full_name: str, public_id: str) -> EmailResult:
@@ -157,7 +166,7 @@ class EmailService:
 
     def send_password_reset(self, to: str, full_name: str, token: str) -> EmailResult:
         url = f"{settings.FRONTEND_URL}/reset-password?token={token}"
-        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Reset your password</h2><p>Hi {html.escape(full_name)}, we received a request to reset your password. This link expires in {settings.PASSWORD_RESET_TOKEN_HOURS} hours.</p><p>If you didn't request this, ignore this e-mail — your password won't change.</p>"
+        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Reset your password</h2><p>Hi {html.escape(full_name)}, we received a request to reset your password. This link expires in {int(settings.PASSWORD_RESET_TOKEN_HOURS * 60)} minutes.</p><p>If you didn't request this, ignore this e-mail — your password won't change.</p>"
         return self._send(to, "Reset your PayPulse password", _layout("Reset password", "Password reset link", body, "Choose a new password", url))
 
     def send_password_changed(self, to: str, full_name: str, ip: str | None) -> EmailResult:

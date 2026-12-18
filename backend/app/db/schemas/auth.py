@@ -210,7 +210,15 @@ class ResetPasswordReq(BaseModel):
 
 
 class VerifyEmailReq(BaseModel):
-    token: str = Field(..., min_length=16)
+    token: str | None = Field(None, min_length=16)
+    email: EmailStr | None = None
+    code: str | None = Field(None, pattern=r"^\d{6}$")
+
+    @model_validator(mode="after")
+    def _require_one_method(self) -> VerifyEmailReq:
+        if not self.token and not (self.email and self.code):
+            raise ValueError("Provide a token, or e-mail plus a 6-digit code.")
+        return self
 
 
 class PasswordStrengthReq(BaseModel):
