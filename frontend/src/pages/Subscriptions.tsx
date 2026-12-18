@@ -446,13 +446,15 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
       {filteredSubscriptions.length === 0 ? (
         <div className="p-12 text-center glass-card-lighter-zenta rounded-2xl border border-[#CBA378]/20 space-y-3">
           <XCircle className="w-10 h-10 text-[#CBA378] mx-auto opacity-60" />
-          <p className="text-sm font-bold text-[#B8B8AC]">No subscriptions found matching the active criteria.</p>
+          <p className="text-sm font-bold text-[#B8B8AC]">{subscriptions.length === 0 ? 'No subscriptions yet - use Add Subscription to create your first one.' : 'No subscriptions found matching the active criteria.'}</p>
+          {subscriptions.length > 0 && (
           <button
             onClick={resetAllFilters}
             className="px-4 py-1.5 rounded-xl bg-[#171E25] text-xs font-bold text-[#FECB6E] border border-[#CBA378]/30 hover:bg-[#222834] transition"
           >
             Clear All Filters
           </button>
+          )}
         </div>
       ) : viewMode === 'table' ? (
         <SubscriptionTable

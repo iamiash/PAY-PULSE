@@ -43,6 +43,7 @@ import AdminSystemSettingsPage from './pages/AdminSystemSettings';
 import AdminProfile from './pages/AdminProfile';
 import { AdminCategories } from './pages/AdminCategories';
 import { AdminBroadcasts } from './pages/AdminBroadcasts';
+import { AdminSystemHealth } from './pages/AdminSystemHealth';
 import { Subscription } from './types';
 
 const AnimatedRoutes: React.FC<{ selectedSearchSub: Subscription | null }> = ({ selectedSearchSub }) => {
@@ -119,6 +120,7 @@ export const App: React.FC = () => {
                             <Route path="security" element={<AdminSecurity />} />
                             <Route path="audit-logs" element={<AdminAuditLogs />} />
                             <Route path="settings" element={<AdminSystemSettingsPage />} />
+                            <Route path="system-health" element={<AdminSystemHealth />} />
                             <Route path="profile" element={<AdminProfile />} />
                             <Route path="*" element={<NotFound />} />
                           </Routes>

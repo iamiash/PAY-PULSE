@@ -12,6 +12,7 @@ import {
   LogOut,
   ChevronRight,
   ShieldCheck,
+  Activity,
   Crown,
   Layers,
   Megaphone,
@@ -77,6 +78,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
 
   const bottomNav: AdminNavItem[] = useMemo(
     () => [
+      { name: 'System Health', path: '/admin/system-health', icon: Activity },
       { name: 'Settings', path: '/admin/settings', icon: Settings },
       { name: 'Admin Profile', path: '/admin/profile', icon: UserIcon },
     ],
@@ -112,13 +114,13 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
   return (
     <>
       <aside
-        className={`fixed bottom-0 left-0 top-0 z-40 flex flex-col justify-between border-r border-[#FECB6E]/25 bg-[#171B25]/96 shadow-[4px_0_28px_rgba(0,0,0,0.58)] backdrop-blur-2xl transition-all duration-300 ${
+        className={`fixed bottom-0 left-0 top-0 z-40 flex flex-col justify-between border-r border-[#FECB6E]/25 bg-[#171B25] shadow-[4px_0_28px_rgba(0,0,0,0.58)] transition-all duration-300 ${
           isExpanded ? 'w-52' : 'w-12'
         }`}
         aria-label="PayPulse admin navigation"
       >
         <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
-          <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-[#FECB6E]/20 bg-[#171B25]/96 px-2.5 backdrop-blur-xl">
+          <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-[#FECB6E]/20 bg-[#171B25] px-2.5">
             <div className="flex min-w-0 items-center gap-2 overflow-hidden">
               <div className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#FFD89B] to-[#FECB6E] text-xs font-black text-[#1A1D27] shadow-md">
                 A

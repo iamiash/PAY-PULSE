@@ -446,7 +446,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
           <button
             onClick={() => navigate('/analytics')}
-            className="w-full py-2.5 rounded-xl btn-modern-left-3d text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+            className="w-full py-2.5 rounded-xl btn-3d-jupiter-sm text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
           >
             <span>View Insights</span>
             <ArrowRight className="w-4 h-4" />
