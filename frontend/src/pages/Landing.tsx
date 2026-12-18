@@ -92,7 +92,7 @@ export const Landing: React.FC = () => {
         </h1>
 
         <p className="text-sm sm:text-base text-[#B8B8AC] max-w-2xl font-normal leading-relaxed mb-8">
-          Track subscriptions, monitor renewal dates, manage payment sources, analyze spending, and discover potential savingsâ€”all in one high-precision workspace.
+          Track subscriptions, monitor renewal dates, manage payment sources, analyze spending, and discover potential savings—all in one high-precision workspace.
         </p>
 
         {/* Hero CTA Action */}

@@ -574,9 +574,9 @@ export const AdminUserDetailModal: React.FC<
                           <p className="text-[10px] text-slate-400">
 
                             {s.category}
-                            {' â€¢ '}
+                            {' • '}
                             {s.billing_cycle}
-                            {' â€¢ '}
+                            {' • '}
                             {s.status}
 
                           </p>

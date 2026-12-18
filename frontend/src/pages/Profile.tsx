@@ -215,8 +215,8 @@ export const Profile: React.FC = () => {
                   className="w-full bg-[#171E25] border border-[#CBA378]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
                 >
                   <option value="USD">USD ($)</option>
-                  <option value="BDT">BDT (à§³)</option>
-                  <option value="EUR">EUR (â‚¬)</option>
+                  <option value="BDT">BDT (৳)</option>
+                  <option value="EUR">EUR (€)</option>
                   <option value="GBP">GBP (Â£)</option>
                 </select>
               </div>

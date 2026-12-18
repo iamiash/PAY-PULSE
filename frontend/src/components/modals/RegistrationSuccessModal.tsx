@@ -69,7 +69,7 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
         </div>
 
         <h2 className="text-lg font-black text-[#FECB6E] tracking-tight">
-          âœ“ Account Created Successfully!
+          ✓ Account Created Successfully!
         </h2>
         <p className="text-[11px] text-[#B8B8AC] mt-1 leading-relaxed">
           Your permanent PayPulse User ID has been generated.
@@ -89,7 +89,7 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
             className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FECB6E]/15 hover:bg-[#FECB6E]/30 text-[#FECB6E] text-[11px] font-bold border border-[#FECB6E]/30 transition-all active:scale-95"
           >
             {copied ? (
-              <span className="text-emerald-400 font-bold">âœ“ Copied to Clipboard!</span>
+              <span className="text-emerald-400 font-bold">✓ Copied to Clipboard!</span>
             ) : (
               <span>Copy User ID</span>
             )}
@@ -99,9 +99,9 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
         <div className="text-[10px] p-2.5 rounded-lg bg-[#1D212F] border border-white/5 mb-4 text-left space-y-1">
           <div className="flex items-center gap-1.5 font-medium text-slate-300">
             {emailSent ? (
-              <span className="text-emerald-400 font-bold">âœ“ Email Dispatched</span>
+              <span className="text-emerald-400 font-bold">✓ Email Dispatched</span>
             ) : (
-              <span className="text-amber-400 font-bold">âš  Delivery Pending</span>
+              <span className="text-amber-400 font-bold">⚠ Delivery Pending</span>
             )}
           </div>
           <p className="text-[9.5px] text-[#B8B8AC] leading-snug">
@@ -120,7 +120,7 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
           onClick={handleConfirmClose}
           className="w-full py-2.5 rounded-xl btn-3d-jupiter-sm text-xs font-bold tracking-wider uppercase btn-outline-cyan transition-all active:scale-98"
         >
-          OK â€” Continue to Login
+          OK — Continue to Login
         </button>
       </div>
     </div>

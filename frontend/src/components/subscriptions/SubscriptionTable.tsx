@@ -29,15 +29,15 @@ export const SubscriptionTable: React.FC<Props> = ({ subscriptions, onSelect, on
 
   const getPaymentSourceText = (sub: Subscription) => {
     if (sub.payment_type === 'card' && sub.card) {
-      return `${sub.card.card_type || 'Card'} â€¢${sub.card.masked_card_number?.slice(-4) || '4921'}`;
+      return `${sub.card.card_type || 'Card'} •${sub.card.masked_card_number?.slice(-4) || '4921'}`;
     }
     if (sub.payment_type === 'bank' && sub.bank) {
-      return `${sub.bank.bank_name || 'Bank'} â€¢${sub.bank.masked_account_number?.slice(-4) || '1234'}`;
+      return `${sub.bank.bank_name || 'Bank'} •${sub.bank.masked_account_number?.slice(-4) || '1234'}`;
     }
     if (sub.payment_type === 'mobile_banking' && sub.mobile) {
-      return `${sub.mobile.provider?.toUpperCase() || 'Mobile'} â€¢${sub.mobile.mobile_number?.slice(-4) || '5678'}`;
+      return `${sub.mobile.provider?.toUpperCase() || 'Mobile'} •${sub.mobile.mobile_number?.slice(-4) || '5678'}`;
     }
-    return 'Visa â€¢4921';
+    return 'Visa •4921';
   };
 
   return (
@@ -78,7 +78,7 @@ export const SubscriptionTable: React.FC<Props> = ({ subscriptions, onSelect, on
               <td className="px-4 py-3.5 text-[#FECB6E] font-bold">{sub.plan_type || 'Standard'}</td>
               <td className="px-4 py-3.5 text-[#B8B8AC] font-semibold">{sub.category}</td>
               <td className="px-4 py-3.5 font-black text-white">
-                {sub.currency === 'BDT' ? 'à§³' : '$'}{sub.cost}
+                {sub.currency === 'BDT' ? '৳' : '$'}{sub.cost}
               </td>
               <td className="px-4 py-3.5 text-[#B8B8AC]">{sub.billing_cycle}</td>
               <td className="px-4 py-3.5 font-semibold text-[#FECB6E]">{formatDate(sub.next_billing_date)}</td>

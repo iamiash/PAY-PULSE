@@ -54,7 +54,7 @@ export const SubscriptionDetailModal: React.FC<Props> = ({ subscription, onClose
             {getStatusBadge(subscription.status)}
           </div>
           <h2 className="text-2xl font-black text-white pt-1">{subscription.name}</h2>
-          <p className="text-xs text-[#B8B8AC] font-semibold">{subscription.plan_type || 'Standard Plan'} â€¢ Provider: {subscription.provider || 'PayPulse Partner'}</p>
+          <p className="text-xs text-[#B8B8AC] font-semibold">{subscription.plan_type || 'Standard Plan'} • Provider: {subscription.provider || 'PayPulse Partner'}</p>
         </div>
 
         {/* Glossy Metrics Row */}
@@ -62,7 +62,7 @@ export const SubscriptionDetailModal: React.FC<Props> = ({ subscription, onClose
           <div className="bg-[#171E25] p-3 rounded-xl border border-[#CBA378]/20">
             <p className="text-[9px] font-bold text-[#B8B8AC] uppercase">Billing Cost</p>
             <p className="text-base font-black text-[#FECB6E] mt-0.5">
-              {subscription.currency === 'BDT' ? 'à§³' : '$'}{subscription.cost}
+              {subscription.currency === 'BDT' ? '৳' : '$'}{subscription.cost}
             </p>
           </div>
           <div className="bg-[#171E25] p-3 rounded-xl border border-[#CBA378]/20">
@@ -113,16 +113,16 @@ export const SubscriptionDetailModal: React.FC<Props> = ({ subscription, onClose
             <CardIcon className="w-3.5 h-3.5" /> Connected Payment Source ({(subscription.payment_type || 'CARD').toUpperCase()})
           </p>
           {subscription.bank && (
-            <p className="text-xs text-white font-bold">{subscription.bank.bank_name} â€¢ {subscription.bank.masked_account_number}</p>
+            <p className="text-xs text-white font-bold">{subscription.bank.bank_name} • {subscription.bank.masked_account_number}</p>
           )}
           {subscription.card && (
-            <p className="text-xs text-white font-bold">{subscription.card.card_title} â€¢ {subscription.card.masked_card_number} ({subscription.card.card_type})</p>
+            <p className="text-xs text-white font-bold">{subscription.card.card_title} • {subscription.card.masked_card_number} ({subscription.card.card_type})</p>
           )}
           {subscription.mobile && (
-            <p className="text-xs text-white font-bold">{subscription.mobile.provider.toUpperCase()} â€¢ {subscription.mobile.mobile_number}</p>
+            <p className="text-xs text-white font-bold">{subscription.mobile.provider.toUpperCase()} • {subscription.mobile.mobile_number}</p>
           )}
           {!subscription.bank && !subscription.card && !subscription.mobile && (
-            <p className="text-xs text-[#B8B8AC]">Visa â€¢4921</p>
+            <p className="text-xs text-[#B8B8AC]">Visa •4921</p>
           )}
         </div>
 
