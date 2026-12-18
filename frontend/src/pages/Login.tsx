@@ -14,7 +14,7 @@ type FloatingInputProps = {
   onChange: (value: string) => void;
   autoComplete?: string;
   required?: boolean;
-  accent: 'amber' | 'cyan' | 'emerald' | 'violet' | 'rose';
+  accent: 'amber';
   icon: React.ReactNode;
   rightSlot?: React.ReactNode;
   onFocus?: () => void;
@@ -23,10 +23,6 @@ type FloatingInputProps = {
 
 const accentMap = {
   amber: 'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.55),0_0_28px_rgba(254,203,110,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  cyan: 'focus-within:border-[#38BDF8] focus-within:shadow-[0_0_0_1px_rgba(56,189,248,.55),0_0_28px_rgba(56,189,248,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  emerald: 'focus-within:border-[#10B981] focus-within:shadow-[0_0_0_1px_rgba(16,185,129,.55),0_0_28px_rgba(16,185,129,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  violet: 'focus-within:border-[#A78BFA] focus-within:shadow-[0_0_0_1px_rgba(167,139,250,.55),0_0_28px_rgba(167,139,250,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  rose: 'focus-within:border-[#FB7185] focus-within:shadow-[0_0_0_1px_rgba(251,113,133,.55),0_0_28px_rgba(251,113,133,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
 };
 
 const FloatingInput: React.FC<FloatingInputProps> = ({
@@ -116,7 +112,7 @@ export const Login: React.FC = () => {
       showToast('Signed in successfully!', 'success');
       const role = String(res.data.user.role || '').toUpperCase();
       navigate(role === 'ADMIN' || role === 'SUPER_ADMIN' ? '/admin/dashboard' : '/dashboard', { replace: true });
-    } catch (err: any) {
+    } catch (err) {
       showToast(getApiErrorMessage(err, 'Invalid credentials or account is not active.'), 'error');
     } finally {
       setIsSubmitting(false);
@@ -151,7 +147,7 @@ export const Login: React.FC = () => {
             <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-[#FECB6E]/35 bg-[#FECB6E]/10 text-[#FECB6E]">
               <LockKeyhole className="h-6 w-6" />
             </div>
-            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#38BDF8]">Welcome back</h1>
+            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#CBA378]">Welcome back</h1>
             <p className="mt-1 text-[11px] font-semibold text-slate-400">Secure access to your PayPulse workspace</p>
           </div>
 
@@ -177,8 +173,8 @@ export const Login: React.FC = () => {
               onChange={setPassword}
               autoComplete="current-password"
               required
-              accent="cyan"
-              icon={<Fingerprint className="h-4 w-4 text-cyan-300" />}
+              accent="amber"
+              icon={<Fingerprint className="h-4 w-4" />}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               rightSlot={
@@ -198,7 +194,7 @@ export const Login: React.FC = () => {
                 <input type="checkbox" checked={rememberDevice} onChange={(e) => setRememberDevice(e.target.checked)} className="h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]" />
                 <span>Remember device</span>
               </label>
-              <Link to="/forgot-password" className="font-bold text-[#FECB6E] hover:text-cyan-200">Forgot password?</Link>
+              <Link to="/forgot-password" className="font-bold text-[#FECB6E] hover:text-white">Forgot password?</Link>
             </div>
 
             <button type="submit" disabled={isSubmitting} className="pp-premium-submit pp-shuffle-hover w-full !min-h-[2.65rem] !rounded-2xl !text-[12px]">
@@ -214,7 +210,7 @@ export const Login: React.FC = () => {
       </div>
 
       {showForgotUserIdModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
           <div className="pp-auth-card relative w-full max-w-[360px] p-5">
             <button type="button" onClick={() => setShowForgotUserIdModal(false)} className="absolute right-4 top-4 text-slate-400 hover:text-white">×</button>
             <h3 className="text-center text-lg font-black text-[#FECB6E]">Recover User ID</h3>

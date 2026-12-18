@@ -153,8 +153,8 @@ export const AdminSystemSettingsPage: React.FC = () => {
             {isOverridden && <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[9px] font-bold uppercase tracking-wide">modified</span>}
             {isDirty && <span className="px-1.5 py-0.5 rounded bg-[#FECB6E]/20 text-[#FECB6E] text-[9px] font-bold uppercase tracking-wide">unsaved</span>}
           </div>
-          {s.description && <p className="text-[11px] text-slate-500 mt-0.5">{s.description}</p>}
-          <p className="text-[10px] text-slate-600 mt-0.5 font-mono">{s.key}</p>
+          {s.description && <p className="text-[11px] text-[#B8B8AC] mt-0.5">{s.description}</p>}
+          <p className="text-[10px] text-[#B8B8AC] mt-0.5 font-mono">{s.key}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {control}
@@ -236,7 +236,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
               }`}
             >
               <Icon className="w-3.5 h-3.5" /> {tab.label}
-              {count > 0 && <span className="text-[10px] text-slate-500">({count})</span>}
+              {count > 0 && <span className="text-[10px] text-[#B8B8AC]">({count})</span>}
               {dirty > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[#FECB6E]" />}
             </button>
           );
@@ -246,9 +246,9 @@ export const AdminSystemSettingsPage: React.FC = () => {
       {/* Rows */}
       <div className="glass-card-3d rounded-3xl p-4 md:p-5 border border-white/5 space-y-2.5">
         {loading ? (
-          <div className="py-16 text-center text-slate-500"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></div>
+          <div className="py-16 text-center text-[#B8B8AC]"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></div>
         ) : tabRows.length === 0 ? (
-          <div className="py-16 text-center text-slate-500 text-sm">No editable settings in this group.</div>
+          <div className="py-16 text-center text-[#B8B8AC] text-sm">No editable settings in this group.</div>
         ) : (
           tabRows.map(renderField)
         )}
@@ -259,7 +259,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-bold text-white flex items-center gap-2"><Bell className="w-4 h-4 text-red-400" /> Maintenance mode</p>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-[11px] text-[#B8B8AC] mt-0.5">
               {String(byKey['platform.maintenance_mode']?.value) === 'true' || byKey['platform.maintenance_mode']?.value === true
                 ? <span className="text-red-400 font-semibold">ACTIVE — members see the maintenance page.</span>
                 : 'Currently off. Toggle from the General tab when needed.'}

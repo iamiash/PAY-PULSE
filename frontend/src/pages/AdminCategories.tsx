@@ -214,7 +214,7 @@ export const AdminCategories: React.FC = () => {
 
       {/* CATEGORIES GRID */}
       {loading && categories.length === 0 ? (
-        <div className="py-20 text-center text-slate-500"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></div>
+        <div className="py-20 text-center text-[#B8B8AC]"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((cat) => {
@@ -300,7 +300,7 @@ export const AdminCategories: React.FC = () => {
             );
           })}
           {filtered.length === 0 && !loading && (
-            <p className="col-span-full py-16 text-center text-xs text-slate-500">No categories match your filter.</p>
+            <p className="col-span-full py-16 text-center text-xs text-[#B8B8AC]">No categories match your filter.</p>
           )}
         </div>
       )}

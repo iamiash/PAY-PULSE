@@ -161,7 +161,7 @@ export const Categories: React.FC = () => {
                 >
                   <div>
                     <h4 className="text-sm font-black text-white group-hover:text-[#FECB6E] flex items-center gap-1.5">
-                      {sub.name} <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#FECB6E]" />
+                      {sub.name} <ExternalLink className="w-3.5 h-3.5 text-[#B8B8AC] group-hover:text-[#FECB6E]" />
                     </h4>
                     <p className="text-[11px] text-[#B8B8AC] font-semibold">{sub.plan_type} • {sub.billing_cycle}</p>
                   </div>

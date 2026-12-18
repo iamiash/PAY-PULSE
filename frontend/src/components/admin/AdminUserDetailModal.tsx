@@ -581,7 +581,7 @@ export const AdminUserDetailModal: React.FC<
 
                           </p>
 
-                          <p className="text-[10px] text-slate-500 mt-1">
+                          <p className="text-[10px] text-[#B8B8AC] mt-1">
 
                             Renewal:
                             {' '}
@@ -779,7 +779,7 @@ export const AdminUserDetailModal: React.FC<
                               && act.ip !== 'N/A'
                               && (
 
-                              <p className="text-[9px] text-slate-500 mt-1 font-mono">
+                              <p className="text-[9px] text-[#B8B8AC] mt-1 font-mono">
 
                                 IP:
                                 {' '}
