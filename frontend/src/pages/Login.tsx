@@ -143,7 +143,7 @@ export const Login: React.FC = () => {
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#FECB6E] to-transparent" />
           <div className="mb-5 text-center">
             <Link to="/" className="mx-auto mb-4 inline-flex items-center gap-2 rounded-2xl border border-[#FECB6E]/25 bg-white/[.035] px-3 py-2 text-xs font-black text-[#FECB6E] hover:text-white">
-              PAYPULSE
+              PAY-PULSE
             </Link>
             <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-[#FECB6E]/35 bg-[#FECB6E]/10 text-[#FECB6E]">
               <LockKeyhole className="h-6 w-6" />

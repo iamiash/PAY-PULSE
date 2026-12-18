@@ -6,7 +6,7 @@
   body {
     background: linear-gradient(135deg, #2C2927 0%, #2E4C63 50%, #171E25 100%);
     color: #EFE6D6;
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
@@ -562,10 +562,10 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
    ============================================================ */
 .pp-auth-nextgen {
   background:
-    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, .14), transparent 25%),
-    radial-gradient(circle at 82% 14%, rgba(254, 203, 110, .12), transparent 30%),
-    radial-gradient(circle at 54% 88%, rgba(16, 185, 129, .08), transparent 24%),
-    linear-gradient(135deg, #07111d 0%, #111827 45%, #061927 100%) !important;
+    radial-gradient(circle at 15% 12%, rgba(254, 203, 110, .16), transparent 30%),
+    radial-gradient(circle at 85% 18%, rgba(217, 164, 91, .12), transparent 34%),
+    radial-gradient(circle at 50% 92%, rgba(254, 203, 110, .07), transparent 30%),
+    linear-gradient(160deg, #0A0C12 0%, #12141C 48%, #0B0D13 100%) !important;
 }
 .pp-auth-card-compact,
 .pp-auth-register-card {
@@ -703,11 +703,14 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   transform: translateY(-50%) !important;
 }
 .pp-premium-submit {
-  min-height: 2.75rem !important;
+  min-height: 2.85rem !important;
   border-radius: 1rem !important;
-  font-size: .75rem !important;
-  background: linear-gradient(135deg, #FECB6E 0%, #2DD4BF 54%, #38BDF8 100%) !important;
-  box-shadow: 0 16px 48px rgba(45,212,191,.14), inset 0 1px 0 rgba(255,255,255,.38) !important;
+  font-size: .8rem !important;
+  font-weight: 900 !important;
+  letter-spacing: .1em !important;
+  background: linear-gradient(135deg, #FECB6E 0%, #E8B264 45%, #D9A45B 100%) !important;
+  color: #17130C !important;
+  box-shadow: 0 16px 44px rgba(217,164,91,.32), inset 0 1px 0 rgba(255,255,255,.45) !important;
 }
 .pp-secondary-action,
 .pp-icon-link {
@@ -777,7 +780,9 @@ button[class*="absolute"]:hover,
   transform: translateY(-50%) !important;
 }
 .pp-auth-card {
-  background: linear-gradient(145deg, rgba(255,255,255,.072), rgba(255,255,255,.032)), rgba(14,18,30,.88) !important;
+  background: linear-gradient(150deg, rgba(255,255,255,.075), rgba(254,203,110,.045) 45%, rgba(255,255,255,.028)), rgba(13,15,22,.92) !important;
+  border: 1px solid rgba(254,203,110,.32) !important;
+  box-shadow: 0 34px 120px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(254,203,110,.12) !important;
 }
 @media (max-width: 1024px) {
   .pp-auth-nextgen { overflow-y: auto !important; }
@@ -789,4 +794,26 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 1 !important;
   cursor: pointer;
   filter: invert(84%) sepia(52%) saturate(850%) hue-rotate(345deg) brightness(104%) contrast(97%) drop-shadow(0 0 4px rgba(254,203,110,.85)) !important;
+}
+
+
+/* ============================================================
+   PAY-PULSE AUTH PREMIUM v2 - design pass (QA round 3)
+   Unified bronze/gold accents, dark select popups, Inter type.
+   ============================================================ */
+.pp-auth-nextgen select {
+  color-scheme: dark !important;
+  cursor: pointer;
+}
+.pp-auth-nextgen select option {
+  background: #0B0F14;
+  color: #EFE6D6;
+  font-weight: 600;
+}
+.pp-auth-nextgen h1 {
+  letter-spacing: -0.02em;
+}
+.pp-auth-nextgen .pp-auth-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }

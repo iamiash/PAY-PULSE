@@ -42,10 +42,10 @@ type FloatingSelectProps = {
 
 const accentMap: Record<Accent, string> = {
   amber: 'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.55),0_0_28px_rgba(254,203,110,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  cyan: 'focus-within:border-[#38BDF8] focus-within:shadow-[0_0_0_1px_rgba(56,189,248,.55),0_0_28px_rgba(56,189,248,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  emerald: 'focus-within:border-[#10B981] focus-within:shadow-[0_0_0_1px_rgba(16,185,129,.55),0_0_28px_rgba(16,185,129,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  violet: 'focus-within:border-[#A78BFA] focus-within:shadow-[0_0_0_1px_rgba(167,139,250,.55),0_0_28px_rgba(167,139,250,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-  rose: 'focus-within:border-[#FB7185] focus-within:shadow-[0_0_0_1px_rgba(251,113,133,.55),0_0_28px_rgba(251,113,133,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
+  cyan: 'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.55),0_0_28px_rgba(254,203,110,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
+  emerald: 'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.55),0_0_28px_rgba(254,203,110,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
+  violet: 'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.55),0_0_28px_rgba(254,203,110,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
+  rose: 'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.55),0_0_28px_rgba(254,203,110,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
 };
 
 const normalizeDate = (value: string) => {
@@ -182,10 +182,10 @@ export const Register: React.FC = () => {
     <div className={`relative min-h-screen overflow-hidden auth-bg-wrapper pp-auth-nextgen ${isFocused ? 'is-focused' : ''}`}>
       <div className="pointer-events-none absolute inset-0 pp-auth-orb-grid" />
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-5">
-        <section className="pp-auth-card mx-auto w-full max-w-[680px] rounded-[1.75rem] p-5 shadow-2xl">
+        <section className="pp-auth-card mx-auto w-full max-w-[680px] rounded-[1.75rem] p-6 shadow-2xl">
           <div className="mb-4 text-center">
-            <Link to="/" className="mx-auto mb-3 inline-flex items-center gap-2 rounded-2xl border border-[#FECB6E]/25 bg-white/[.035] px-3 py-2 text-xs font-black text-[#FECB6E] hover:text-white">PAYPULSE</Link>
-            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#38BDF8]">Create Account</h1>
+            <Link to="/" className="mx-auto mb-3 inline-flex items-center gap-2 rounded-2xl border border-[#FECB6E]/25 bg-white/[.035] px-3 py-2 text-xs font-black text-[#FECB6E] hover:text-white">PAY-PULSE</Link>
+            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#CBA378]">Create Account</h1>
             <p className="mt-1 text-[11px] font-semibold text-slate-400">Generate your PAY-PULSE User ID and start securely.</p>
           </div>
 
@@ -193,21 +193,21 @@ export const Register: React.FC = () => {
             <div className="rounded-3xl border border-white/10 bg-white/[.025] p-3.5">
               <div className="mb-3 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.18em] text-[#FECB6E]"><UserRound className="h-4 w-4" /> Personal Information</div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="sm:col-span-2"><FloatingField id="reg-name" label="Full Name" value={fullName} onChange={setFullName} required autoComplete="name" accent="cyan" icon={<UserRound className="h-4 w-4 text-cyan-300" />} {...focusProps} /></div>
+                <div className="sm:col-span-2"><FloatingField id="reg-name" label="Full Name" value={fullName} onChange={setFullName} required autoComplete="name" accent="cyan" icon={<UserRound className="h-4 w-4 text-[#FECB6E]" />} {...focusProps} /></div>
                 <div className="sm:col-span-2"><FloatingField id="reg-email" label="Email Address" type="email" value={email} onChange={setEmail} required autoComplete="email" accent="amber" icon={<Mail className="h-4 w-4" />} {...focusProps} /></div>
-                <FloatingField id="reg-phone" label="Contact Number" value={contactNo} onChange={setContactNo} autoComplete="tel" accent="violet" icon={<Phone className="h-4 w-4 text-violet-300" />} {...focusProps} />
-                <FloatingField id="reg-dob" label="Date of Birth" type="date" value={dob} onChange={setDob} required accent="cyan" icon={<CalendarDays className="h-4 w-4 text-cyan-300" />} {...focusProps} />
-                <FloatingSelect id="reg-country" label="Country" value={country} onChange={setCountry} accent="emerald" icon={<Globe2 className="h-4 w-4 text-emerald-300" />}><option>Bangladesh</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option><option>Netherlands</option><option>Belgium</option><option>Sweden</option><option>Norway</option><option>Denmark</option><option>Finland</option><option>Switzerland</option><option>Poland</option><option>Portugal</option><option>Ireland</option><option>Austria</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Oman</option><option>Egypt</option><option>Turkey</option><option>Nigeria</option><option>Kenya</option><option>South Africa</option><option>India</option><option>Pakistan</option><option>Sri Lanka</option><option>Nepal</option><option>Malaysia</option><option>Singapore</option><option>Indonesia</option><option>Thailand</option><option>Philippines</option><option>Vietnam</option><option>Japan</option><option>South Korea</option><option>China</option><option>New Zealand</option><option>Brazil</option><option>Mexico</option><option>Argentina</option><option>Chile</option><option>Colombia</option></FloatingSelect>
-                <FloatingSelect id="reg-currency" label="Preferred Currency" value={preferredCurrency} onChange={setPreferredCurrency} accent="rose"><option value="BDT">BDT (Tk)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option><option value="INR">INR (₹)</option><option value="AED">AED (د.إ)</option><option value="JPY">JPY (¥)</option><option value="CNY">CNY (CN¥)</option><option value="SAR">SAR (SAR)</option><option value="MYR">MYR (RM)</option><option value="SGD">SGD (S$)</option><option value="THB">THB (฿)</option><option value="BRL">BRL (R$)</option><option value="ZAR">ZAR (R)</option><option value="KRW">KRW (₩)</option><option value="CHF">CHF (CHF)</option><option value="SEK">SEK (kr)</option><option value="NOK">NOK (kr)</option><option value="PKR">PKR (Rs)</option><option value="LKR">LKR (Rs)</option><option value="NGN">NGN (N)</option><option value="KES">KES (KSh)</option><option value="EGP">EGP (E)</option><option value="TRL">TRL (TL)</option><option value="MXN">MXN (MX$)</option><option value="PHP">PHP (P)</option><option value="VND">VND (V)</option><option value="IDR">IDR (Rp)</option><option value="QAR">QAR (QR)</option><option value="KWD">KWD (KD)</option></FloatingSelect>
+                <FloatingField id="reg-phone" label="Contact Number" value={contactNo} onChange={setContactNo} autoComplete="tel" accent="violet" icon={<Phone className="h-4 w-4 text-[#FECB6E]" />} {...focusProps} />
+                <FloatingField id="reg-dob" label="Date of Birth" type="date" value={dob} onChange={setDob} required accent="cyan" icon={<CalendarDays className="h-4 w-4 text-[#FECB6E]" />} {...focusProps} />
+                <FloatingSelect id="reg-country" label="Country" value={country} onChange={setCountry} accent="emerald" icon={<Globe2 className="h-4 w-4 text-[#FECB6E]" />}><option>Bangladesh</option></FloatingSelect>
+                <FloatingSelect id="reg-currency" label="Preferred Currency" value={preferredCurrency} onChange={setPreferredCurrency} accent="rose"><option value="BDT">BDT (Tk)</option></FloatingSelect>
                 <div className="sm:col-span-2"><FloatingField id="reg-address" label="Address Optional" value={address} onChange={setAddress} autoComplete="street-address" accent="emerald" icon={<MapPin className="h-4 w-4 text-emerald-300" />} {...focusProps} /></div>
               </div>
             </div>
 
             <div className="rounded-3xl border border-white/10 bg-white/[.025] p-3.5">
-              <div className="mb-3 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.18em] text-cyan-200"><LockKeyhole className="h-4 w-4" /> Account Credentials</div>
+              <div className="mb-3 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.18em] text-[#FECB6E]"><LockKeyhole className="h-4 w-4" /> Account Credentials</div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <FloatingField id="reg-password" label="Password" type={showPassword ? 'text' : 'password'} value={password} onChange={setPassword} required autoComplete="new-password" accent="rose" icon={<LockKeyhole className="h-4 w-4 text-rose-300" />} {...focusProps} rightSlot={<button type="button" onClick={() => setShowPassword((prev) => !prev)} className="absolute right-2 top-1/2 z-30 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-xl border border-white/10 bg-white/[.045] text-slate-300 hover:text-white hover:shadow-none">{showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</button>} />
-                <FloatingField id="reg-confirm-password" label="Confirm Password" type={showPassword ? 'text' : 'password'} value={confirmPassword} onChange={setConfirmPassword} required autoComplete="new-password" accent="emerald" icon={<ShieldCheck className="h-4 w-4 text-emerald-300" />} {...focusProps} />
+                <FloatingField id="reg-password" label="Password" type={showPassword ? 'text' : 'password'} value={password} onChange={setPassword} required autoComplete="new-password" accent="rose" icon={<LockKeyhole className="h-4 w-4 text-[#FECB6E]" />} {...focusProps} rightSlot={<button type="button" onClick={() => setShowPassword((prev) => !prev)} className="absolute right-2 top-1/2 z-30 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-xl border border-white/10 bg-white/[.045] text-slate-300 hover:text-white hover:shadow-none">{showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</button>} />
+                <FloatingField id="reg-confirm-password" label="Confirm Password" type={showPassword ? 'text' : 'password'} value={confirmPassword} onChange={setConfirmPassword} required autoComplete="new-password" accent="emerald" icon={<ShieldCheck className="h-4 w-4 text-[#FECB6E]" />} {...focusProps} />
               </div>
               <div className="mt-3 space-y-2"><div className="flex justify-between text-[10px] font-bold"><span className="text-slate-400">Password Strength</span><span className="text-white">{passwordStrength.label}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className={`h-full transition-all duration-300 ${passwordStrength.color}`} style={{ width: `${passwordStrength.score}%` }} /></div><div className="grid gap-1 sm:grid-cols-2">{ruleResults.map((rule) => <span key={rule.label} className={`flex items-center gap-1.5 text-[10px] font-semibold ${rule.ok ? 'text-emerald-300' : 'text-[#B8B8AC]'}`}><CheckCircle2 className="h-3 w-3" /> {rule.label}</span>)}<span className={`flex items-center gap-1.5 text-[10px] font-semibold ${passwordsMatch ? 'text-emerald-300' : 'text-[#B8B8AC]'}`}><CheckCircle2 className="h-3 w-3" /> {confirmPassword ? (passwordsMatch ? 'Password matched' : 'Password does not match') : 'Confirm password'}</span></div></div>
             </div>
@@ -218,7 +218,7 @@ export const Register: React.FC = () => {
               {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing up...</> : <><Sparkles className="h-4 w-4" /> Sign Up</>}
             </button>
 
-            <p className="text-center text-xs font-semibold text-slate-400">Already have an account? <Link to="/login" className="font-black text-[#FECB6E] hover:text-cyan-200">Sign in</Link></p>
+            <p className="text-center text-xs font-semibold text-slate-400">Already have an account? <Link to="/login" className="font-black text-[#FECB6E] hover:text-white">Sign in</Link></p>
           </form>
         </section>
       </div>
