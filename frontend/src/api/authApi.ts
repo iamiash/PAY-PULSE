@@ -65,8 +65,14 @@ export const authApi = {
       params: { token, new_email: newEmail },
     }),
 
+  verifyEmailByCode: (email: string, code: string) =>
+    client.post<{ message: string }>('/auth/verify-email', { email, code }),
+
   resendUserId: (email: string) =>
     client.post<{ message: string }>('/auth/resend-user-id', { email }),
+
+  resendVerification: (email: string) =>
+    client.post<{ message: string }>('/auth/resend-verification', { email }),
 
   forgotPassword: (data: ForgotPasswordPayload) =>
     client.post<{ message: string }>('/auth/forgot-password', { email: data.email || data.identifier }),

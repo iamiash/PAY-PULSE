@@ -1,0 +1,83 @@
+"""Phase 7 e-mail flows: 6-digit signup code, accurate forgot-password, short reset window."""
+from datetime import timedelta
+
+from app.core.security import generate_opaque_token, hash_token, utcnow
+from app.db.database import SessionLocal
+from app.db.models import EmailToken, User
+from app.db.models.user import EmailTokenPurpose
+from tests.conftest import USER_PW
+
+
+def _latest_verify_payload(email: str) -> str:
+    db = SessionLocal()
+    try:
+        user = db.query(User).filter(User.email == email).first()
+        tok = (
+            db.query(EmailToken)
+            .filter(
+                EmailToken.user_id == user.id,
+                EmailToken.purpose == EmailTokenPurpose.EMAIL_VERIFY,
+                EmailToken.used_at.is_(None),
+            )
+            .order_by(EmailToken.id.desc())
+            .first()
+        )
+        return (tok.payload if tok else None) or ""
+    finally:
+        db.close()
+
+
+def test_register_email_code_verifies_account(client):
+    email = "otp-flow@example.com"
+    r = client.post(
+        "/api/v1/auth/register",
+        json={"full_name": "OTP Flow", "email": email, "password": USER_PW, "confirm_password": USER_PW, "accept_terms": True},
+    )
+    assert r.status_code == 201, r.text
+    code = _latest_verify_payload(email)
+    assert len(code) == 6 and code.isdigit()
+    wrong = "000000" if code != "000000" else "111111"
+    r = client.post("/api/v1/auth/verify-email", json={"email": email, "code": wrong})
+    assert r.status_code == 400, r.text
+    r = client.post("/api/v1/auth/verify-email", json={"email": email, "code": code})
+    assert r.status_code == 200, r.text
+    # the code is single-use
+    r = client.post("/api/v1/auth/verify-email", json={"email": email, "code": code})
+    assert r.status_code == 400, r.text
+
+
+def test_forgot_password_reports_unknown_email(client):
+    r = client.post("/api/v1/auth/forgot-password", json={"email": "ghost-never-registered@example.com"})
+    assert r.status_code == 404, r.text
+    assert "No account found" in r.json()["error"]["message"]
+
+
+def test_forgot_password_states_three_minute_window(client):
+    r = client.post("/api/v1/auth/forgot-password", json={"email": "user@example.com"})
+    assert r.status_code == 200, r.text
+    assert "3 minutes" in r.json()["message"]
+
+
+def test_reset_token_expiry_window(client):
+    # Seed reset tokens directly: expired ones are rejected, fresh ones work.
+    r = client.post(
+        "/api/v1/auth/register",
+        json={"full_name": "Reset Window", "email": "reset-window@example.com", "password": USER_PW, "confirm_password": USER_PW, "accept_terms": True},
+    )
+    assert r.status_code == 201, r.text
+    db = SessionLocal()
+    try:
+        user = db.query(User).filter(User.email == "reset-window@example.com").first()
+        raw_expired = generate_opaque_token(32)
+        db.add(EmailToken(user_id=user.id, token_hash=hash_token(raw_expired), purpose=EmailTokenPurpose.PASSWORD_RESET,
+                          payload=None, expires_at=utcnow() - timedelta(seconds=1), requested_ip=None))
+        raw_fresh = generate_opaque_token(32)
+        db.add(EmailToken(user_id=user.id, token_hash=hash_token(raw_fresh), purpose=EmailTokenPurpose.PASSWORD_RESET,
+                          payload=None, expires_at=utcnow() + timedelta(minutes=3), requested_ip=None))
+        db.commit()
+    finally:
+        db.close()
+    r = client.post("/api/v1/auth/reset-password", json={"token": raw_expired, "new_password": USER_PW})
+    assert r.status_code == 400, r.text
+    r = client.post("/api/v1/auth/reset-password", json={"token": raw_fresh, "new_password": "BrandNew!Pass2026", "confirm_password": "BrandNew!Pass2026"})
+    assert r.status_code == 200, r.text

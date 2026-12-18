@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import secrets
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, Request, Response, status
@@ -71,7 +72,7 @@ def _token_pair(access: str, refresh: str, sess: RefreshSession, user: User, res
     )
 
 
-def _issue_email_token(db: Session, user: User, purpose: EmailTokenPurpose, hours: int, payload: str | None, request: Request) -> str:
+def _issue_email_token(db: Session, user: User, purpose: EmailTokenPurpose, hours: float, payload: str | None, request: Request) -> str:
     # invalidate previous unused tokens of same purpose
     db.query(EmailToken).filter(EmailToken.user_id == user.id, EmailToken.purpose == purpose, EmailToken.used_at.is_(None)).update(
         {"used_at": utcnow()}
@@ -84,6 +85,11 @@ def _issue_email_token(db: Session, user: User, purpose: EmailTokenPurpose, hour
         )
     )
     return raw
+
+
+def _generate_otp() -> str:
+    """6-digit code carried in EmailToken.payload for EMAIL_VERIFY tokens."""
+    return f"{secrets.randbelow(1_000_000):06d}"
 
 
 def _consume_email_token(db: Session, raw: str, purpose: EmailTokenPurpose) -> EmailToken:
@@ -125,8 +131,9 @@ def register(request: Request, body: UserRegister, db: Session = Depends(get_db)
     db.flush()
     auth_service.ensure_preferences(db, user, body.preferred_currency, body.timezone)
 
-    raw_verify = _issue_email_token(db, user, EmailTokenPurpose.EMAIL_VERIFY, settings.EMAIL_VERIFY_TOKEN_HOURS, None, request)
-    result = email_service.send_welcome(user.email, user.full_name, user.public_id, raw_verify)
+    otp = _generate_otp()
+    raw_verify = _issue_email_token(db, user, EmailTokenPurpose.EMAIL_VERIFY, settings.EMAIL_VERIFY_TOKEN_HOURS, otp, request)
+    result = email_service.send_welcome(user.email, user.full_name, user.public_id, raw_verify, otp)
 
     notify(
         db, user, title="Welcome to PayPulse ??",
@@ -285,7 +292,9 @@ def me(user: User = Depends(get_current_user)):
     dependencies=[Depends(rate_limit(AUTH_LIMIT, scope="auth.verify_email"))],
 )
 def verify_email(request: Request, body: VerifyEmailReq, db: Session = Depends(get_db)):
-    return _verify(request, body.token, db)
+    if body.token:
+        return _verify(request, body.token, db)
+    return _verify_with_code(request, str(body.email), body.code, db)
 
 
 @router.get(
@@ -301,8 +310,33 @@ def _verify(request: Request, raw: str, db: Session) -> Message:
     tok = db.query(EmailToken).filter(EmailToken.token_hash == hash_token(raw)).first()
     if not tok or tok.used_at is not None or tok.expires_at <= utcnow():
         raise AppError("This verification link is invalid or has expired.", code="token_expired", status_code=400)
-    user = tok.user
     tok.used_at = utcnow()
+    return _finalize_verify(request, tok, db)
+
+
+def _verify_with_code(request: Request, email: str, code: str | None, db: Session) -> Message:
+    """Activate an account from the 6-digit code shipped in the welcome e-mail."""
+    user = db.query(User).filter(User.email == email.lower(), User.deleted_at.is_(None)).first()
+    tok = None
+    if user:
+        tok = (
+            db.query(EmailToken)
+            .filter(
+                EmailToken.user_id == user.id,
+                EmailToken.purpose == EmailTokenPurpose.EMAIL_VERIFY,
+                EmailToken.used_at.is_(None),
+            )
+            .order_by(EmailToken.id.desc())
+            .first()
+        )
+    if not tok or tok.expires_at <= utcnow() or not tok.payload or not code or not secrets.compare_digest(tok.payload, code):
+        raise AppError("This verification code is invalid or has expired.", code="token_expired", status_code=400)
+    tok.used_at = utcnow()
+    return _finalize_verify(request, tok, db)
+
+
+def _finalize_verify(request: Request, tok: EmailToken, db: Session) -> Message:
+    user = tok.user
     if tok.purpose == EmailTokenPurpose.EMAIL_CHANGE and tok.payload:
         if db.query(User.id).filter(User.email == tok.payload, User.id != user.id).first():
             raise ConflictError("That e-mail is now used by another account.", code="email_taken")
@@ -334,10 +368,11 @@ def _verify(request: Request, raw: str, db: Session) -> Message:
 def resend_verification(request: Request, body: ResendVerificationReq, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == body.email.lower(), User.deleted_at.is_(None)).first()
     if user and not user.email_verified:
-        raw = _issue_email_token(db, user, EmailTokenPurpose.EMAIL_VERIFY, settings.EMAIL_VERIFY_TOKEN_HOURS, None, request)
-        email_service.send_verification(user.email, user.full_name, raw)
+        otp = _generate_otp()
+        raw = _issue_email_token(db, user, EmailTokenPurpose.EMAIL_VERIFY, settings.EMAIL_VERIFY_TOKEN_HOURS, otp, request)
+        email_service.send_verification(user.email, user.full_name, raw, otp)
         db.commit()
-    return Message(message="If that e-mail is registered and unverified, a new link has been sent.")
+    return Message(message="If that e-mail is registered and unverified, a new code and link have been sent.")
 
 
 @router.post(
@@ -362,14 +397,17 @@ def resend_user_id(request: Request, body: ResendUserIdReq, db: Session = Depend
 )
 def forgot_password(request: Request, body: ForgotPasswordReq, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == body.email.lower(), User.deleted_at.is_(None)).first()
-    if user and user.account_status not in (AccountStatus.BANNED, AccountStatus.DELETED):
-        raw = _issue_email_token(db, user, EmailTokenPurpose.PASSWORD_RESET, settings.PASSWORD_RESET_TOKEN_HOURS, None, request)
-        email_service.send_password_reset(user.email, user.full_name, raw)
-        auth_service.record_security_event(db, event_type="PASSWORD_RESET_REQUESTED", severity=SecuritySeverity.LOW,
-                                           description="Password reset link requested.", user=user, request=request)
-        record_audit(db, action="PASSWORD_RESET_REQUESTED", resource_type="USER", actor=user, request=request)
-        db.commit()
-    return Message(message="If that e-mail is registered, a reset link has been sent.")
+    if not user or user.account_status in (AccountStatus.BANNED, AccountStatus.DELETED):
+        # Accurate response: the client named a specific address, so tell it the truth.
+        raise AppError("No account found with that e-mail address.", code="email_not_found", status_code=404)
+    raw = _issue_email_token(db, user, EmailTokenPurpose.PASSWORD_RESET, settings.PASSWORD_RESET_TOKEN_HOURS, None, request)
+    email_service.send_password_reset(user.email, user.full_name, raw)
+    auth_service.record_security_event(db, event_type="PASSWORD_RESET_REQUESTED", severity=SecuritySeverity.LOW,
+                                       description="Password reset link requested.", user=user, request=request)
+    record_audit(db, action="PASSWORD_RESET_REQUESTED", resource_type="USER", actor=user, request=request)
+    db.commit()
+    minutes = max(1, int(settings.PASSWORD_RESET_TOKEN_HOURS * 60))
+    return Message(message=f"Reset link sent. It expires in {minutes} minutes.")
 
 
 @router.post(

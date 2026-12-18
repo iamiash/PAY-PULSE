@@ -58,7 +58,8 @@ class Settings(BaseSettings):
     MAX_FAILED_LOGIN_ATTEMPTS: int = 5
     ACCOUNT_LOCKOUT_MINUTES: int = 15
     EMAIL_VERIFY_TOKEN_HOURS: int = 24
-    PASSWORD_RESET_TOKEN_HOURS: int = 2
+    # 3 minutes - deliberately short: reset links are single-use and high-value.
+    PASSWORD_RESET_TOKEN_HOURS: float = 3 / 60
     RATE_LIMIT_DEFAULT: str = "120/minute"
     RATE_LIMIT_AUTH: str = "10/minute"
     ADMIN_MFA_REQUIRED: bool = False  # flip to True once admins enrolled TOTP
