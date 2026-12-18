@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CalendarDays, CheckCircle2, Eye, EyeOff, Globe2, Loader2, LockKeyhole, Mail, MapPin, Phone, ShieldCheck, Sparkles, UserRound } from 'lucide-react';
+import { CalendarDays, CheckCircle2, Eye, EyeOff, Globe2, Loader2, LockKeyhole, Mail, MapPin, Phone, ShieldCheck, UserRound } from 'lucide-react';
 import { authApi } from '../api/authApi';
 import { getApiErrorMessage } from '../api/errors';
 import { useToast } from '../context/ToastContext';
@@ -36,8 +36,8 @@ type FloatingSelectProps = {
   children: React.ReactNode;
 };
 
-const focusGlow =
-  'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.5),0_0_24px_rgba(254,203,110,.14),inset_0_2px_8px_rgba(0,0,0,.5)]';
+const focusRing =
+  'focus-within:border-[#0C22DF] focus-within:shadow-[0_0_0_3px_rgba(12,34,223,.14)]';
 
 const normalizeDate = (value: string) => {
   if (!value) return '';
@@ -48,8 +48,8 @@ const normalizeDate = (value: string) => {
 };
 
 const FloatingField: React.FC<FloatingFieldProps> = ({ id, label, value, onChange, type = 'text', required, autoComplete, icon, rightSlot, onFocus, onBlur }) => (
-  <div className={`relative h-11 rounded-xl border border-white/10 bg-[#070B14]/95 transition-all duration-300 ${focusGlow}`}>
-    {icon && <div className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#FECB6E]">{icon}</div>}
+  <div className={`relative h-12 rounded-xl border border-[#D9DEE8] bg-white transition-all duration-200 ${focusRing}`}>
+    {icon && <div className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#0C22DF]">{icon}</div>}
     <input
       id={id}
       type={type}
@@ -60,9 +60,9 @@ const FloatingField: React.FC<FloatingFieldProps> = ({ id, label, value, onChang
       onFocus={onFocus}
       onBlur={onBlur}
       onChange={(e) => onChange(e.target.value)}
-      className={`peer h-full w-full rounded-xl border-0 bg-transparent ${icon ? 'pl-10' : 'pl-4'} pr-11 text-[13px] font-semibold text-white outline-none ring-0 placeholder-transparent shadow-none focus:bg-transparent focus:outline-none focus:ring-0`}
+      className={`peer h-full w-full rounded-xl border-0 bg-transparent ${icon ? 'pl-10' : 'pl-4'} pr-11 text-[14px] font-medium text-[#1F2430] outline-none ring-0 placeholder-transparent shadow-none focus:bg-transparent focus:outline-none focus:ring-0`}
     />
-    <label htmlFor={id} className={`pointer-events-none absolute ${icon ? 'left-10' : 'left-4'} top-1/2 z-20 -translate-y-1/2 rounded-md px-1.5 text-[13px] font-semibold text-slate-400 transition-all duration-300 ease-out peer-focus:left-3 peer-focus:top-0 peer-focus:bg-[#141A27] peer-focus:text-[11px] peer-focus:font-bold peer-focus:text-[#FECB6E] peer-[:not(:placeholder-shown)]:left-3 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:bg-[#141A27] peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-bold peer-[:not(:placeholder-shown)]:text-[#FECB6E]`}>
+    <label htmlFor={id} className={`pointer-events-none absolute ${icon ? 'left-10' : 'left-4'} top-1/2 z-20 -translate-y-1/2 rounded-md bg-white px-1.5 text-[14px] font-medium text-[#878AA1] transition-all duration-200 ease-out peer-focus:left-3 peer-focus:top-0 peer-focus:text-[11px] peer-focus:font-bold peer-focus:text-[#0C22DF] peer-[:not(:placeholder-shown)]:left-3 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-bold peer-[:not(:placeholder-shown)]:text-[#0C22DF]`}>
       {label}
     </label>
     {rightSlot}
@@ -70,20 +70,20 @@ const FloatingField: React.FC<FloatingFieldProps> = ({ id, label, value, onChang
 );
 
 const FloatingSelect: React.FC<FloatingSelectProps> = ({ id, label, value, onChange, icon, children }) => (
-  <div className={`relative h-11 rounded-xl border border-white/10 bg-[#070B14]/95 transition-all duration-300 ${focusGlow}`}>
-    {icon && <div className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#FECB6E]">{icon}</div>}
+  <div className={`relative h-12 rounded-xl border border-[#D9DEE8] bg-white transition-all duration-200 ${focusRing}`}>
+    {icon && <div className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#0C22DF]">{icon}</div>}
     <select
       id={id}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`h-full w-full cursor-pointer appearance-none rounded-xl border-0 bg-transparent ${icon ? 'pl-10' : 'pl-4'} pr-9 text-[13px] font-semibold text-white outline-none ring-0 focus:bg-transparent focus:outline-none focus:ring-0`}
+      className={`h-full w-full cursor-pointer appearance-none rounded-xl border-0 bg-transparent ${icon ? 'pl-10' : 'pl-4'} pr-9 text-[14px] font-medium text-[#1F2430] outline-none ring-0 focus:bg-transparent focus:outline-none focus:ring-0`}
     >
       {children}
     </select>
-    <label htmlFor={id} className="pointer-events-none absolute left-3 top-0 z-20 -translate-y-1/2 rounded-md bg-[#141A27] px-1.5 text-[10px] font-bold text-[#FECB6E]">
+    <label htmlFor={id} className="pointer-events-none absolute left-3 top-0 z-20 -translate-y-1/2 rounded-md bg-white px-1.5 text-[10px] font-bold text-[#0C22DF]">
       {label}
     </label>
-    <svg className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#FECB6E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#878AA1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="m6 9 6 6 6-6" />
     </svg>
   </div>
@@ -113,11 +113,11 @@ export const Register: React.FC = () => {
   const ruleResults = useMemo(() => passwordRules.map((rule) => ({ ...rule, ok: rule.test(password) })), [password]);
   const passwordScore = ruleResults.filter((r) => r.ok).length;
   const passwordStrength = useMemo(() => {
-    if (!password) return { label: 'Required', color: 'bg-slate-700', score: 0 };
+    if (!password) return { label: 'Required', color: 'bg-slate-300', score: 0 };
     if (passwordScore <= 1) return { label: 'Weak', color: 'bg-rose-500', score: 25 };
     if (passwordScore === 2) return { label: 'Medium', color: 'bg-amber-500', score: 50 };
-    if (passwordScore === 3) return { label: 'Strong', color: 'bg-cyan-400', score: 75 };
-    return { label: 'Enterprise Ready', color: 'bg-emerald-400', score: 100 };
+    if (passwordScore === 3) return { label: 'Strong', color: 'bg-sky-500', score: 75 };
+    return { label: 'Enterprise Ready', color: 'bg-emerald-500', score: 100 };
   }, [password, passwordScore]);
 
   const isEmailValid = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()), [email]);
@@ -181,24 +181,23 @@ export const Register: React.FC = () => {
     <div className={`relative min-h-screen overflow-hidden auth-bg-wrapper pp-auth-nextgen ${isFocused ? 'is-focused' : ''}`}>
       <div className="pointer-events-none absolute inset-0 pp-auth-orb-grid" />
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-5">
-        <section className="pp-auth-card pp-fade-up mx-auto w-full max-w-[660px] rounded-[1.75rem] p-6 shadow-2xl sm:p-7">
-          <div className="mb-5 text-center">
+        <section className="pp-auth-card pp-fade-up mx-auto w-full max-w-[660px] rounded-[18px] p-6 shadow-xl sm:p-7">
+          <div className="mb-7 text-center">
             <Link
               to="/"
-              className="mx-auto mb-3 inline-flex items-center gap-2 rounded-xl border border-[#FECB6E]/30 bg-[#FECB6E]/[.07] px-4 py-2 text-[13px] font-extrabold tracking-[.22em] text-[#FECB6E] transition hover:bg-[#FECB6E]/15 hover:text-white"
+              className="pp-brand inline-block text-[30px] font-extrabold tracking-[.26em] text-[#454650] transition hover:text-[#0C22DF]"
             >
               PAY-PULSE
             </Link>
-            <h1 className="bg-gradient-to-r from-[#FFE7B8] via-[#FECB6E] to-[#CBA378] bg-clip-text text-[26px] font-extrabold leading-tight tracking-tight text-transparent">
-              Create Account
-            </h1>
-            <p className="mt-1.5 text-xs font-medium text-[#B8B8AC]">Generate your PAY-PULSE User ID and start securely.</p>
+            <p className="pp-tagline mt-3 text-[10px] font-semibold uppercase tracking-[.18em] text-[#878AA1]">
+              Advanced Subscription Management Intelligence
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
-              <div className="mb-3 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.18em] text-[#FECB6E]">
-                <UserRound className="h-4 w-4" /> Personal Information
+            <div className="rounded-2xl border border-[#E4E8F0] bg-[#F8FAFD] p-4">
+              <div className="pp-section-title mb-3 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.18em] text-[#454650]">
+                <UserRound className="h-4 w-4 text-[#0C22DF]" /> Personal Information
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="sm:col-span-2">
@@ -221,9 +220,9 @@ export const Register: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
-              <div className="mb-3 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.18em] text-[#FECB6E]">
-                <LockKeyhole className="h-4 w-4" /> Account Credentials
+            <div className="rounded-2xl border border-[#E4E8F0] bg-[#F8FAFD] p-4">
+              <div className="pp-section-title mb-3 flex items-center gap-2 text-[11px] font-black uppercase tracking-[.18em] text-[#454650]">
+                <LockKeyhole className="h-4 w-4 text-[#0C22DF]" /> Account Credentials
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <FloatingField
@@ -240,7 +239,7 @@ export const Register: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute right-2 top-1/2 z-30 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg border border-white/10 bg-white/[.05] text-slate-300 transition hover:border-[#FECB6E]/40 hover:text-[#FECB6E]"
+                      className="absolute right-2 top-1/2 z-30 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg border border-[#D9DEE8] bg-white text-[#878AA1] transition hover:border-[#0C22DF]/40 hover:text-[#0C22DF]"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -261,56 +260,44 @@ export const Register: React.FC = () => {
               </div>
               <div className="mt-3 space-y-2">
                 <div className="flex justify-between text-[10px] font-bold">
-                  <span className="text-slate-400">Password Strength</span>
-                  <span className="text-white">{passwordStrength.label}</span>
+                  <span className="text-[#878AA1]">Password Strength</span>
+                  <span className="text-[#454650]">{passwordStrength.label}</span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-1.5 overflow-hidden rounded-full bg-[#E4E8F0]">
                   <div className={`h-full transition-all duration-300 ${passwordStrength.color}`} style={{ width: `${passwordStrength.score}%` }} />
                 </div>
                 <div className="grid gap-1 sm:grid-cols-2">
                   {ruleResults.map((rule) => (
-                    <span key={rule.label} className={`flex items-center gap-1.5 text-[10px] font-semibold ${rule.ok ? 'text-emerald-300' : 'text-[#B8B8AC]'}`}>
+                    <span key={rule.label} className={`flex items-center gap-1.5 text-[10px] font-semibold ${rule.ok ? 'text-[#0E9F6E]' : 'text-[#878AA1]'}`}>
                       <CheckCircle2 className="h-3 w-3" /> {rule.label}
                     </span>
                   ))}
-                  <span className={`flex items-center gap-1.5 text-[10px] font-semibold ${passwordsMatch ? 'text-emerald-300' : 'text-[#B8B8AC]'}`}>
+                  <span className={`flex items-center gap-1.5 text-[10px] font-semibold ${passwordsMatch ? 'text-[#0E9F6E]' : 'text-[#878AA1]'}`}>
                     <CheckCircle2 className="h-3 w-3" /> {confirmPassword ? (passwordsMatch ? 'Password matched' : 'Password does not match') : 'Confirm password'}
                   </span>
                 </div>
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[.03] p-3 text-[11px] text-slate-300">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E4E8F0] bg-white p-3 text-[11px] text-[#5A6478]">
               <input
                 type="checkbox"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]"
+                className="mt-0.5 h-4 w-4 rounded border-[#B5BCD2] accent-[#0C22DF]"
               />
               <span>
-                I agree to the <span className="font-bold text-[#FECB6E] underline">PAY-PULSE Terms &amp; Privacy Policy</span>. This creates a normal user account only.
+                I agree to the <span className="font-bold text-[#0C22DF] underline">PAY-PULSE Terms &amp; Privacy Policy</span>. This creates a normal user account only.
               </span>
             </label>
 
-            <button
-              type="submit"
-              disabled={isSubmitting || !isFormValid}
-              className="pp-premium-submit pp-shuffle-hover w-full !min-h-[2.9rem] !rounded-xl !text-[13px]"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Signing up...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-4 w-4" /> Sign Up
-                </>
-              )}
+            <button type="submit" disabled={isSubmitting || !isFormValid} className="pp-premium-submit pp-shuffle-hover w-full">
+              {isSubmitting ? 'Signing up...' : 'Sign Up'}
             </button>
 
-            <p className="text-center text-xs font-semibold text-slate-400">
+            <p className="text-center text-xs font-semibold text-[#878AA1]">
               Already have an account?{' '}
-              <Link to="/login" className="font-black text-[#FECB6E] transition hover:text-white">
+              <Link to="/login" className="font-black text-[#0C22DF] transition hover:text-[#0A1CB8]">
                 Sign in
               </Link>
             </p>

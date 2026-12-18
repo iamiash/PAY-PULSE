@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Fingerprint, Loader2, LockKeyhole, Mail, ShieldCheck, X } from 'lucide-react';
+import { Eye, EyeOff, Fingerprint, Loader2, Mail, X } from 'lucide-react';
 import { authApi } from '../api/authApi';
 import { getApiErrorMessage } from '../api/errors';
 import { useAuth } from '../context/AuthContext';
@@ -20,8 +20,8 @@ type FloatingInputProps = {
   onBlur?: () => void;
 };
 
-const focusGlow =
-  'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.5),0_0_24px_rgba(254,203,110,.14),inset_0_2px_8px_rgba(0,0,0,.5)]';
+const focusRing =
+  'focus-within:border-[#0C22DF] focus-within:shadow-[0_0_0_3px_rgba(12,34,223,.14)]';
 
 const FloatingInput: React.FC<FloatingInputProps> = ({
   id,
@@ -36,8 +36,8 @@ const FloatingInput: React.FC<FloatingInputProps> = ({
   onFocus,
   onBlur,
 }) => (
-  <div className={`relative h-11 rounded-xl border border-white/10 bg-[#070B14]/95 transition-all duration-300 ${focusGlow}`}>
-    <div className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#FECB6E]">{icon}</div>
+  <div className={`relative h-12 rounded-xl border border-[#D9DEE8] bg-white transition-all duration-200 ${focusRing}`}>
+    <div className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#0C22DF]">{icon}</div>
     <input
       id={id}
       type={type}
@@ -48,11 +48,11 @@ const FloatingInput: React.FC<FloatingInputProps> = ({
       onFocus={onFocus}
       onBlur={onBlur}
       onChange={(e) => onChange(e.target.value)}
-      className="peer h-full w-full rounded-xl border-0 bg-transparent px-11 pr-12 text-[13px] font-semibold text-white outline-none ring-0 placeholder-transparent shadow-none [appearance:textfield] focus:bg-transparent focus:outline-none focus:ring-0"
+      className="peer h-full w-full rounded-xl border-0 bg-transparent px-11 pr-12 text-[14px] font-medium text-[#1F2430] outline-none ring-0 placeholder-transparent shadow-none [appearance:textfield] focus:bg-transparent focus:outline-none focus:ring-0"
     />
     <label
       htmlFor={id}
-      className="pointer-events-none absolute left-10 top-1/2 z-20 -translate-y-1/2 rounded-md px-1.5 text-[13px] font-semibold text-slate-400 transition-all duration-300 ease-out peer-focus:left-3 peer-focus:top-0 peer-focus:bg-[#141A27] peer-focus:text-[11px] peer-focus:font-bold peer-focus:text-[#FECB6E] peer-[:not(:placeholder-shown)]:left-3 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:bg-[#141A27] peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-bold peer-[:not(:placeholder-shown)]:text-[#FECB6E]"
+      className="pointer-events-none absolute left-10 top-1/2 z-20 -translate-y-1/2 rounded-md bg-white px-1.5 text-[14px] font-medium text-[#878AA1] transition-all duration-200 ease-out peer-focus:left-3 peer-focus:top-0 peer-focus:text-[11px] peer-focus:font-bold peer-focus:text-[#0C22DF] peer-[:not(:placeholder-shown)]:left-3 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-bold peer-[:not(:placeholder-shown)]:text-[#0C22DF]"
     >
       {label}
     </label>
@@ -132,23 +132,19 @@ export const Login: React.FC = () => {
     <div className={`relative min-h-screen overflow-hidden auth-bg-wrapper pp-auth-nextgen ${isFocused ? 'is-focused' : ''}`}>
       <div className="pointer-events-none absolute inset-0 pp-auth-orb-grid" />
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-6">
-        <section className="pp-auth-card pp-fade-up relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[1.75rem] p-7 shadow-2xl">
-          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#FECB6E] to-transparent" />
+        <section className="pp-auth-card pp-fade-up relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[18px] p-7 shadow-xl">
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#0C22DF] to-transparent" />
 
-          <div className="mb-6 text-center">
+          <div className="mb-7 text-center">
             <Link
               to="/"
-              className="mx-auto mb-4 inline-flex items-center gap-2 rounded-xl border border-[#FECB6E]/30 bg-[#FECB6E]/[.07] px-4 py-2 text-[13px] font-extrabold tracking-[.22em] text-[#FECB6E] transition hover:bg-[#FECB6E]/15 hover:text-white"
+              className="pp-brand inline-block text-[30px] font-extrabold tracking-[.26em] text-[#454650] transition hover:text-[#0C22DF]"
             >
               PAY-PULSE
             </Link>
-            <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-[#FECB6E]/35 bg-[#FECB6E]/10 text-[#FECB6E] shadow-[0_0_28px_rgba(254,203,110,.18)]">
-              <LockKeyhole className="h-6 w-6" />
-            </div>
-            <h1 className="bg-gradient-to-r from-[#FFE7B8] via-[#FECB6E] to-[#CBA378] bg-clip-text text-[26px] font-extrabold leading-tight tracking-tight text-transparent">
-              Welcome back
-            </h1>
-            <p className="mt-1.5 text-xs font-medium text-[#B8B8AC]">Secure access to your PAY-PULSE workspace</p>
+            <p className="pp-tagline mt-3 text-[10px] font-semibold uppercase tracking-[.18em] text-[#878AA1]">
+              Advanced Subscription Management Intelligence
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -179,7 +175,7 @@ export const Login: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-2 top-1/2 z-30 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg border border-white/10 bg-white/[.05] text-slate-300 transition hover:border-[#FECB6E]/40 hover:text-[#FECB6E]"
+                  className="absolute right-2 top-1/2 z-30 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg border border-[#D9DEE8] bg-white text-[#878AA1] transition hover:border-[#0C22DF]/40 hover:text-[#0C22DF]"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -187,50 +183,35 @@ export const Login: React.FC = () => {
               }
             />
 
-            <div className="flex items-center justify-between gap-3 text-xs text-[#B8B8AC]">
+            <div className="flex items-center justify-between gap-3 text-xs text-[#878AA1]">
               <label className="flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={rememberDevice}
                   onChange={(e) => setRememberDevice(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]"
+                  className="h-4 w-4 rounded border-[#B5BCD2] accent-[#0C22DF]"
                 />
                 <span>Remember device</span>
               </label>
-              <Link to="/forgot-password" className="font-bold text-[#FECB6E] transition hover:text-white">
+              <Link to="/forgot-password" className="font-bold text-[#0C22DF] transition hover:text-[#0A1CB8]">
                 Forgot password?
               </Link>
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="pp-premium-submit pp-shuffle-hover w-full !min-h-[2.9rem] !rounded-xl !text-[13px]"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Signing in...
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="h-4 w-4" /> Sign In
-                </>
-              )}
+            <button type="submit" disabled={isSubmitting} className="pp-premium-submit pp-shuffle-hover w-full">
+              {isSubmitting ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
           <div className="mt-5">
-            <Link
-              to="/register"
-              className="pp-secondary-action pp-shuffle-hover w-full !min-h-[2.7rem] !rounded-xl text-center !text-[13px]"
-            >
-              Create Account
+            <Link to="/register" className="pp-secondary-action pp-shuffle-hover w-full text-center">
+              Sign Up
             </Link>
             <div className="mt-3 text-center">
               <button
                 type="button"
                 onClick={() => setShowForgotUserIdModal(true)}
-                className="text-[11px] font-bold text-[#B8B8AC] underline-offset-4 transition hover:text-[#FECB6E] hover:underline"
+                className="text-[11px] font-bold text-[#878AA1] underline-offset-4 transition hover:text-[#0C22DF] hover:underline"
               >
                 Forgot your User ID?
               </button>
@@ -240,21 +221,21 @@ export const Login: React.FC = () => {
       </div>
 
       {showForgotUserIdModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="pp-auth-card pp-fade-up relative w-full max-w-[380px] rounded-2xl p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#454650]/45 p-4">
+          <div className="pp-auth-card pp-fade-up relative w-full max-w-[380px] rounded-[18px] p-6 shadow-xl">
             <button
               type="button"
               onClick={() => setShowForgotUserIdModal(false)}
               aria-label="Close"
-              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[.05] text-slate-400 transition hover:border-[#FECB6E]/40 hover:text-[#FECB6E]"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-lg border border-[#D9DEE8] bg-white text-[#878AA1] transition hover:border-[#0C22DF]/40 hover:text-[#0C22DF]"
             >
               <X className="h-4 w-4" />
             </button>
-            <div className="mb-3 grid h-11 w-11 place-items-center rounded-xl border border-[#FECB6E]/35 bg-[#FECB6E]/10 text-[#FECB6E]">
+            <div className="mb-3 grid h-11 w-11 place-items-center rounded-xl border border-[#0C22DF]/25 bg-[#0C22DF]/[.07] text-[#0C22DF]">
               <Mail className="h-5 w-5" />
             </div>
-            <h3 className="text-lg font-extrabold text-[#FECB6E]">Recover User ID</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#B8B8AC]">
+            <h3 className="text-lg font-extrabold text-[#454650]">Recover User ID</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#878AA1]">
               Enter your registered e-mail. If an account exists, your User ID will be sent to you.
             </p>
             <form onSubmit={handleRecoverUserId} className="mt-4 space-y-3">
@@ -268,18 +249,10 @@ export const Login: React.FC = () => {
                 icon={<Mail className="h-4 w-4" />}
               />
               <div className="grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setShowForgotUserIdModal(false)}
-                  className="pp-secondary-action !min-h-[2.6rem] !rounded-xl"
-                >
+                <button type="button" onClick={() => setShowForgotUserIdModal(false)} className="pp-secondary-action">
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  disabled={isRecovering}
-                  className="pp-premium-submit !min-h-[2.6rem] !rounded-xl !text-[12px]"
-                >
+                <button type="submit" disabled={isRecovering} className="pp-premium-submit">
                   {isRecovering ? 'Sending...' : 'Send ID'}
                 </button>
               </div>
