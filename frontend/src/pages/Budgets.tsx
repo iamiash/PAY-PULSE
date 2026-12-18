@@ -172,7 +172,7 @@ export const Budgets: React.FC = () => {
 
       {budgets.length === 0 ? (
         <div className="glass-card-3d rounded-3xl p-12 border border-white/10 text-center text-white">
-          <Target className="w-10 h-10 mx-auto text-slate-500" />
+          <Target className="w-10 h-10 mx-auto text-[#B8B8AC]" />
           <p className="mt-4 font-semibold">No budgets yet</p>
           <p className="text-sm text-slate-400 mt-1">Create your first category budget to get overspend alerts.</p>
           <button onClick={openCreate} className="mt-5 px-5 py-2.5 rounded-xl bg-[#FECB6E] text-[#1A1C25] font-semibold text-sm hover:bg-[#fede95] transition">
@@ -222,7 +222,7 @@ export const Budgets: React.FC = () => {
 
       {/* Create / edit modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/65 backdrop-blur-md p-4">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/65 p-4">
           <div className="glass-card-3d rounded-2xl max-w-md w-full p-6 text-white border border-[#FECB6E]/40 bg-gradient-to-b from-[#2A2D3E]/95 to-[#1A1D27]/98 shadow-[0_25px_50px_rgba(0,0,0,0.85)]">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold">{editing ? 'Edit Budget' : 'New Budget'}</h2>

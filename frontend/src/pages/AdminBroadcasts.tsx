@@ -148,7 +148,7 @@ export const AdminBroadcasts: React.FC = () => {
                   {BROADCAST_AUDIENCES.map((a) => <option key={a} value={a} className="bg-[#171E25]">{a[0].toUpperCase() + a.slice(1)}</option>)}
                 </select>
                 {audienceCount !== null && (
-                  <p className="mt-1 text-[11px] text-slate-500 flex items-center gap-1"><Users className="w-3 h-3" /> {audienceCount} recipient{audienceCount === 1 ? '' : 's'}</p>
+                  <p className="mt-1 text-[11px] text-[#B8B8AC] flex items-center gap-1"><Users className="w-3 h-3" /> {audienceCount} recipient{audienceCount === 1 ? '' : 's'}</p>
                 )}
               </div>
               <div>
@@ -179,7 +179,7 @@ export const AdminBroadcasts: React.FC = () => {
                 onChange={(e) => setForm((f) => ({ ...f, scheduled_for: e.target.value }))}
                 className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#CBA378]/30 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/70 outline-none [color-scheme:dark]"
               />
-              <p className="mt-1 text-[11px] text-slate-500 flex items-center gap-1"><Clock className="w-3 h-3" /> Leave empty to send immediately.</p>
+              <p className="mt-1 text-[11px] text-[#B8B8AC] flex items-center gap-1"><Clock className="w-3 h-3" /> Leave empty to send immediately.</p>
             </div>
             <div className="flex items-center gap-5 pt-1">
               <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
@@ -212,9 +212,9 @@ export const AdminBroadcasts: React.FC = () => {
                   <div key={b.id} className="flex items-start justify-between gap-3 rounded-2xl bg-white/[0.03] border border-white/5 px-4 py-3">
                     <div className="min-w-0">
                       <p className="text-sm font-semibold truncate">{b.title}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Sends {new Date(b.scheduled_for!).toLocaleString()} · audience: {b.audience}</p>
+                      <p className="text-[11px] text-[#B8B8AC] mt-0.5">Sends {new Date(b.scheduled_for!).toLocaleString()} · audience: {b.audience}</p>
                     </div>
-                    <button onClick={() => setWithdrawTarget(b)} className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 transition" title="Cancel scheduled broadcast">
+                    <button onClick={() => setWithdrawTarget(b)} className="p-1.5 rounded-lg text-[#B8B8AC] hover:text-red-400 transition" title="Cancel scheduled broadcast">
                       <X className="w-4 h-4" />
                     </button>
                   </div>
@@ -228,7 +228,7 @@ export const AdminBroadcasts: React.FC = () => {
             {loading ? (
               <div className="space-y-3 mt-4">{[...Array(3)].map((_, i) => <Skeleton key={i} className="h-20" />)}</div>
             ) : history.length === 0 ? (
-              <p className="text-xs text-slate-500 mt-4">No broadcasts sent yet.</p>
+              <p className="text-xs text-[#B8B8AC] mt-4">No broadcasts sent yet.</p>
             ) : (
               <div className="space-y-2.5 mt-4">
                 {history.map((b) => {
@@ -242,16 +242,16 @@ export const AdminBroadcasts: React.FC = () => {
                           <div className="flex items-center gap-2">
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${sev.classes}`}><SevIcon className="w-3 h-3" />{sev.label}</span>
                             {b.is_pinned && <Pin className="w-3 h-3 text-[#FECB6E]" />}
-                            <span className="text-[10px] text-slate-500">{b.audience}</span>
+                            <span className="text-[10px] text-[#B8B8AC]">{b.audience}</span>
                           </div>
                           <p className="text-sm font-semibold mt-1.5 truncate">{b.title}</p>
                           <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">{b.message}</p>
                         </div>
-                        <button onClick={() => setWithdrawTarget(b)} className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 transition shrink-0" title="Withdraw broadcast">
+                        <button onClick={() => setWithdrawTarget(b)} className="p-1.5 rounded-lg text-[#B8B8AC] hover:text-red-400 transition shrink-0" title="Withdraw broadcast">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2.5 text-[11px] text-slate-500">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2.5 text-[11px] text-[#B8B8AC]">
                         <span className="flex items-center gap-1"><Users className="w-3 h-3" /> {b.recipient_count ?? 0} reached</span>
                         <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {b.read_count ?? 0} read ({readPct}%)</span>
                         <span>{b.sent_at ? `Sent ${new Date(b.sent_at).toLocaleString()}` : `Created ${new Date(b.created_at).toLocaleString()}`}</span>

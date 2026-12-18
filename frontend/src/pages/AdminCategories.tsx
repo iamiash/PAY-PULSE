@@ -214,7 +214,7 @@ export const AdminCategories: React.FC = () => {
 
       {/* CATEGORIES GRID */}
       {loading && categories.length === 0 ? (
-        <div className="py-20 text-center text-slate-500"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></div>
+        <div className="py-20 text-center text-[#B8B8AC]"><Loader2 className="w-6 h-6 animate-spin mx-auto" /></div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((cat) => {
@@ -300,14 +300,14 @@ export const AdminCategories: React.FC = () => {
             );
           })}
           {filtered.length === 0 && !loading && (
-            <p className="col-span-full py-16 text-center text-xs text-slate-500">No categories match your filter.</p>
+            <p className="col-span-full py-16 text-center text-xs text-[#B8B8AC]">No categories match your filter.</p>
           )}
         </div>
       )}
 
       {/* CREATE / EDIT MODAL */}
       {isEditModalOpen && editingCategory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-md border border-[#FECB6E]/40 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center border-b border-[#FECB6E]/20 pb-3">
               <h3 className="text-lg font-black text-white">
@@ -403,7 +403,7 @@ export const AdminCategories: React.FC = () => {
 
       {/* DELETE CONFIRM */}
       {isDeleteModalOpen && deletingCategory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-rose-500/40 space-y-4 shadow-2xl">
             <div className="flex items-center gap-3 text-rose-400 border-b border-rose-500/20 pb-3">
               <ShieldAlert className="w-6 h-6" />

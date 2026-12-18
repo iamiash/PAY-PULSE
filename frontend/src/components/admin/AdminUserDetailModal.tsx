@@ -145,7 +145,7 @@ export const AdminUserDetailModal: React.FC<
   ] as const;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
 
       <div className="w-full max-w-4xl bg-[#1A1D27] border border-[#FECB6E]/40 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
 
@@ -581,7 +581,7 @@ export const AdminUserDetailModal: React.FC<
 
                           </p>
 
-                          <p className="text-[10px] text-slate-500 mt-1">
+                          <p className="text-[10px] text-[#B8B8AC] mt-1">
 
                             Renewal:
                             {' '}
@@ -779,7 +779,7 @@ export const AdminUserDetailModal: React.FC<
                               && act.ip !== 'N/A'
                               && (
 
-                              <p className="text-[9px] text-slate-500 mt-1 font-mono">
+                              <p className="text-[9px] text-[#B8B8AC] mt-1 font-mono">
 
                                 IP:
                                 {' '}

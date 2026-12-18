@@ -169,7 +169,7 @@ export const Renewals: React.FC = () => {
 
         <div className="flex items-center gap-3 text-xs font-bold text-[#B8B8AC]">
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#FECB6E]"></span> Renewal Date</span>
-          {loading && <span className="text-[10px] text-slate-500">Loading…</span>}
+          {loading && <span className="text-[10px] text-[#B8B8AC]">Loading…</span>}
         </div>
 
         {/* Calendar Grid Header */}
@@ -221,7 +221,7 @@ export const Renewals: React.FC = () => {
             </button>
           </div>
           {selectedDaySubs.items.length === 0 ? (
-            <p className="text-xs text-slate-500 py-4 text-center">No renewals scheduled for this day.</p>
+            <p className="text-xs text-[#B8B8AC] py-4 text-center">No renewals scheduled for this day.</p>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
               {selectedDaySubs.items.map((sub) => (
@@ -242,7 +242,7 @@ export const Renewals: React.FC = () => {
                     <span className="text-slate-400">{sub.plan_type} · {sub.billing_cycle}</span>
                     <span className="font-black text-[#FECB6E]">{formatCurrency(Number(sub.cost) || 0, String(sub.currency || currency))}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-slate-500">
+                  <div className="flex items-center justify-between text-[10px] text-[#B8B8AC]">
                     <span>{getPaymentBadge(sub)}</span>
                     {sub.auto_renewal
                       ? <span className="flex items-center gap-1 text-emerald-400"><CheckCircle2 className="w-3 h-3" /> Auto-renews</span>
@@ -252,7 +252,7 @@ export const Renewals: React.FC = () => {
               ))}
             </div>
           )}
-          <p className="text-[10px] text-slate-500 flex items-center gap-1.5 pt-1">
+          <p className="text-[10px] text-[#B8B8AC] flex items-center gap-1.5 pt-1">
             <ShieldCheck className="w-3.5 h-3.5 text-[#FECB6E]" />
             Reminder emails are sent per your reminder settings ({formatDate(selectedDaySubs?.items[0]?.next_billing_date)} shown per subscription).
           </p>

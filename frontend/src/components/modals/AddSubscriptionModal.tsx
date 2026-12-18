@@ -252,11 +252,11 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 overflow-y-auto">
       <div className="glass-card-lighter-zenta rounded-3xl w-full max-w-2xl flex flex-col max-h-[85vh] shadow-[0_25px_60px_rgba(0,0,0,0.85)] relative text-white my-auto border border-[#CBA378]/40 overflow-hidden bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98 backdrop-blur-2xl">
         
         {showConfirmModal && (
-          <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-hidden">
+          <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 p-4 overflow-hidden">
             <div className="glass-card-lighter-zenta border border-[#FECB6E]/40 p-6 rounded-2xl max-w-md w-full shadow-2xl text-white space-y-4 text-center my-auto">
               <h3 className="text-lg font-black text-[#FECB6E]">Confirm New Subscription</h3>
               <p className="text-xs text-slate-300 leading-relaxed">

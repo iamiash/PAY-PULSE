@@ -49,7 +49,7 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       <div
-        className={`fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-black/80 transition-opacity duration-300 ${
           isClosing ? 'opacity-0' : 'opacity-100'
         }`}
         onClick={handleConfirmClose}

@@ -432,7 +432,7 @@ export const AdminSubscriptions: React.FC = () => {
 
             </span>
 
-            <p className="text-[9px] text-slate-500">
+            <p className="text-[9px] text-[#B8B8AC]">
 
               {subscriptionUsage.length}
               {' '}
@@ -507,7 +507,7 @@ export const AdminSubscriptions: React.FC = () => {
 
                   <div className="mt-3">
 
-                    <p className="text-[9px] text-slate-500 uppercase font-black mb-2">
+                    <p className="text-[9px] text-[#B8B8AC] uppercase font-black mb-2">
 
                       Users
 
@@ -531,7 +531,7 @@ export const AdminSubscriptions: React.FC = () => {
 
                             </p>
 
-                            <p className="text-[8px] text-slate-500 mt-0.5">
+                            <p className="text-[8px] text-[#B8B8AC] mt-0.5">
 
                               {
                                 group.userNames[
@@ -552,7 +552,7 @@ export const AdminSubscriptions: React.FC = () => {
 
                   <div className="mt-3 pt-2 border-t border-slate-700/40 flex justify-between">
 
-                    <span className="text-[9px] text-slate-500">
+                    <span className="text-[9px] text-[#B8B8AC]">
 
                       Total records
 
@@ -591,7 +591,7 @@ export const AdminSubscriptions: React.FC = () => {
 
             </h2>
 
-            <p className="text-[9px] text-slate-500 mt-0.5">
+            <p className="text-[9px] text-[#B8B8AC] mt-0.5">
 
               Every subscription record currently stored in the platform database
 
