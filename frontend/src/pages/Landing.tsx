@@ -84,7 +84,7 @@ export const Landing: React.FC = () => {
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1817]/80 border border-[#FECB6E]/30 text-[11px] font-semibold text-[#FECB6E] mb-6 shadow-inner">
           <Sparkles className="w-3.5 h-3.5 text-[#FECB6E]" />
-          <span>Next-Generation Subscription Management Platform</span>
+          <span>Advanced Subscription Management Intelligence</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#EFE6D6] to-[#CBA378] leading-tight max-w-3xl mb-4">
@@ -235,7 +235,7 @@ export const Landing: React.FC = () => {
               <span className="font-bold text-sm text-[#FFD89B]">PAY-PULSE</span>
             </div>
             <p className="text-[11px] text-[#B8B8AC]">
-              Smart Subscription Tracker and Financial Outgoing Management Platform.
+              Advanced Subscription Management Intelligence.
             </p>
           </div>
 

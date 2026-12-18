@@ -46,7 +46,7 @@ def _layout(title: str, preheader: str, body_html: str, cta_label: str | None = 
 <table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;width:100%;background:#111827;border:1px solid rgba(254,203,110,.25);border-radius:20px;overflow:hidden">
 <tr><td style="padding:28px 36px 8px;text-align:center">
   <div style="font-size:26px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#FECB6E">PAY-PULSE</div>
-  <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B7280;margin-top:2px">Subscription Intelligence</div>
+  <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B7280;margin-top:2px">Advanced Subscription Management Intelligence</div>
 </td></tr>
 <tr><td style="padding:8px 36px 0"><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(254,203,110,.5),transparent)"></div></td></tr>
 <tr><td style="padding:24px 36px 8px;color:#E5E7EB;font-size:15px;line-height:1.65">{body_html}</td></tr>

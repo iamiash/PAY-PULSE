@@ -88,7 +88,7 @@ export const AdminDashboard: React.FC = () => {
             Platform Command Center
           </h1>
           <p className="text-xs font-bold text-[#B8B8AC] mt-1">
-            Dynamic user-account counts, subscription intelligence, and security supervision
+            Dynamic user-account counts, Advanced Subscription Management Intelligence, and security supervision
           </p>
         </div>
         <button

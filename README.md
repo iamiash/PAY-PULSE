@@ -1,4 +1,4 @@
-# PAY-PULSE — Smart Subscription Tracker & Management Platform
+# PAY-PULSE — Advanced Subscription Management Intelligence
 
 [![Backend](https://img.shields.io/badge/backend-FastAPI%202.0-009688?logo=fastapi&logoColor=white)](#tech-stack)
 [![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-61dafb?logo=react&logoColor=white)](#tech-stack)
