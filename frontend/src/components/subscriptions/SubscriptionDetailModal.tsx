@@ -33,7 +33,7 @@ export const SubscriptionDetailModal: React.FC<Props> = ({ subscription, onClose
   };
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-hidden">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-4 overflow-hidden">
       <div className="glass-card-lighter-zenta rounded-3xl p-5 sm:p-6 max-w-xl w-full shadow-[0_25px_60px_rgba(0,0,0,0.85)] relative text-white space-y-4 max-h-[88vh] overflow-y-auto my-auto border border-[#CBA378]/40 bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98 backdrop-blur-2xl custom-scrollbar">
         
         {/* Top Close Button */}

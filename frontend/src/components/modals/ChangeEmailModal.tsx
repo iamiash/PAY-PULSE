@@ -58,7 +58,7 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
       <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-md border border-[#FECB6E]/40 space-y-5 relative shadow-[0_25px_60px_rgba(0,0,0,0.95)]">
         
         {/* Header */}

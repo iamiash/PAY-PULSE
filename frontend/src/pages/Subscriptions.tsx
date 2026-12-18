@@ -476,7 +476,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
       )}
 
       {costBreakdownModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-2xl relative space-y-4 border border-[#CBA378]/40 bg-[#1A1D27]/98 text-white">
             <button 
               onClick={() => setCostBreakdownModal(null)} 

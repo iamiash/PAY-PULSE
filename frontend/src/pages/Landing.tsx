@@ -278,7 +278,7 @@ export const Landing: React.FC = () => {
 
       {/* Info Modals */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-md relative space-y-3">
             <button 
               onClick={() => setActiveModal(null)}

@@ -222,7 +222,7 @@ export const Budgets: React.FC = () => {
 
       {/* Create / edit modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/65 backdrop-blur-md p-4">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/65 p-4">
           <div className="glass-card-3d rounded-2xl max-w-md w-full p-6 text-white border border-[#FECB6E]/40 bg-gradient-to-b from-[#2A2D3E]/95 to-[#1A1D27]/98 shadow-[0_25px_50px_rgba(0,0,0,0.85)]">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold">{editing ? 'Edit Budget' : 'New Budget'}</h2>
