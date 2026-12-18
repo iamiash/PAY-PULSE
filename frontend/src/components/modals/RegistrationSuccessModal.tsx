@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface RegistrationSuccessModalProps {
   isOpen: boolean;
   userId: string;
   emailSent: boolean;
+  email?: string;
   onClose: () => void;
 }
 
@@ -11,11 +13,13 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
   isOpen,
   userId,
   emailSent,
+  email,
   onClose,
 }) => {
   const [copied, setCopied] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [shouldRender, setShouldRender] = useState(isOpen);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (isOpen) {
@@ -106,7 +110,7 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
           </div>
           <p className="text-[9.5px] text-[#B8B8AC] leading-snug">
             {emailSent
-              ? "We've also sent your User ID to your registered email address."
+              ? "We've sent your User ID and a 6-digit verification code to your registered email."
               : 'Could not send email automatically. Please copy and save your User ID manually.'}
           </p>
         </div>
@@ -115,6 +119,15 @@ export const RegistrationSuccessModal: React.FC<RegistrationSuccessModalProps> =
           This User ID is permanent and cannot be changed. Save it to log in.
         </p>
 
+        {emailSent && email && (
+          <button
+            type="button"
+            onClick={() => navigate(`/verify-email?email=${encodeURIComponent(email)}`)}
+            className="w-full mb-2 py-2.5 rounded-xl btn-3d-jupiter-sm text-xs font-bold tracking-wider uppercase btn-outline-amber transition-all active:scale-98"
+          >
+            Enter 6-Digit Verification Code
+          </button>
+        )}
         <button
           type="button"
           onClick={handleConfirmClose}

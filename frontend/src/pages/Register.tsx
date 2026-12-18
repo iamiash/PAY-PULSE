@@ -223,7 +223,7 @@ export const Register: React.FC = () => {
         </section>
       </div>
 
-      <RegistrationSuccessModal isOpen={modalOpen} userId={generatedUserId} emailSent={emailSentStatus} onClose={() => { setModalOpen(false); navigate('/login'); }} />
+      <RegistrationSuccessModal isOpen={modalOpen} userId={generatedUserId} emailSent={emailSentStatus} email={email} onClose={() => { setModalOpen(false); navigate('/login'); }} />
     </div>
   );
 };

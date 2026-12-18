@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { authApi } from '../api/authApi';
+import { getApiErrorMessage } from '../api/errors';
 import { useToast } from '../context/ToastContext';
 
 export const ForgotPassword: React.FC = () => {
@@ -22,12 +23,12 @@ export const ForgotPassword: React.FC = () => {
 
     try {
       setIsSubmitting(true);
-      await authApi.forgotPassword({ email: email.trim().toLowerCase() });
-      showToast('Check your email for password reset instructions.', 'info');
+      const res = await authApi.forgotPassword({ email: email.trim().toLowerCase() });
+      showToast(res.data.message, 'info');
       setStep(2);
-    } catch (err: any) {
-      showToast('Check your email for password reset instructions.', 'info');
-      setStep(2);
+    } catch (err: unknown) {
+      // Accurate notify: the backend states exactly whether the address exists.
+      showToast(getApiErrorMessage(err, 'Unable to send the reset link.'), 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -51,9 +52,8 @@ export const ForgotPassword: React.FC = () => {
       });
       showToast('Password reset successful! Please login.', 'success');
       navigate('/login');
-    } catch (err: any) {
-      const msg = err.response?.data?.detail || 'Failed to reset password';
-      showToast(msg, 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err, 'Failed to reset password'), 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -103,7 +103,7 @@ export const ForgotPassword: React.FC = () => {
         ) : (
           <form onSubmit={handleReset} className="space-y-3">
             <p className="text-[11px] text-emerald-400 text-center font-semibold">
-              Step 2: Check your email for the token and set a new password.
+              Step 2: Enter the reset token from your email (valid 3 minutes) and set a new password.
             </p>
 
             <div className="floating-input-group">
