@@ -160,7 +160,7 @@ export const ForgotPassword: React.FC = () => {
 
         <div className="pt-1 text-center">
           <Link to="/login" className="text-[10px] text-[#B8B8AC] hover:text-[#FECB6E] transition">
-            â† Remember your password? Back to Login
+            ← Remember your password? Back to Login
           </Link>
         </div>
       </div>

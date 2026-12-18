@@ -29,15 +29,15 @@ export const SubscriptionCard: React.FC<Props> = ({ subscription, onClick, onEdi
 
   const getPaymentSourceText = () => {
     if (subscription.payment_type === 'card' && subscription.card) {
-      return `${subscription.card.card_type || 'Card'} â€¢${subscription.card.masked_card_number?.slice(-4) || '4921'}`;
+      return `${subscription.card.card_type || 'Card'} •${subscription.card.masked_card_number?.slice(-4) || '4921'}`;
     }
     if (subscription.payment_type === 'bank' && subscription.bank) {
-      return `${subscription.bank.bank_name || 'Bank'} â€¢${subscription.bank.masked_account_number?.slice(-4) || '1234'}`;
+      return `${subscription.bank.bank_name || 'Bank'} •${subscription.bank.masked_account_number?.slice(-4) || '1234'}`;
     }
     if (subscription.payment_type === 'mobile_banking' && subscription.mobile) {
-      return `${subscription.mobile.provider?.toUpperCase() || 'Mobile'} â€¢${subscription.mobile.mobile_number?.slice(-4) || '5678'}`;
+      return `${subscription.mobile.provider?.toUpperCase() || 'Mobile'} •${subscription.mobile.mobile_number?.slice(-4) || '5678'}`;
     }
-    return 'Visa â€¢4921';
+    return 'Visa •4921';
   };
 
   return (
@@ -112,7 +112,7 @@ export const SubscriptionCard: React.FC<Props> = ({ subscription, onClick, onEdi
       <div className="pt-2 border-t border-[#CBA378]/20 flex justify-between items-center">
         <div>
           <span className="text-base font-black text-white">
-            {subscription.currency === 'BDT' ? 'à§³' : '$'}{subscription.cost}
+            {subscription.currency === 'BDT' ? '৳' : '$'}{subscription.cost}
           </span>
           <span className="text-[10px] text-[#B8B8AC]">/{subscription.billing_cycle?.toLowerCase() || 'monthly'}</span>
         </div>

@@ -77,7 +77,7 @@ export const AdminProfile: React.FC = () => {
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               className="w-full bg-[#141620] text-xs font-bold text-white px-4 py-2.5 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-[#FECB6E]"
-              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+              placeholder="••••••••"
             />
           </div>
           <div className="space-y-1">
@@ -87,7 +87,7 @@ export const AdminProfile: React.FC = () => {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               className="w-full bg-[#141620] text-xs font-bold text-white px-4 py-2.5 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-[#FECB6E]"
-              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+              placeholder="••••••••"
             />
           </div>
         </div>

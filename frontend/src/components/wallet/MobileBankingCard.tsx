@@ -40,7 +40,7 @@ export const MobileBankingCard: React.FC<Props> = ({ mobile, usageCount = 0, onV
           </div>
         </div>
         <span className="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold flex items-center gap-1 shrink-0">
-          <CheckCircle2 className="w-3 h-3 text-emerald-400" /> Active âœ“
+          <CheckCircle2 className="w-3 h-3 text-emerald-400" /> Active ✓
         </span>
       </div>
 

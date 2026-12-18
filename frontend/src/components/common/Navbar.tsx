@@ -78,7 +78,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
             type: 'subscription',
             path: `/subscriptions/${sub.id}`,
             category: 'Subscription',
-            subtext: `${sub.plan_type} â€¢ ${sub.currency || 'à§³'}${sub.cost}`,
+            subtext: `${sub.plan_type} • ${sub.currency || '৳'}${sub.cost}`,
             subscription: sub,
           });
         });
@@ -106,7 +106,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
               type: 'payment_method',
               path: '/wallet',
               category: 'Payment Method',
-              subtext: `${card.card_type} â€¢ ${card.masked_card_number}`,
+              subtext: `${card.card_type} • ${card.masked_card_number}`,
             });
           }
         });
@@ -119,7 +119,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
               type: 'payment_method',
               path: '/wallet',
               category: 'Payment Method',
-              subtext: `Branch: ${bank.branch_name} â€¢ ${bank.masked_account_number}`,
+              subtext: `Branch: ${bank.branch_name} • ${bank.masked_account_number}`,
             });
           }
         });

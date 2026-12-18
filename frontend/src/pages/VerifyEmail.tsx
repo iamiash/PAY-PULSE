@@ -60,9 +60,9 @@ export const VerifyEmail: React.FC = () => {
           {status === 'success' && (
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
-                âœ“
+                ✓
               </div>
-              <h2 className="text-base font-bold text-white">âœ“ Email Verified</h2>
+              <h2 className="text-base font-bold text-white">✓ Email Verified</h2>
               <p className="text-xs text-[#B8B8AC]">{message}</p>
             </div>
           )}
@@ -70,7 +70,7 @@ export const VerifyEmail: React.FC = () => {
           {status === 'expired' && (
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
-                âš 
+                ⚠
               </div>
               <h2 className="text-base font-bold text-amber-300">Verification Expired</h2>
               <p className="text-xs text-[#B8B8AC]">{message}</p>
@@ -80,7 +80,7 @@ export const VerifyEmail: React.FC = () => {
           {status === 'invalid' && (
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center mx-auto text-rose-400">
-                âœ•
+                ✕
               </div>
               <h2 className="text-base font-bold text-rose-300">Invalid Link</h2>
               <p className="text-xs text-[#B8B8AC]">{message}</p>
