@@ -814,6 +814,28 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   letter-spacing: -0.02em;
 }
 .pp-auth-nextgen .pp-auth-card {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+
+/* ============================================================
+   PAY-PULSE AUTH PREMIUM v3 - modal motion, date picker
+   ============================================================ */
+.pp-fade-up {
+  animation: ppFadeUp .38s cubic-bezier(.22, .9, .3, 1) both;
+}
+@keyframes ppFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pp-auth-nextgen input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1 !important;
+  width: 18px !important;
+  height: 18px !important;
+  cursor: pointer !important;
+  filter: invert(84%) sepia(58%) saturate(720%) hue-rotate(345deg) brightness(106%) contrast(98%) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-fade-up { animation: none; }
 }
