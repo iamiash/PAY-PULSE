@@ -28,7 +28,7 @@ export const ForgotPassword: React.FC = () => {
       setStep(2);
     } catch (err: unknown) {
       // Accurate notify: the backend states exactly whether the address exists.
-      showToast(getApiErrorMessage(err, 'Unable to send the reset link.'), 'error');
+      showToast(getApiErrorMessage(err, 'Unable to send the reset code.'), 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -97,13 +97,13 @@ export const ForgotPassword: React.FC = () => {
               disabled={isSubmitting}
               className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase transition-all btn-outline-amber disabled:opacity-50"
             >
-              {isSubmitting ? 'Sending Link...' : 'Send Reset Link'}
+              {isSubmitting ? 'Sending Code...' : 'Send Reset Code'}
             </button>
           </form>
         ) : (
           <form onSubmit={handleReset} className="space-y-3">
-            <p className="text-[11px] text-emerald-400 text-center font-semibold">
-              Step 2: Enter the reset token from your email (valid 3 minutes) and set a new password.
+            <p className="text-[11px] text-[#7BC99B] text-center font-semibold">
+              Step 2: Enter the 6-digit code from your email (valid 3 minutes) and set a new password.
             </p>
 
             <div className="floating-input-group">
@@ -114,10 +114,10 @@ export const ForgotPassword: React.FC = () => {
                 value={resetToken}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
-                onChange={(e) => setResetToken(e.target.value)}
+                inputMode="numeric" maxLength={6} onChange={(e) => setResetToken(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 className="floating-input-sm glow-cyan text-center font-mono tracking-wider"
               />
-              <label className="floating-label-sm">Reset Token</label>
+              <label className="floating-label-sm">Reset Code</label>
             </div>
 
             <div className="floating-input-group">

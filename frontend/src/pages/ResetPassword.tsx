@@ -36,7 +36,7 @@ export const ResetPassword: React.FC = () => {
     urlToken ? 'validating' : 'invalid'
   );
   const [statusMessage, setStatusMessage] = useState<string>(
-    urlToken ? 'Checking your reset link...' : 'No reset token found in this link.'
+    urlToken ? 'Checking your reset link...' : 'No code in this link - enter your 6-digit code below.'
   );
 
   const [newPassword, setNewPassword] = useState('');
@@ -216,20 +216,20 @@ export const ResetPassword: React.FC = () => {
               {status === 'expired' ? '⚠' : '✕'}
             </div>
             <h2 className={`text-base font-bold ${status === 'expired' ? 'text-amber-300' : 'text-rose-300'}`}>
-              {status === 'expired' ? 'Reset Link Expired' : 'Invalid Reset Link'}
+              {status === 'expired' ? 'Reset Code Expired' : 'Enter Your Reset Code'}
             </h2>
             <p className="text-xs text-[#B8B8AC]">{statusMessage}</p>
 
             {/* Manual token fallback - preserves the old ForgotPassword step-2 flow */}
             <div className="space-y-2 pt-1 text-left">
               <label className="text-[10px] font-bold uppercase tracking-wide text-[#B8B8AC]">
-                Have a reset token? Paste it here
+                Have a reset code? Enter it here
               </label>
               <input
                 type="text"
                 value={manualToken}
-                onChange={(e) => setManualToken(e.target.value.trim())}
-                placeholder="Paste token from your email"
+                inputMode="numeric" maxLength={6} onChange={(e) => setManualToken(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                placeholder="6-digit code from your email"
                 className="w-full bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-lg border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E] transition"
               />
               <button
@@ -238,7 +238,7 @@ export const ResetPassword: React.FC = () => {
                 onClick={() => void validateToken(manualToken)}
                 className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-amber disabled:opacity-40"
               >
-                Use This Token
+                Use This Code
               </button>
             </div>
 
@@ -247,7 +247,7 @@ export const ResetPassword: React.FC = () => {
                 onClick={() => navigate('/forgot-password')}
                 className="flex-1 py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-amber"
               >
-                Request New Link
+                Request New Code
               </button>
               <button
                 onClick={() => navigate('/login')}
