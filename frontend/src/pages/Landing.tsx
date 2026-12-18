@@ -268,7 +268,7 @@ export const Landing: React.FC = () => {
         </div>
 
         <div className="max-w-6xl mx-auto pt-8 mt-8 border-t border-[#CBA378]/10 text-center text-[11px] text-[#B8B8AC] flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>Â© {new Date().getFullYear()} PayPulse Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} PayPulse Inc. All rights reserved.</p>
           <div className="flex items-center gap-2 text-[10px]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
             <span>Encrypted Data Storage</span>

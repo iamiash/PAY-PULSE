@@ -17,6 +17,8 @@ services:
 
   backend:
     build: ./backend
+    env_file:
+      - ./backend/.env
     environment:
       ENVIRONMENT: development
       DATABASE_URL: postgresql+psycopg://paypulse:paypulse@db:5432/paypulse

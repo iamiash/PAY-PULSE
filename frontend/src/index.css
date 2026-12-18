@@ -72,9 +72,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 /* High-Gloss Glass Card Utility */
 .glass-card-lighter-zenta {
-  background: linear-gradient(145deg, rgba(44, 41, 39, 0.92) 0%, rgba(30, 28, 27, 0.95) 100%);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
+  background: linear-gradient(145deg, #2C2727 0%, #1E1C1B 100%);
   border: 1px solid rgba(203, 163, 120, 0.45);
   box-shadow: 
     0 20px 45px rgba(0, 0, 0, 0.85),
@@ -269,8 +267,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .btn-modern-left-3d:hover {
   transform: translateX(1.5px);
-  border-color: #38BDF8;
-  border-left-color: #7DD3FC;
+  border-color: #FECB6E;
+  border-left-color: #FFE7B8;
 }
 
 .btn-modern-left-3d:active {
@@ -299,12 +297,12 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .btn-3d-jupiter-sm {
-  background: linear-gradient(180deg, #FFD89B 0%, #19547B 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-left: 3.5px solid #FECB6E;
+  background: linear-gradient(180deg, #FECB6E 0%, #D9A45B 100%);
+  color: #17130C;
+  border: 1px solid rgba(254, 203, 110, 0.65);
+  border-left: 3.5px solid #FFE7B8;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .btn-3d-jupiter-sm:hover {
@@ -395,10 +393,9 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   z-index: 1;
 }
 .glass-card-lighter-zenta, .premium-card {
-  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.035)), var(--pp-panel);
+  background: #15171F;
   border: 1px solid rgba(254,203,110,.20);
   box-shadow: 0 18px 70px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
-  backdrop-filter: blur(22px) saturate(1.18);
 }
 .glass-card-lighter-zenta:hover, .premium-card:hover {
   border-color: rgba(254,203,110,.38);
@@ -407,7 +404,7 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
 .nav-active-premium, .sidebar-active-premium { background: linear-gradient(90deg, rgba(254,203,110,.95), rgba(255,216,155,.95)); color: #171E25; }
 .tooltip-card { border: 1px solid rgba(255,255,255,.12); background: rgba(7,10,18,.94); color: #fff; padding: .45rem .65rem; border-radius: .85rem; box-shadow: 0 18px 60px rgba(0,0,0,.45); font-size: 11px; font-weight: 800; backdrop-filter: blur(18px); }
 .premium-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
-.premium-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(254,203,110,.45), rgba(56,189,248,.35)); border-radius: 999px; }
+.premium-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(254,203,110,.45), rgba(217,164,91,.45)); border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
 
 /* --------------------------------------------------------------------------
@@ -432,9 +429,8 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
 .pp-auth-card {
   border-radius: 2rem;
   border: 1px solid rgba(254,203,110,.28);
-  background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.035)), rgba(14,18,30,.86);
-  box-shadow: 0 30px 110px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(56,189,248,.06);
-  backdrop-filter: blur(30px) saturate(1.18);
+  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02)), #0E121E;
+  box-shadow: 0 30px 110px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(254,203,110,.10);
 }
 .pp-auth-mini-card {
   min-height: 98px;
@@ -785,4 +781,12 @@ button[class*="absolute"]:hover,
 }
 @media (max-width: 1024px) {
   .pp-auth-nextgen { overflow-y: auto !important; }
+}
+
+/* QA round 1: date picker visibility on dark surfaces */
+input[type="date"] { color-scheme: dark !important; }
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1 !important;
+  cursor: pointer;
+  filter: invert(84%) sepia(52%) saturate(850%) hue-rotate(345deg) brightness(104%) contrast(97%) drop-shadow(0 0 4px rgba(254,203,110,.85)) !important;
 }

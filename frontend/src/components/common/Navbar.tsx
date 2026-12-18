@@ -244,7 +244,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
 
           <button
             onClick={handleSearchSubmit}
-            className="px-3.5 py-1 bg-gradient-to-b from-cyan-400 via-cyan-500 to-cyan-600 text-slate-950 font-bold text-xs rounded-xl border border-cyan-300 shadow-[0_2px_0_#0891B2,0_4px_10px_rgba(6,182,212,0.4)] hover:shadow-[0_0_18px_rgba(6,182,212,0.9)] hover:scale-105 active:translate-y-[1px] transition-all shrink-0"
+            className="px-3.5 py-1 bg-gradient-to-b from-[#FFE093] to-[#D9A45B] text-[#17130C] font-bold text-xs rounded-xl border border-[#FECB6E] shadow-[0_2px_0_#A87B3C,0_4px_10px_rgba(254,203,110,0.35)] hover:shadow-[0_0_18px_rgba(254,203,110,0.75)] hover:scale-105 active:translate-y-[1px] transition-all shrink-0"
           >
             Search
           </button>
