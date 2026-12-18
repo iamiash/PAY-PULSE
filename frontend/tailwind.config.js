@@ -29,7 +29,28 @@ export default {
           peach: "#EFE6D6",
           blue: "#2E4C63",
           "blue-hover": "#1E364A"
-        }
+        },
+        // Semantic status tokens (single source of truth for state colors)
+        success: {
+          DEFAULT: "#34D399",
+          soft: "rgba(52, 211, 153, 0.15)",
+          border: "rgba(52, 211, 153, 0.40)",
+        },
+        warning: {
+          DEFAULT: "#FBBF24",
+          soft: "rgba(251, 191, 36, 0.15)",
+          border: "rgba(251, 191, 36, 0.40)",
+        },
+        danger: {
+          DEFAULT: "#FB7185",
+          soft: "rgba(251, 113, 133, 0.15)",
+          border: "rgba(251, 113, 133, 0.40)",
+        },
+        info: {
+          DEFAULT: "#38BDF8",
+          soft: "rgba(56, 189, 248, 0.15)",
+          border: "rgba(56, 189, 248, 0.40)",
+        },
       },
       boxShadow: {
         '3d-bronze': '0 4px 0 #9E7B4F, 0 6px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5)',
