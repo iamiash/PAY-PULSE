@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -72,6 +72,33 @@ const AnimatedRoutes: React.FC<{ selectedSearchSub: Subscription | null }> = ({ 
 };
 
 export const App: React.FC = () => {
+  /* Dialogs own the scroll: while any full-screen overlay is mounted the
+     background page stays fixed; only the dialog's inner content scrolls. */
+  useEffect(() => {
+    let open = false;
+    const sync = () => {
+      const has = !!document.querySelector('[class*="fixed inset-0"]');
+      if (has === open) return;
+      open = has;
+      if (open) {
+        const bar = window.innerWidth - document.documentElement.clientWidth;
+        document.body.style.overflow = 'hidden';
+        if (bar > 0) document.body.style.paddingRight = `${bar}px`;
+      } else {
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+      }
+    };
+    const obs = new MutationObserver(sync);
+    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    sync();
+    return () => {
+      obs.disconnect();
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    };
+  }, []);
+
   const [selectedSearchSub, setSelectedSearchSub] = useState<Subscription | null>(null);
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
   const [isAdminSidebarExpanded, setIsAdminSidebarExpanded] = useState(false);

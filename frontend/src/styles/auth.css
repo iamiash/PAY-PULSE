@@ -557,75 +557,135 @@
   pointer-events: none;
 }
 
-/* ------------------------------------------------------------- buttons ---- */
+/* ------------------------------------------------------------- buttons ----
+   Slanted shape language: a sharp slash on the left edge, upright text,
+   and on hover a slim accent light ONLY around the outer edge (a 2px
+   frame revealed behind the face) plus a soft halo — never a full-face
+   brightening. Every colour family gets its own light. */
 
 .ppa-btn {
+  --face: linear-gradient(180deg, #2b3444 0%, #1d2532 100%);
+  --ring: rgba(255, 255, 255, 0.5);
+  --halo: rgba(255, 255, 255, 0.3);
+  --tab-ico: #475569;
+  position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   height: 40px;
-  padding: 0 1.1rem;
-  border-radius: 14px;
+  padding: 0 1.4rem 0 1.75rem;
   font-family: var(--ppa-font);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  border: 1px solid transparent;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
   cursor: pointer;
   user-select: none;
-  transition: transform 0.2s var(--ppa-ease), box-shadow 0.25s var(--ppa-ease),
-    background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s var(--ppa-ease), filter 0.25s var(--ppa-ease),
+    color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Face — shaped by the left slash. */
+.ppa-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--face);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Outer light — a 2px accent frame that sits behind the face. */
+.ppa-btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -2;
+  background: transparent;
+  clip-path: polygon(
+    16px 2px,
+    calc(100% - 2px) 2px,
+    calc(100% - 2px) calc(100% - 2px),
+    2px calc(100% - 2px)
+  );
+  transition: background 0.2s ease;
+}
+
+.ppa-btn:not(:disabled):hover::after {
+  background: var(--ring);
+}
+
+.ppa-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 10px var(--halo));
+}
+
+.ppa-btn:not(:disabled):active {
+  transform: translateY(0);
 }
 
 .ppa-btn:focus-visible {
-  outline: 2px solid rgba(105, 221, 201, 0.75);
-  outline-offset: 2px;
+  outline: 2px solid rgba(105, 221, 201, 0.8);
+  outline-offset: 3px;
 }
 
 .ppa-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
-  box-shadow: none;
+  filter: none;
+}
+
+.ppa-btn:disabled::after {
+  background: transparent;
 }
 
 .ppa-btn--primary {
+  --face: linear-gradient(180deg, #69ddc9 0%, #4fc1b7 100%);
+  --ring: rgba(105, 221, 201, 0.95);
+  --halo: rgba(105, 221, 201, 0.5);
+  --tab-ico: #0e9384;
   color: #ffffff;
-  background: linear-gradient(180deg, #69ddc9 0%, #4fc1b7 100%);
-  border-color: rgba(255, 255, 255, 0.25);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  box-shadow:
-    0 0 37px -9px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-.ppa-btn--primary:not(:disabled):hover {
-  transform: translateY(-1px);
-  /* Slim outer light only — the edge glows, not the whole face. */
-  box-shadow:
-    0 0 0 1.5px rgba(105, 221, 201, 0.9),
-    0 0 16px -5px rgba(105, 221, 201, 0.95),
-    0 10px 24px -12px rgba(0, 0, 0, 0.7);
-}
-
-.ppa-btn--primary:not(:disabled):active {
-  transform: translateY(0);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .ppa-btn--ghost {
+  --face: linear-gradient(180deg, rgba(148, 163, 184, 0.16) 0%, rgba(148, 163, 184, 0.07) 100%);
+  --ring: rgba(167, 139, 250, 0.9);
+  --halo: rgba(167, 139, 250, 0.45);
+  --tab-ico: #7c3aed;
   color: #cbd5e1;
-  background: rgba(148, 163, 184, 0.06);
-  border-color: rgba(148, 163, 184, 0.2);
 }
 
-.ppa-btn--ghost:not(:disabled):hover {
+.ppa-btn--ghost:hover {
   color: #f8fafc;
-  background: rgba(167, 139, 250, 0.08);
-  border-color: rgba(167, 139, 250, 0.55);
-  box-shadow:
-    0 0 0 1.5px rgba(167, 139, 250, 0.4),
-    0 0 16px -5px rgba(167, 139, 250, 0.85);
+}
+
+.ppa-btn--danger {
+  --face: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  --ring: rgba(251, 113, 133, 0.95);
+  --halo: rgba(251, 113, 133, 0.5);
+  --tab-ico: #e11d48;
+  color: #ffffff;
+}
+
+/* White icon tab — the reference two-piece look. */
+.ppa-btn--tab {
+  padding-left: 3.5rem;
+}
+
+.ppa-btn--tab::before {
+  background:
+    linear-gradient(102deg, #ffffff 0 44px, rgba(255, 255, 255, 0) 44.5px),
+    var(--face);
+}
+
+.ppa-btn--tab > svg {
+  color: var(--tab-ico);
 }
 
 .ppa-btn--block {
@@ -634,9 +694,123 @@
 
 .ppa-btn--sm {
   height: 34px;
-  padding: 0 0.9rem;
+  padding: 0 1.1rem 0 1.4rem;
   font-size: 0.72rem;
-  border-radius: 12px;
+}
+
+.ppa-btn--sm.ppa-btn--tab {
+  padding-left: 3.1rem;
+}
+
+.ppa-btn--sm.ppa-btn--tab::before {
+  background:
+    linear-gradient(102deg, #ffffff 0 38px, rgba(255, 255, 255, 0) 38.5px),
+    var(--face);
+}
+
+/* ------------------------------------------- slanted rows & one-off btns ----
+   Same shape language for menu rows, sidebar selections and plain Tailwind
+   buttons: sharp left slash, accent light on hover. */
+
+.slant-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.22s var(--ppa-ease), transform 0.2s var(--ppa-ease);
+}
+
+.slant-row__ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  flex-shrink: 0;
+  background: #ffffff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  color: var(--slant, #0e9384);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.slant-row__ico svg {
+  width: 16px;
+  height: 16px;
+}
+
+.slant-row__body {
+  flex: 1;
+  min-width: 0;
+  margin-left: -9px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 14px 0 20px;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--slant-body, linear-gradient(90deg, #0e9384 0%, #4fc1b7 100%));
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: filter 0.2s ease;
+}
+
+.slant-row:hover {
+  transform: translateX(2px);
+  filter: drop-shadow(0 0 10px var(--halo, rgba(105, 221, 201, 0.4)));
+}
+
+.slant-row:hover .slant-row__body {
+  filter: brightness(1.1);
+}
+
+.slant-row:focus-visible {
+  outline: 2px solid rgba(105, 221, 201, 0.8);
+  outline-offset: 2px;
+}
+
+/* One-off Tailwind buttons: add .btn-slant (+ colour mod) to slant them. */
+.btn-slant {
+  clip-path: polygon(13px 0, 100% 0, 100% 100%, 0 100%);
+  transition: filter 0.25s var(--ppa-ease), transform 0.2s var(--ppa-ease);
+}
+
+.btn-slant:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 1.5px var(--slant-glow, rgba(105, 221, 201, 0.95)))
+    drop-shadow(0 0 9px var(--slant-glow, rgba(105, 221, 201, 0.55)));
+}
+
+.btn-slant:active {
+  transform: translateY(0);
+}
+
+.btn-slant-rose {
+  --slant-glow: rgba(251, 113, 133, 0.95);
+}
+
+.btn-slant-violet {
+  --slant-glow: rgba(167, 139, 250, 0.95);
+}
+
+.btn-slant-amber {
+  --slant-glow: rgba(251, 191, 36, 0.95);
+}
+
+.btn-slant-emerald {
+  --slant-glow: rgba(52, 211, 153, 0.95);
+}
+
+.btn-slant-blue {
+  --slant-glow: rgba(96, 165, 250, 0.95);
 }
 
 /* ---------------------------------------------------------------- misc ---- */
@@ -938,15 +1112,15 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  /* Flat dim — no blur between the dialog and the page behind it. */
-  background: rgba(3, 6, 14, 0.72);
+  /* No shade and no blur — the dialog floats directly over the page. */
+  background: transparent;
 }
 
 .ppa-modal {
   position: relative;
   width: 100%;
   max-width: 23.5rem;
-  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   animation: ppaRise 0.32s var(--ppa-ease) both;
 }

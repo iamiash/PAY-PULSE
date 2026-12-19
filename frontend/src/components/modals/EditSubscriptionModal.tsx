@@ -157,7 +157,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div className="glass-card-lighter-zenta border border-[#4FC1B7]/40 rounded-3xl p-6 w-full max-w-lg shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98 max-h-[calc(100vh-2rem)] overflow-y-auto">
           <button onClick={onClose} className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition">
             <X className="w-4 h-4"/>

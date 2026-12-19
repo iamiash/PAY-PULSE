@@ -165,24 +165,26 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 /* Modern Left-Side 3D Shape Accent Button with Crisp Highlight Outline (No Glow Fill) */
 .btn-modern-left-3d {
+  position: relative;
+  z-index: 0;
   background: linear-gradient(135deg, #134E4A 0%, #0D9488 100%);
   color: #F1F5F9;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-left: 4px solid #5FD1C1;
-  border-radius: 8px;
-  box-shadow: -3px 0 0 #0D9488, 0 4px 10px rgba(0, 0, 0, 0.35);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(13px 0, 100% 0, 100% 100%, 0 100%);
+  box-shadow: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
   font-weight: 700;
 }
 
 .btn-modern-left-3d:hover {
-  transform: translateX(1.5px);
-  border-color: #69DDC9;
-  border-left-color: #A7EFE3;
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 1.5px rgba(105, 221, 201, 0.95))
+    drop-shadow(0 0 10px rgba(105, 221, 201, 0.55));
 }
 
 .btn-modern-left-3d:active {
-  transform: translateX(0px);
+  transform: translateY(0);
 }
 
 /* Distinct Non-Glowing Outline Highlights on Hover for Buttons */
@@ -209,15 +211,17 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .btn-3d-jupiter-sm {
   background: linear-gradient(180deg, #69DDC9 0%, #2FA79B 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(105, 221, 201, 0.65);
-  border-left: 3.5px solid #A7EFE3;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
   font-weight: 700;
 }
 
 .btn-3d-jupiter-sm:hover {
-  border-color: #8AEADB;
   transform: translateY(-1px);
+  filter: drop-shadow(0 0 1.5px rgba(105, 221, 201, 0.95))
+    drop-shadow(0 0 10px rgba(105, 221, 201, 0.55));
 }
 
 .btn-3d-row-item {
@@ -275,11 +279,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   --pp-bg: #050711;
   --pp-panel: rgba(20, 22, 32, .72);
 }
-@keyframes ppHueGlow { 0% { --pp-hover: var(--pp-gold); } 25% { --pp-hover: var(--pp-cyan); } 50% { --pp-hover: var(--pp-emerald); } 75% { --pp-hover: var(--pp-violet); } 100% { --pp-hover: var(--pp-rose); } }
 button, a, input, select, textarea { transition: border-color .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, transform .22s ease, opacity .22s ease; }
-button:not(:disabled):hover, .btn-3d-jupiter-sm:hover, .btn-3d-row-item:hover, .premium-button:hover, .premium-button-ghost:hover {
-  animation: ppHueGlow 5s linear infinite;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #69DDC9) 60%, transparent), 0 12px 38px color-mix(in srgb, var(--pp-hover, #69DDC9) 20%, transparent);
+button:not(:disabled):hover, .btn-3d-jupiter-sm:hover, .btn-3d-row-item:hover {
+  /* Deterministic edge light only — each component owns its glow colour. */
   transform: translateY(-1px);
 }
 button:active, .btn-3d-jupiter-sm:active, .btn-3d-row-item:active { transform: translateY(0) scale(.985); }
@@ -363,9 +365,8 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
 }
 .pp-shuffle-hover { --shuffle-color: #69DDC9; }
 .pp-shuffle-hover:hover {
-  animation: ppHueGlow 1.8s steps(5, end) infinite;
-  border-color: var(--pp-hover, #69DDC9) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #69DDC9) 68%, transparent), 0 20px 70px color-mix(in srgb, var(--pp-hover, #69DDC9) 24%, transparent) !important;
+  border-color: #69DDC9 !important;
+  box-shadow: 0 0 0 1.5px rgba(105, 221, 201, 0.5), 0 0 26px -10px rgba(105, 221, 201, 0.9) !important;
 }
 
 button.absolute:hover,

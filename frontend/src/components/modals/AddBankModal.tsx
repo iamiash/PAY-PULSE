@@ -56,7 +56,7 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div className="glass-card-lighter-zenta border border-teal-500/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98 max-h-[calc(100vh-2rem)] overflow-y-auto">
           <button 
             onClick={onClose} 
