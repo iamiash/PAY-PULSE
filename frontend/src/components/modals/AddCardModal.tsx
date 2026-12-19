@@ -171,7 +171,7 @@ export const AddCardModal: React.FC<{
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div className="pp-modal-card relative my-auto max-h-[calc(100vh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-[1.6rem] p-5 text-white shadow-2xl">
           <button
             onClick={onClose}

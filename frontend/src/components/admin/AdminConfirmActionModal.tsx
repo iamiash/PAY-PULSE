@@ -46,7 +46,7 @@ export const AdminConfirmActionModal: React.FC<AdminConfirmActionModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-[#1A1D27] border border-[#69DDC9]/40 rounded-3xl shadow-2xl overflow-hidden p-6 space-y-5 animate-in fade-in zoom-in-95">
         
         {/* Header */}

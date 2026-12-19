@@ -269,7 +269,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Active Subscriptions</span>
-            <CreditCard className="w-4 h-4 text-[#A78BFA]" />
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white shadow-[0_4px_12px_rgba(0,0,0,0.28)]"><CreditCard className="h-3.5 w-3.5 text-[#7C3AED]" /></span>
           </div>
           <div className="text-3xl font-black text-white">
             {activeCount}
@@ -291,7 +291,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Monthly Spending</span>
-            <TrendingUp className="w-4 h-4 text-[#5FD1C1]" />
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white shadow-[0_4px_12px_rgba(0,0,0,0.28)]"><TrendingUp className="h-3.5 w-3.5 text-[#0E9384]" /></span>
           </div>
           <div className="text-3xl font-black text-white font-mono">
             {formatCurrency(currentMonthSpend)}
@@ -313,7 +313,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Upcoming Renewals</span>
-            <Calendar className="w-4 h-4 text-[#10B981]" />
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white shadow-[0_4px_12px_rgba(0,0,0,0.28)]"><Calendar className="h-3.5 w-3.5 text-[#059669]" /></span>
           </div>
           <div className="text-3xl font-black text-white">
             {upcomingCount}
@@ -335,7 +335,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Yearly Spending</span>
-            <Sparkles className="w-4 h-4 text-[#F59E0B]" />
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white shadow-[0_4px_12px_rgba(0,0,0,0.28)]"><Sparkles className="h-3.5 w-3.5 text-[#D97706]" /></span>
           </div>
           <div className="text-3xl font-black text-white font-mono">
             {formatCurrency(yearlySpend)}
@@ -543,7 +543,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       </div>
 
       {activeModal === 'active' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
@@ -592,7 +592,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       )}
 
       {activeModal === 'monthly' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
@@ -632,7 +632,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       )}
 
       {activeModal === 'upcoming' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
@@ -669,7 +669,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       )}
 
       {activeModal === 'yearly' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />

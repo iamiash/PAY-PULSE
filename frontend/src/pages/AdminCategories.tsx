@@ -307,7 +307,7 @@ export const AdminCategories: React.FC = () => {
 
       {/* CREATE / EDIT MODAL */}
       {isEditModalOpen && editingCategory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-md border border-[#69DDC9]/40 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center border-b border-[#69DDC9]/20 pb-3">
               <h3 className="text-lg font-black text-white">
@@ -403,7 +403,7 @@ export const AdminCategories: React.FC = () => {
 
       {/* DELETE CONFIRM */}
       {isDeleteModalOpen && deletingCategory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-rose-500/40 space-y-4 shadow-2xl">
             <div className="flex items-center gap-3 text-rose-400 border-b border-rose-500/20 pb-3">
               <ShieldAlert className="w-6 h-6" />

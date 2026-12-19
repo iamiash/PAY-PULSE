@@ -145,7 +145,7 @@ export const AdminUserDetailModal: React.FC<
   ] as const;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
 
       <div className="w-full max-w-4xl bg-[#1A1D27] border border-[#69DDC9]/40 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
 

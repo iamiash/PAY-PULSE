@@ -252,11 +252,11 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4">
-      <div className="glass-card-lighter-zenta rounded-3xl w-full max-w-2xl flex flex-col max-h-[calc(100vh-2rem)] shadow-[0_25px_60px_rgba(0,0,0,0.85)] relative text-white my-auto border border-[#4FC1B7]/40 overflow-hidden bg-gradient-to-b from-[#1E293B] via-[#222533] to-[#1A1D27]">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <div className="glass-card-lighter-zenta rounded-3xl w-full max-w-2xl flex flex-col max-h-[calc(100dvh-2rem)] shadow-[0_18px_44px_-18px_rgba(0,0,0,0.55)] relative text-white my-auto border border-[#4FC1B7]/40 overflow-hidden bg-gradient-to-b from-[#1E293B] via-[#222533] to-[#1A1D27]">
         
         {showConfirmModal && (
-          <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 p-4 overflow-hidden">
+          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 overflow-hidden">
             <div className="glass-card-lighter-zenta border border-[#69DDC9]/40 p-6 rounded-2xl max-w-md w-full shadow-2xl text-white space-y-4 text-center my-auto">
               <h3 className="text-lg font-black text-[#69DDC9]">Confirm New Subscription</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
@@ -273,7 +273,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                 <button
                   type="button"
                   onClick={handleFinalSubmit}
-                  className="px-6 py-2 bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] font-black text-xs rounded-xl shadow-lg hover:scale-105 transition"
+                  className="btn-slant px-6 py-2 bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] font-black text-xs rounded-xl shadow-lg hover:scale-105 transition"
                 >
                   Confirm & Save
                 </button>
@@ -694,7 +694,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#222834] text-slate-300 hover:text-white text-xs font-bold border border-[#4FC1B7]/20"
+            className="btn-slant px-5 py-2 rounded-xl bg-[#222834] text-slate-300 hover:text-white text-xs font-bold border border-[#4FC1B7]/20"
           >
             Cancel
           </button>

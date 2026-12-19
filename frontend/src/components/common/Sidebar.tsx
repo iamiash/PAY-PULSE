@@ -43,7 +43,10 @@ type NavSection = {
 
 const ACCENT: Record<
   Accent,
-  { active: string; ring: string; tile: string; icon: string; hoverTile: string; edge: string }
+  {
+    active: string; ring: string; tile: string; icon: string;
+    hoverTile: string; edge: string; hex: string; grad: string;
+  }
 > = {
   teal: {
     active: 'bg-gradient-to-r from-[#0E9384] to-[#4FC1B7] text-white shadow-[0_6px_16px_rgba(14,147,132,0.4)]',
@@ -52,6 +55,8 @@ const ACCENT: Record<
     icon: 'group-hover:text-[#8AEADB]',
     hoverTile: 'group-hover:border-[#4FC1B7]/55 group-hover:bg-[#4FC1B7]/16',
     edge: 'bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]',
+    hex: '#0E9384',
+    grad: 'linear-gradient(90deg, #0E9384 0%, #4FC1B7 100%)',
   },
   violet: {
     active: 'bg-gradient-to-r from-[#7C3AED] to-[#A78BFA] text-white shadow-[0_6px_16px_rgba(124,58,237,0.4)]',
@@ -60,6 +65,8 @@ const ACCENT: Record<
     icon: 'group-hover:text-[#DDD6FE]',
     hoverTile: 'group-hover:border-[#A78BFA]/55 group-hover:bg-[#A78BFA]/16',
     edge: 'bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]',
+    hex: '#7C3AED',
+    grad: 'linear-gradient(90deg, #7C3AED 0%, #A78BFA 100%)',
   },
 };
 
@@ -147,6 +154,37 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const active = isActive(item.path);
     const a = ACCENT[accent];
     const delay = `${(itemIndex++ % 10) * 30}ms`;
+    if (active) {
+      /* Selected = reference language: white icon chip, then the word on a
+         coloured slant body — one colour per section. */
+      return (
+        <Link
+          key={item.path}
+          to={item.path}
+          onClick={handleNavClick}
+          title={!isExpanded ? item.title : undefined}
+          aria-label={item.title}
+          aria-current="page"
+          className={`slant-row group relative animate-in fade-in slide-in-from-left-3 duration-300 ${
+            isExpanded ? '' : 'mx-auto h-9 w-9 justify-center'
+          }`}
+          style={
+            {
+              '--slant': a.hex,
+              '--slant-body': a.grad,
+              '--halo': a.hex === '#0E9384' ? 'rgba(105,221,201,0.45)' : 'rgba(167,139,250,0.45)',
+              animationDelay: delay,
+            } as React.CSSProperties
+          }
+        >
+          <span className="slant-row__ico">
+            <Icon className="h-4 w-4" />
+          </span>
+          {isExpanded && <span className="slant-row__body">{item.title}</span>}
+          <span className={`absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full ${a.edge}`} />
+        </Link>
+      );
+    }
     return (
       <Link
         key={item.path}
@@ -154,28 +192,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
         onClick={handleNavClick}
         title={!isExpanded ? item.title : undefined}
         aria-label={item.title}
-        aria-current={active ? 'page' : undefined}
-        className={`group relative flex animate-in fade-in slide-in-from-left-3 duration-300 items-center rounded-xl transition-all duration-200 ${
+        className={`group relative flex animate-in fade-in slide-in-from-left-3 duration-300 items-center rounded-xl text-slate-300 transition-all duration-200 hover:bg-white/[0.05] hover:text-white ${a.ring} ${
           isExpanded ? 'gap-2.5 px-2.5 py-[7px]' : 'mx-auto h-9 w-9 justify-center p-0'
-        } ${active ? a.active : `text-slate-300 hover:bg-white/[0.05] hover:text-white ${a.ring}`}`}
+        }`}
         style={{ animationDelay: delay }}
       >
         <span
-          className={`grid shrink-0 place-items-center rounded-[10px] border transition-all duration-200 ${
+          className={`grid shrink-0 place-items-center rounded-[10px] border transition-all duration-200 ${a.tile} ${a.hoverTile} ${
             isExpanded ? 'h-8 w-8' : 'h-7 w-7'
-          } ${
-            active
-              ? 'border-white/30 bg-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]'
-              : `${a.tile} ${a.hoverTile}`
           }`}
         >
-          <Icon className={`h-4 w-4 transition-transform duration-200 group-hover:scale-110 ${active ? '' : a.icon}`} />
+          <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
         </span>
         {isExpanded && (
           <span className="truncate text-[12px] font-semibold tracking-[0.04em]">{item.title}</span>
-        )}
-        {active && (
-          <span className={`absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full ${a.edge}`} />
         )}
       </Link>
     );
@@ -193,7 +223,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 bg-ink-950/95 px-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           {isExpanded && (
             <div className="flex min-w-0 items-center gap-2">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#69DDC9]/40 bg-gradient-to-br from-[#0E9384]/55 to-[#69DDC9]/30 shadow-[0_0_16px_rgba(105,221,201,0.3)]">
+              <span style={{ clipPath: 'polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%)' }} className="grid h-8 w-8 shrink-0 place-items-center bg-white text-[#0E9384] shadow-[0_4px_14px_rgba(105,221,201,0.35)]">
                 <PulseMark size={16} />
               </span>
               <div className="min-w-0 leading-none">
@@ -261,7 +291,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 className="h-8 w-8 shrink-0 rounded-full border border-white/25 object-cover shadow-md"
               />
             ) : (
-              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3EB5A9] to-[#4FC1B7] text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(14,147,132,0.4)]">
+              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[11px] font-bold text-[#0E9384] shadow-[0_4px_12px_rgba(105,221,201,0.45)]">
                 {getInitials(displayName, displayId)}
               </div>
             )}
@@ -283,7 +313,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           {showProfileMenu && (
             <div
-              className={`absolute bottom-14 z-50 w-56 rounded-2xl border border-white/12 bg-ink-950/97 p-2 text-white shadow-[0_24px_70px_rgba(0,0,0,0.7)] animate-in fade-in zoom-in-95 duration-150 ${
+              className={`absolute bottom-14 z-[70] w-56 rounded-2xl border border-white/12 bg-[#0A1017] p-2 text-white shadow-[0_24px_70px_rgba(0,0,0,0.7)] animate-in fade-in zoom-in-95 duration-150 ${
                 isExpanded ? 'left-2' : 'left-11'
               }`}
             >
@@ -303,10 +333,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   navigate('/profile');
                 }}
                 type="button"
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-[#7FE7D9]"
+                className="slant-row mt-1"
+                style={{ '--slant': '#0E9384', '--slant-body': 'linear-gradient(90deg, #0E9384 0%, #4FC1B7 100%)' } as React.CSSProperties}
               >
-                <UserIcon className="h-3.5 w-3.5 text-[#8AEADB]" />
-                View Profile
+                <span className="slant-row__ico">
+                  <UserIcon />
+                </span>
+                <span className="slant-row__body">View Profile</span>
               </button>
 
               <button
@@ -315,19 +348,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   navigate('/settings');
                 }}
                 type="button"
-                className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-[#7FE7D9]"
+                className="slant-row mt-1"
+                style={{ '--slant': '#7C3AED', '--slant-body': 'linear-gradient(90deg, #7C3AED 0%, #A78BFA 100%)' } as React.CSSProperties}
               >
-                <Settings className="h-3.5 w-3.5 text-[#8AEADB]" />
-                Account Settings
+                <span className="slant-row__ico">
+                  <Settings />
+                </span>
+                <span className="slant-row__body">Account Settings</span>
               </button>
 
               <button
                 onClick={requestSignOut}
                 type="button"
-                className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-400 transition hover:bg-rose-950/40 hover:text-rose-200 hover:shadow-[0_0_0_1.5px_rgba(251,113,133,0.3)]"
+                className="slant-row mt-1"
+                style={{
+                  '--slant': '#E11D48',
+                  '--slant-body': 'linear-gradient(90deg, #F03040 0%, #E11D48 100%)',
+                  '--halo': 'rgba(240, 48, 64, 0.5)',
+                } as React.CSSProperties}
               >
-                <LogOut className="h-3.5 w-3.5" />
-                Sign Out
+                <span className="slant-row__ico">
+                  <LogOut />
+                </span>
+                <span className="slant-row__body">Sign Out</span>
               </button>
             </div>
           )}

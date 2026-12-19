@@ -497,7 +497,7 @@ export const AccountSettings: React.FC = () => {
 
       {/* Profile Save Confirmation Modal */}
       {showProfileSaveConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-[#69DDC9]/40 text-center space-y-4">
             <CheckCircle2 className="w-10 h-10 text-[#69DDC9] mx-auto animate-bounce" />
             <h3 className="text-sm font-black text-white">Confirm Profile Updates</h3>
@@ -512,7 +512,7 @@ export const AccountSettings: React.FC = () => {
 
       {/* Password Change Confirmation Modal */}
       {showPasswordChangeConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-[#69DDC9]/40 text-center space-y-4">
             <Shield className="w-10 h-10 text-[#69DDC9] mx-auto animate-pulse" />
             <h3 className="text-sm font-black text-white">Confirm Password Change</h3>
@@ -536,7 +536,7 @@ export const AccountSettings: React.FC = () => {
 
       {/* Delete Account Multi-Step Modal */}
       {deleteModalStep > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-rose-500/40 space-y-4 text-center relative">
             {deleteModalStep === 1 && (
               <form onSubmit={handleVerifyCredentials} className="space-y-3">
