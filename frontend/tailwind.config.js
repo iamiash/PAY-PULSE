@@ -6,8 +6,33 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", '"Helvetica Neue"', "Arial", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+      },
       colors: {
-        // Luxury Warm Palette Tokens
+        // ------------------------------------------------------------------
+        // PAY-PULSE brand tokens (single source of truth).
+        // Deep ink surfaces + blue→cyan accent gradient, used across the
+        // app. Applied in the auth module first; remaining pages migrate
+        // to these tokens module by module.
+        // ------------------------------------------------------------------
+        ink: {
+          950: "#060A14",
+          900: "#0A1020",
+          850: "#0C1322",
+          800: "#0E1628",
+          700: "#141E33",
+          600: "#1B2740",
+        },
+        brand: {
+          DEFAULT: "#3B82F6",
+          soft: "#60A5FA",
+          deep: "#1D4ED8",
+          cyan: "#22D3EE",
+          teal: "#2DD4BF",
+        },
+        // Legacy palette tokens (kept until every page migrates).
         palette: {
           cream: "#EFE6D6",
           platinum: "#B8B8AC",
