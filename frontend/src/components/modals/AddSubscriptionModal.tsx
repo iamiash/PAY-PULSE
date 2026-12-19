@@ -252,8 +252,8 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 overflow-y-auto">
-      <div className="glass-card-lighter-zenta rounded-3xl w-full max-w-2xl flex flex-col max-h-[85vh] shadow-[0_25px_60px_rgba(0,0,0,0.85)] relative text-white my-auto border border-[#4FC1B7]/40 overflow-hidden bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98 backdrop-blur-2xl">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4">
+      <div className="glass-card-lighter-zenta rounded-3xl w-full max-w-2xl flex flex-col max-h-[calc(100vh-2rem)] shadow-[0_25px_60px_rgba(0,0,0,0.85)] relative text-white my-auto border border-[#4FC1B7]/40 overflow-hidden bg-gradient-to-b from-[#1E293B] via-[#222533] to-[#1A1D27]">
         
         {showConfirmModal && (
           <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 p-4 overflow-hidden">
@@ -282,19 +282,16 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
           </div>
         )}
 
-        <div className="p-4 border-b border-[#4FC1B7]/20 bg-[#171E25]/80 shrink-0 flex items-center justify-between backdrop-blur-md">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-gradient-to-r from-[#8AEADB] via-[#69DDC9] to-[#19547B] text-[#171E25] font-black">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="text-lg font-black tracking-tight text-white">Add Subscription</h2>
-              <p className="text-[10px] text-[#B8B8AC]">Enter subscription details and link payment source</p>
-            </div>
+        <div className="relative shrink-0 flex flex-col items-center border-b border-[#4FC1B7]/20 bg-[#171E25] px-4 pb-3.5 pt-4 text-center">
+          <div className="rounded-xl bg-gradient-to-r from-[#8AEADB] via-[#69DDC9] to-[#19547B] p-2 font-black text-[#171E25] shadow-[0_0_18px_-4px_rgba(105,221,201,0.6)]">
+            <Sparkles className="w-4 h-4" />
           </div>
+          <h2 className="mt-2 text-base font-extrabold tracking-tight text-white">Add Subscription</h2>
+          <p className="mt-0.5 text-[10px] font-medium text-slate-400">Enter subscription details and link payment source</p>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-[#69DDC9] transition border border-[#4FC1B7]/20"
+            aria-label="Close dialog"
+            className="absolute right-3 top-3 rounded-xl border border-white/10 bg-white/[0.06] p-1.5 text-slate-400 transition hover:text-white"
           >
             <X className="w-4 h-4" />
           </button>

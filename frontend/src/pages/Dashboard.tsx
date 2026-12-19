@@ -265,7 +265,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
         <div
           onClick={() => navigate('/subscriptions?status=Active')}
-          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#A78BFA] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
+          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#A78BFA] glow-violet cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Active Subscriptions</span>
@@ -287,7 +287,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
         <div
           onClick={() => navigate('/analytics?period=monthly')}
-          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#5FD1C1] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
+          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#5FD1C1] glow-teal cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Monthly Spending</span>
@@ -309,7 +309,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
         <div
           onClick={() => navigate('/subscriptions?filter=upcoming')}
-          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#10B981] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
+          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#10B981] glow-emerald cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Upcoming Renewals</span>
@@ -331,7 +331,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
         <div
           onClick={() => navigate('/analytics?period=yearly')}
-          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#F59E0B] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
+          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#F59E0B] glow-amber cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Yearly Spending</span>
@@ -544,12 +544,12 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
       {activeModal === 'active' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
-          <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
+          <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-base font-black text-[#A78BFA] flex items-center gap-2">
+            <h3 className="flex w-full items-center justify-center gap-2 text-center text-base font-black text-[#A78BFA]">
               <CreditCard className="w-5 h-5" /> Active Subscriptions ({activeCount})
             </h3>
 
@@ -593,12 +593,12 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
       {activeModal === 'monthly' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
-          <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
+          <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-base font-black text-[#5FD1C1] flex items-center gap-2">
+            <h3 className="flex w-full items-center justify-center gap-2 text-center text-base font-black text-[#5FD1C1]">
               <DollarSign className="w-5 h-5" /> Monthly Spending Breakdown
             </h3>
 
@@ -633,12 +633,12 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
       {activeModal === 'upcoming' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
-          <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
+          <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-base font-black text-[#10B981] flex items-center gap-2">
+            <h3 className="flex w-full items-center justify-center gap-2 text-center text-base font-black text-[#10B981]">
               <Sparkles className="w-5 h-5" /> Upcoming Payments Queue
             </h3>
 
@@ -670,12 +670,12 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
       {activeModal === 'yearly' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
-          <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
+          <div className="glass-card-lighter-zenta max-h-[calc(100vh-2rem)] overflow-y-auto p-6 rounded-2xl w-full max-w-lg relative space-y-4">
             <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-base font-black text-[#F59E0B] flex items-center gap-2">
+            <h3 className="flex w-full items-center justify-center gap-2 text-center text-base font-black text-[#F59E0B]">
               <Calendar className="w-5 h-5" /> Yearly Spending Projections
             </h3>
 

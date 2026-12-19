@@ -24,7 +24,7 @@ export const ConfirmModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/65 p-4 overflow-hidden">
-      <div className="glass-card-3d p-6 rounded-2xl max-w-md w-full text-white space-y-4 relative my-auto backdrop-blur-2xl">
+      <div className="glass-card-3d p-6 rounded-2xl max-w-md w-full max-h-[calc(100vh-2rem)] overflow-y-auto text-white space-y-4 relative my-auto">
         <button
           onClick={onCancel}
           className="absolute top-4 right-4 p-1.5 rounded-xl bg-white/[0.06] text-slate-400 hover:text-white transition"
@@ -52,7 +52,7 @@ export const ConfirmModal: React.FC<Props> = ({
           <button
             type="button"
             onClick={onConfirm}
-            className="px-5 py-2 bg-gradient-to-r from-rose-500 to-rose-600 text-white font-bold text-xs rounded-xl shadow-[0_8px_20px_rgba(244,63,94,0.3)] hover:scale-105 transition"
+            className="px-5 py-2 bg-gradient-to-r from-rose-500 to-rose-600 text-white font-bold text-xs rounded-xl shadow-[0_8px_20px_rgba(244,63,94,0.3)] transition hover:shadow-[0_0_0_1.5px_rgba(251,113,133,0.9),0_0_16px_-4px_rgba(251,113,133,0.95)]"
           >
             {confirmText}
           </button>
