@@ -60,16 +60,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   background: rgba(203, 163, 120, 0.8);
 }
 
-/* Canvas Wrapper */
-.auth-bg-wrapper {
-  background: linear-gradient(135deg, #222736 0%, #162633 50%, #0C1A26 100%);
-  transition: background 0.4s ease;
-}
-
-.auth-bg-wrapper.is-focused {
-  background: linear-gradient(135deg, #181C28 0%, #101B24 50%, #081119 100%);
-}
-
 /* High-Gloss Glass Card Utility */
 .glass-card-lighter-zenta {
   background: linear-gradient(145deg, #2C2727 0%, #1E1C1B 100%);
@@ -77,149 +67,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   box-shadow: 
     0 20px 45px rgba(0, 0, 0, 0.85),
     inset 0 1px 1px rgba(239, 230, 214, 0.35);
-}
-
-/* 3D Floating Input Group */
-.floating-input-group {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.floating-input-sm {
-  width: 100%;
-  height: 36px;
-  background: rgba(20, 22, 32, 0.88);
-  border-top: 1px solid rgba(254, 203, 110, 0.4);
-  border-left: 3px solid #FECB6E;
-  border-right: 1px solid rgba(254, 203, 110, 0.2);
-  border-bottom: 1px solid rgba(254, 203, 110, 0.2);
-  border-radius: 8px;
-  padding: 0 32px 0 34px;
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: #FFFFFF;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
-  outline: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.floating-label-sm {
-  position: absolute;
-  left: 34px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.55);
-  pointer-events: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  padding: 0 4px;
-}
-
-.floating-input-sm:focus ~ .floating-label-sm,
-.floating-input-sm:not(:placeholder-shown) ~ .floating-label-sm {
-  top: 0px;
-  left: 10px;
-  transform: translateY(-50%) scale(0.82);
-  background: #232636;
-  color: #FECB6E;
-  font-weight: 400;
-  border: 1px solid rgba(254, 203, 110, 0.35);
-  border-radius: 4px;
-}
-
-.field-icon-left {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FECB6E;
-  pointer-events: none;
-}
-
-.field-icon-right {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Account Settings Field Container with Embedded Checkbox */
-.account-field-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-}
-
-.account-field-input {
-  width: 100%;
-  height: 36px;
-  background: rgba(24, 22, 21, 0.92);
-  border-top: 1px solid rgba(203, 163, 120, 0.3);
-  border-left: 3.5px solid #CBA378;
-  border-right: 1px solid rgba(203, 163, 120, 0.2);
-  border-bottom: 1px solid rgba(203, 163, 120, 0.2);
-  border-radius: 8px;
-  padding: 0 32px 0 12px;
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: #EFE6D6;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
-  outline: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.account-field-input:disabled {
-  background: rgba(18, 16, 15, 0.5);
-  border-left-color: #B8B8AC;
-  color: #B8B8AC;
-  cursor: not-allowed;
-  opacity: 0.65;
-}
-
-/* Inside Right-Center Compact Checkbox */
-.custom-checkbox-inside {
-  appearance: none;
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  background: rgba(24, 22, 21, 0.95);
-  border: 1.5px solid #CBA378;
-  border-radius: 3.5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  z-index: 10;
-}
-
-.custom-checkbox-inside:hover {
-  border-color: #C86D39;
-}
-
-.custom-checkbox-inside:checked {
-  background: linear-gradient(135deg, #CBA378 0%, #C86D39 100%);
-  border-color: #EFE6D6;
-}
-
-.custom-checkbox-inside:checked::after {
-  content: '✓';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #2C2927;
-  font-size: 9px;
-  font-weight: 900;
 }
 
 /* Distinct Multi-Color Focus Glows for Input Typing */
@@ -344,9 +191,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 /* Feature-preserved optimization additions */
 @keyframes premiumShimmer { 100% { transform: translateX(100%); } }
-.tooltip-card { border: 1px solid rgba(255,255,255,.12); background: rgba(7,10,18,.94); color: #fff; padding: .45rem .65rem; border-radius: .85rem; box-shadow: 0 18px 60px rgba(0,0,0,.45); font-size: 11px; font-weight: 800; backdrop-filter: blur(18px); }
-.premium-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
-.premium-scrollbar::-webkit-scrollbar-thumb { background: rgba(254,203,110,.28); border-radius: 999px; }
 @media (max-width: 767px) { body { overflow-x: hidden; } main { padding-bottom: 6rem !important; } }
 
 /* --------------------------------------------------------------------------
@@ -369,8 +213,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   --pp-panel: rgba(20, 22, 32, .72);
 }
 @keyframes ppHueGlow { 0% { --pp-hover: var(--pp-gold); } 25% { --pp-hover: var(--pp-cyan); } 50% { --pp-hover: var(--pp-emerald); } 75% { --pp-hover: var(--pp-violet); } 100% { --pp-hover: var(--pp-rose); } }
-@keyframes ppFloatSoft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-@keyframes ppBorderSweep { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 button, a, input, select, textarea { transition: border-color .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, transform .22s ease, opacity .22s ease; }
 button:not(:disabled):hover, .btn-3d-jupiter-sm:hover, .btn-3d-row-item:hover, .premium-button:hover, .premium-button-ghost:hover {
   animation: ppHueGlow 5s linear infinite;
@@ -378,7 +220,7 @@ button:not(:disabled):hover, .btn-3d-jupiter-sm:hover, .btn-3d-row-item:hover, .
   transform: translateY(-1px);
 }
 button:active, .btn-3d-jupiter-sm:active, .btn-3d-row-item:active { transform: translateY(0) scale(.985); }
-input:focus, select:focus, textarea:focus, .floating-input-sm:focus {
+input:focus, select:focus, textarea:focus {
   border-color: var(--pp-cyan) !important;
   box-shadow: 0 0 0 1px rgba(56,189,248,.55), 0 0 45px rgba(56,189,248,.16) !important;
   background: rgba(10, 14, 25, .92) !important;
@@ -401,49 +243,15 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   border-color: rgba(254,203,110,.38);
   box-shadow: 0 26px 90px rgba(0,0,0,.35), 0 0 55px rgba(254,203,110,.06), inset 0 1px 0 rgba(255,255,255,.12);
 }
-.nav-active-premium, .sidebar-active-premium { background: linear-gradient(90deg, rgba(254,203,110,.95), rgba(255,216,155,.95)); color: #171E25; }
 .tooltip-card { border: 1px solid rgba(255,255,255,.12); background: rgba(7,10,18,.94); color: #fff; padding: .45rem .65rem; border-radius: .85rem; box-shadow: 0 18px 60px rgba(0,0,0,.45); font-size: 11px; font-weight: 800; backdrop-filter: blur(18px); }
 .premium-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
 .premium-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(254,203,110,.45), rgba(217,164,91,.45)); border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
 
 /* --------------------------------------------------------------------------
-   Auth Premium Hotfix V5: clean labels, larger standard cards, no overlap,
-   shuffled hover outline colour, accurate dark-glass colour grading.
+   Shared field-shell utilities for the payment/wallet modals
+   (AddCardModal) — kept because those modals still consume them.
 -------------------------------------------------------------------------- */
-.pp-auth-nextgen {
-  position: relative;
-  background:
-    radial-gradient(circle at 18% 12%, rgba(254,203,110,.18), transparent 28%),
-    radial-gradient(circle at 82% 20%, rgba(56,189,248,.16), transparent 30%),
-    radial-gradient(circle at 55% 85%, rgba(167,139,250,.12), transparent 28%),
-    linear-gradient(135deg, #0b1220 0%, #101a28 42%, #07131d 100%);
-}
-.pp-auth-orb-grid {
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 46px 46px;
-  mask-image: radial-gradient(circle at center, black 0%, transparent 75%);
-}
-.pp-auth-card {
-  border-radius: 2rem;
-  border: 1px solid rgba(254,203,110,.28);
-  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02)), #0E121E;
-  box-shadow: 0 30px 110px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(254,203,110,.10);
-}
-.pp-auth-mini-card {
-  min-height: 98px;
-  border-radius: 1.35rem;
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(255,255,255,.045);
-  padding: 1rem;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 55px rgba(0,0,0,.18);
-}
-.pp-auth-mini-card b { display:block; color:#fff; font-size:.82rem; font-weight:900; }
-.pp-auth-mini-card p { margin-top:.35rem; color:rgb(148 163 184); font-size:.72rem; line-height:1.35rem; font-weight:650; }
-.pp-dot { display:inline-block; width:.48rem; height:.48rem; border-radius:999px; margin-bottom:.75rem; box-shadow:0 0 22px currentColor; }
-.pp-dot-0 { color:#FECB6E; background:#FECB6E; } .pp-dot-1 { color:#38BDF8; background:#38BDF8; } .pp-dot-2 { color:#10B981; background:#10B981; } .pp-dot-3 { color:#A78BFA; background:#A78BFA; }
 .pp-field-group { position: relative; display: block; }
 .pp-field-label {
   display: inline-flex;
@@ -499,290 +307,17 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   border-color: rgba(56,189,248,.72) !important;
   box-shadow: 0 0 0 1px rgba(56,189,248,.55), 0 0 45px rgba(56,189,248,.16), inset 0 2px 8px rgba(0,0,0,.58) !important;
 }
-.pp-inline-button {
-  position: absolute;
-  right: .65rem;
-  top: 50%;
-  transform: translateY(-50%);
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: .8rem;
-  color: rgb(203 213 225);
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.08);
-}
-.pp-icon-link, .pp-secondary-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45rem;
-  min-height: 2.55rem;
-  border-radius: 1rem;
-  border: 1px solid rgba(254,203,110,.24);
-  background: rgba(255,255,255,.045);
-  color: #FFD89B;
-  font-size: .75rem;
-  font-weight: 900;
-}
-.pp-premium-submit {
-  min-height: 3.05rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
-  border-radius: 1.05rem;
-  border: 1px solid rgba(255,255,255,.36);
-  border-left: 4px solid #FECB6E;
-  background: linear-gradient(135deg, #FFD89B 0%, #FECB6E 24%, #38BDF8 100%);
-  color: #07111d;
-  font-size: .78rem;
-  font-weight: 1000;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  box-shadow: 0 18px 55px rgba(56,189,248,.16), inset 0 1px 0 rgba(255,255,255,.45);
-}
-.pp-premium-submit:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.35); }
 .pp-shuffle-hover { --shuffle-color: #FECB6E; }
 .pp-shuffle-hover:hover {
   animation: ppHueGlow 1.8s steps(5, end) infinite;
   border-color: var(--pp-hover, #FECB6E) !important;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #FECB6E) 68%, transparent), 0 20px 70px color-mix(in srgb, var(--pp-hover, #FECB6E) 24%, transparent) !important;
 }
-/* Disable old floating-label overlap specifically on auth pages while preserving old classes elsewhere. */
-.pp-auth-nextgen .floating-label-sm { display: none; }
-.pp-auth-nextgen .floating-input-sm { padding-left: 1rem; height: 3.05rem; border-radius: 1rem; }
 
-/* ============================================================
-   PayPulse V8 Connected Fix Layer
-   Auth fit, smooth floating labels, smaller premium buttons,
-   distinct focus glows, visible date picker, and no unwanted
-   vertical divider lines inside email/password fields.
-   ============================================================ */
-.pp-auth-nextgen {
-  background:
-    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, .14), transparent 25%),
-    radial-gradient(circle at 82% 14%, rgba(254, 203, 110, .12), transparent 30%),
-    radial-gradient(circle at 54% 88%, rgba(16, 185, 129, .08), transparent 24%),
-    linear-gradient(135deg, #07111d 0%, #111827 45%, #061927 100%) !important;
-}
-.pp-auth-card-compact,
-.pp-auth-register-card {
-  max-height: calc(100vh - 2rem);
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.pp-auth-register-card {
-  max-width: 720px !important;
-}
-.pp-auth-mini-card.compact {
-  min-height: 86px;
-  padding: .85rem;
-  border-radius: 1.15rem;
-}
-.pp-auth-mini-card.compact b { font-size: .78rem; }
-.pp-auth-mini-card.compact p { font-size: .68rem; line-height: 1.1rem; }
-.pp-floating-field {
-  --field-accent: #FECB6E;
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 2.85rem;
-  border-radius: 1rem;
-  border: 1px solid rgba(255,255,255,.12);
-  background: rgba(5, 8, 18, .82);
-  box-shadow: inset 0 2px 8px rgba(0,0,0,.55), 0 12px 38px rgba(0,0,0,.10);
-}
-.pp-floating-field::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--field-accent) 70%, transparent), rgba(255,255,255,.04), rgba(56,189,248,.20));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: .55;
-  pointer-events: none;
-}
-.pp-floating-field:focus-within::before {
-  opacity: 1;
-  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--field-accent) 52%, transparent));
-}
-.pp-floating-field.glow-cyan { --field-accent: #38BDF8; }
-.pp-floating-field.glow-amber { --field-accent: #FECB6E; }
-.pp-floating-field.glow-violet { --field-accent: #A78BFA; }
-.pp-floating-field.glow-emerald { --field-accent: #10B981; }
-.pp-floating-field.glow-rose { --field-accent: #FB7185; }
-.pp-floating-icon {
-  position: absolute;
-  left: .95rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: color-mix(in srgb, var(--field-accent) 85%, white 15%);
-  pointer-events: none;
-  z-index: 2;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--field-accent) 24%, transparent));
-}
-.pp-floating-field input,
-.pp-floating-field select {
-  width: 100%;
-  min-width: 0;
-  height: 2.85rem;
-  border: 0 !important;
-  outline: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #fff;
-  font-size: .86rem;
-  font-weight: 700;
-  padding: 0 .95rem 0 2.7rem;
-  appearance: none;
-}
-.pp-floating-field select { cursor: pointer; }
-.pp-floating-field input[type="date"] {
-  color-scheme: dark;
-  padding-right: .75rem;
-}
-.pp-floating-field input[type="date"]::-webkit-calendar-picker-indicator {
-  opacity: 1;
-  cursor: pointer;
-  filter: invert(76%) sepia(89%) saturate(1139%) hue-rotate(344deg) brightness(103%) contrast(97%) drop-shadow(0 0 5px var(--field-accent));
-}
-.pp-floating-field input[type="date"]::-webkit-calendar-picker-indicator:hover {
-  transform: scale(1.13);
-}
-.pp-floating-field label {
-  position: absolute;
-  left: 2.55rem;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 0 .35rem;
-  color: rgba(203, 213, 225, .58);
-  font-size: .84rem;
-  font-weight: 700;
-  pointer-events: none;
-  background: transparent;
-  transition: top .22s cubic-bezier(.16, 1, .3, 1), left .22s cubic-bezier(.16, 1, .3, 1), transform .22s cubic-bezier(.16, 1, .3, 1), color .22s ease, background .22s ease, font-size .22s ease;
-  z-index: 3;
-}
-.pp-floating-field:focus-within label,
-.pp-floating-field input:not(:placeholder-shown) + label,
-.pp-floating-field select + label,
-.pp-floating-date label {
-  top: 0;
-  left: .85rem;
-  transform: translateY(-50%) scale(.83);
-  color: color-mix(in srgb, var(--field-accent) 82%, white 18%);
-  background: #111827;
-  border-radius: .5rem;
-  font-size: .72rem;
-  font-weight: 900;
-}
-.pp-floating-field:focus-within input,
-.pp-floating-field:focus-within select {
-  color: #fff;
-}
-.pp-floating-field:focus-within {
-  border-color: color-mix(in srgb, var(--field-accent) 72%, transparent) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--field-accent) 55%, transparent), 0 0 34px color-mix(in srgb, var(--field-accent) 15%, transparent), inset 0 2px 8px rgba(0,0,0,.56) !important;
-}
-.pp-floating-field .pp-inline-button {
-  right: .45rem !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  width: 2rem !important;
-  height: 2rem !important;
-  z-index: 5;
-}
-.pp-floating-field .pp-inline-button:hover,
-.pp-floating-field .pp-inline-button:active,
-.pp-floating-field .pp-inline-button:focus {
-  transform: translateY(-50%) !important;
-}
-.pp-premium-submit {
-  min-height: 2.75rem !important;
-  border-radius: 1rem !important;
-  font-size: .75rem !important;
-  background: linear-gradient(135deg, #FECB6E 0%, #2DD4BF 54%, #38BDF8 100%) !important;
-  box-shadow: 0 16px 48px rgba(45,212,191,.14), inset 0 1px 0 rgba(255,255,255,.38) !important;
-}
-.pp-secondary-action,
-.pp-icon-link {
-  min-height: 2.45rem !important;
-  border-radius: 1rem !important;
-}
 button.absolute:hover,
-button[class*="absolute"]:hover,
-.pp-inline-button:hover {
+button[class*="absolute"]:hover {
   transform: translateY(-50%) !important;
 }
-@media (max-height: 780px) {
-  .pp-auth-card-compact { max-width: 405px !important; padding: 1.1rem !important; }
-  .pp-auth-register-card { max-width: 690px !important; padding: 1.1rem !important; }
-  .pp-floating-field { min-height: 2.65rem; }
-  .pp-floating-field input,
-  .pp-floating-field select { height: 2.65rem; font-size: .8rem; }
-  .pp-auth-nextgen h1 { line-height: 1.03; }
-}
-
-/* ============================================================
-   PayPulse V9 Auth Center Override
-   This fixes the broken white/default input boxes by force-styling
-   the exact auth inputs used in Login/Register. It keeps old landing
-   page content separate on `/` and keeps `/login` + `/register` centered.
-   ============================================================ */
-.pp-auth-nextgen input,
-.pp-auth-nextgen select,
-.pp-auth-nextgen textarea {
-  background-color: transparent !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-.pp-auth-nextgen input[type="checkbox"] {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(203,163,120,.8) !important;
-  color: #FECB6E !important;
-}
-.pp-auth-nextgen input:-webkit-autofill,
-.pp-auth-nextgen input:-webkit-autofill:hover,
-.pp-auth-nextgen input:-webkit-autofill:focus,
-.pp-auth-nextgen input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 1000px #070B14 inset !important;
-  -webkit-text-fill-color: #ffffff !important;
-  caret-color: #ffffff !important;
-  border: 0 !important;
-}
-.pp-auth-nextgen input[type="date"] {
-  color-scheme: dark !important;
-}
-.pp-auth-nextgen input[type="date"]::-webkit-calendar-picker-indicator {
-  opacity: 1 !important;
-  cursor: pointer !important;
-  filter: invert(78%) sepia(65%) saturate(689%) hue-rotate(345deg) brightness(103%) contrast(98%) drop-shadow(0 0 5px rgba(254,203,110,.9)) !important;
-}
-.pp-auth-nextgen button:hover,
-.pp-auth-nextgen button:focus,
-.pp-auth-nextgen button:active {
-  transform: none;
-}
-.pp-auth-nextgen button[class*="-translate-y-1/2"]:hover,
-.pp-auth-nextgen button[class*="-translate-y-1/2"]:focus,
-.pp-auth-nextgen button[class*="-translate-y-1/2"]:active {
-  transform: translateY(-50%) !important;
-}
-.pp-auth-card {
-  background: linear-gradient(145deg, rgba(255,255,255,.072), rgba(255,255,255,.032)), rgba(14,18,30,.88) !important;
-}
-@media (max-width: 1024px) {
-  .pp-auth-nextgen { overflow-y: auto !important; }
-}
-
 /* QA round 1: date picker visibility on dark surfaces */
 input[type="date"] { color-scheme: dark !important; }
 input[type="date"]::-webkit-calendar-picker-indicator {
