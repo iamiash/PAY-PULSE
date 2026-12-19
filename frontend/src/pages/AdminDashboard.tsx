@@ -84,7 +84,7 @@ export const AdminDashboard: React.FC = () => {
     <div className="py-5 px-4 max-w-7xl mx-auto space-y-5 page-transition w-full">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#38BDF8]">
+          <h1 className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#5FD1C1]">
             Platform Command Center
           </h1>
           <p className="text-xs font-bold text-[#B8B8AC] mt-1">
@@ -93,7 +93,7 @@ export const AdminDashboard: React.FC = () => {
         </div>
         <button
           onClick={fetchDashboardData}
-          className="px-4 py-2 rounded-xl bg-[#2A2D3E] border border-[#FECB6E]/40 text-[#FECB6E] text-xs font-bold flex items-center gap-2 hover:bg-[#32364a] transition self-start md:self-auto shadow-md cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#1E293B] border border-[#69DDC9]/40 text-[#69DDC9] text-xs font-bold flex items-center gap-2 hover:bg-[#32364a] transition self-start md:self-auto shadow-md cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           Refresh Metrics
@@ -128,15 +128,15 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#CBA378]/20 pb-3">
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4 shadow-xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#4FC1B7]/20 pb-3">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-[#FECB6E]" />
+              <TrendingUp className="w-5 h-5 text-[#69DDC9]" />
               <h3 className="text-sm font-black text-white">User Growth Trajectory</h3>
             </div>
-            <div className="flex bg-[#141620] p-1 rounded-xl border border-[#CBA378]/20 gap-1">
+            <div className="flex bg-[#141620] p-1 rounded-xl border border-[#4FC1B7]/20 gap-1">
               {(['daily', 'weekly', 'monthly'] as const).map((t) => (
-                <button key={t} onClick={() => setUserGrowthTimeframe(t)} className={`px-3 py-1 rounded-lg text-[10px] font-extrabold uppercase transition cursor-pointer ${userGrowthTimeframe === t ? 'bg-[#FECB6E] text-[#171E25] shadow' : 'text-[#B8B8AC] hover:text-white'}`}>
+                <button key={t} onClick={() => setUserGrowthTimeframe(t)} className={`px-3 py-1 rounded-lg text-[10px] font-extrabold uppercase transition cursor-pointer ${userGrowthTimeframe === t ? 'bg-[#69DDC9] text-[#171E25] shadow' : 'text-[#B8B8AC] hover:text-white'}`}>
                   {t}
                 </button>
               ))}
@@ -150,8 +150,8 @@ export const AdminDashboard: React.FC = () => {
               const heightPct = Math.max(6, Math.round((Number(pt.value || 0) / maxGrowthValue) * 100));
               return (
                 <div key={`${pt.label}-${i}`} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                  <span className="text-[10px] font-bold text-[#FECB6E] opacity-0 group-hover:opacity-100 transition">{pt.value}</span>
-                  <div style={{ height: `${heightPct}%` }} className="w-full max-w-[28px] bg-gradient-to-t from-[#E0A32E] to-[#38BDF8] rounded-t-lg transition-all group-hover:brightness-125 shadow-md" />
+                  <span className="text-[10px] font-bold text-[#69DDC9] opacity-0 group-hover:opacity-100 transition">{pt.value}</span>
+                  <div style={{ height: `${heightPct}%` }} className="w-full max-w-[28px] bg-gradient-to-t from-[#3EB5A9] to-[#5FD1C1] rounded-t-lg transition-all group-hover:brightness-125 shadow-md" />
                   <span className="text-[10px] font-bold text-slate-400">{pt.label}</span>
                 </div>
               );
@@ -159,16 +159,16 @@ export const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4 shadow-xl">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-3">
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4 shadow-xl">
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-3">
             <Activity className="w-5 h-5 text-emerald-400" />
             <h3 className="text-sm font-black text-white">Account Activity Snapshot</h3>
           </div>
 
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="p-3 rounded-2xl bg-[#141620] border border-emerald-500/30"><span className="text-[9px] font-extrabold text-slate-400 uppercase block">DAU</span><p className="text-lg font-black text-emerald-400 mt-0.5">{charts?.active_users_trend?.dau ?? 0}</p></div>
-            <div className="p-3 rounded-2xl bg-[#141620] border border-cyan-500/30"><span className="text-[9px] font-extrabold text-slate-400 uppercase block">WAU</span><p className="text-lg font-black text-cyan-400 mt-0.5">{charts?.active_users_trend?.wau ?? 0}</p></div>
-            <div className="p-3 rounded-2xl bg-[#141620] border border-[#FECB6E]/30"><span className="text-[9px] font-extrabold text-slate-400 uppercase block">MAU</span><p className="text-lg font-black text-[#FECB6E] mt-0.5">{charts?.active_users_trend?.mau ?? 0}</p></div>
+            <div className="p-3 rounded-2xl bg-[#141620] border border-teal-500/30"><span className="text-[9px] font-extrabold text-slate-400 uppercase block">WAU</span><p className="text-lg font-black text-teal-400 mt-0.5">{charts?.active_users_trend?.wau ?? 0}</p></div>
+            <div className="p-3 rounded-2xl bg-[#141620] border border-[#69DDC9]/30"><span className="text-[9px] font-extrabold text-slate-400 uppercase block">MAU</span><p className="text-lg font-black text-[#69DDC9] mt-0.5">{charts?.active_users_trend?.mau ?? 0}</p></div>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-[#141620]/70 p-4 text-xs text-slate-300">
@@ -176,8 +176,8 @@ export const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4 shadow-xl">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-3"><Users className="w-5 h-5 text-indigo-400" /><h3 className="text-sm font-black text-white">Account Status Distribution</h3></div>
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4 shadow-xl">
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-3"><Users className="w-5 h-5 text-teal-400" /><h3 className="text-sm font-black text-white">Account Status Distribution</h3></div>
           <div className="space-y-3">
             {['ACTIVE', 'INACTIVE', 'SUSPENDED', 'BANNED', 'PENDING_VERIFICATION'].map((status) => {
               const count = status === 'INACTIVE' ? (dynamicMetrics?.inactive_users || 0) : users.filter((u) => String(u.account_status || '').toUpperCase() === status).length;
@@ -186,20 +186,20 @@ export const AdminDashboard: React.FC = () => {
               return (
                 <div key={status} className="space-y-1">
                   <div className="flex justify-between text-xs font-bold"><span className="text-slate-300">{status.replace('_', ' ')}</span><span className="text-white font-mono">{count} ({pct}%)</span></div>
-                  <div className="w-full bg-[#141620] h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-700/50"><div style={{ width: `${pct}%` }} className="h-full rounded-full transition-all duration-500 shadow bg-gradient-to-r from-[#FECB6E] to-[#38BDF8]" /></div>
+                  <div className="w-full bg-[#141620] h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-700/50"><div style={{ width: `${pct}%` }} className="h-full rounded-full transition-all duration-500 shadow bg-gradient-to-r from-[#69DDC9] to-[#5FD1C1]" /></div>
                 </div>
               );
             })}
           </div>
         </div>
 
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4 shadow-xl">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-3"><CreditCard className="w-5 h-5 text-[#FECB6E]" /><h3 className="text-sm font-black text-white">Subscription Volume & Revenue Growth</h3></div>
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4 shadow-xl">
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-3"><CreditCard className="w-5 h-5 text-[#69DDC9]" /><h3 className="text-sm font-black text-white">Subscription Volume & Revenue Growth</h3></div>
           <div className="space-y-2">
             {(charts?.subscription_growth || []).length === 0 ? <p className="text-xs text-slate-400">No subscription growth data available yet.</p> : charts?.subscription_growth?.map((sub, i) => (
-              <div key={i} className="flex items-center justify-between p-2.5 rounded-2xl bg-[#141620] border border-[#CBA378]/10 text-xs">
+              <div key={i} className="flex items-center justify-between p-2.5 rounded-2xl bg-[#141620] border border-[#4FC1B7]/10 text-xs">
                 <div><span className="font-extrabold text-white block">{sub.period}</span><span className="text-[10px] text-slate-400">{sub.subscriptions} active plans</span></div>
-                <div className="text-right"><span className="font-mono font-black text-[#FECB6E] text-sm block">৳{Number(sub.revenue || 0).toLocaleString()}</span><span className="text-[9px] text-emerald-400 font-bold">MRR Trajectory</span></div>
+                <div className="text-right"><span className="font-mono font-black text-[#69DDC9] text-sm block">৳{Number(sub.revenue || 0).toLocaleString()}</span><span className="text-[9px] text-emerald-400 font-bold">MRR Trajectory</span></div>
               </div>
             ))}
           </div>

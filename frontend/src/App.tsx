@@ -97,7 +97,7 @@ export const App: React.FC = () => {
                 path="/admin/*"
                 element={
                   <AdminProtectedRoute>
-                    <div className="min-h-screen bg-ink-900 flex text-slate-200 font-sans antialiased overflow-x-hidden relative">
+                    <div className="min-h-screen flex text-slate-200 font-sans antialiased overflow-x-hidden relative">
                       <AdminSidebar
                         isExpanded={isAdminSidebarExpanded}
                         onToggleExpand={() => setIsAdminSidebarExpanded(!isAdminSidebarExpanded)}
@@ -138,7 +138,7 @@ export const App: React.FC = () => {
                 path="/*"
                 element={
                   <ProtectedRoute>
-                    <div className="min-h-screen bg-ink-900 flex text-slate-200 font-sans antialiased overflow-x-hidden relative">
+                    <div className="min-h-screen flex text-slate-200 font-sans antialiased overflow-x-hidden relative">
                       <Sidebar
                         isExpanded={isSidebarExpanded}
                         onToggleExpand={() => setIsSidebarExpanded(!isSidebarExpanded)}

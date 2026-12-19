@@ -22,10 +22,10 @@ export const AdminProfile: React.FC = () => {
       
       {/* Title */}
       <div>
-        <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E]">
+        <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9]">
           Administrative Security Profile
         </h1>
-        <p className="text-xs font-bold text-[#FECB6E] mt-0.5">
+        <p className="text-xs font-bold text-[#69DDC9] mt-0.5">
           Admin account credentials, security sessions, and authentication safeguards
         </p>
       </div>
@@ -37,15 +37,15 @@ export const AdminProfile: React.FC = () => {
       )}
 
       {/* Profile Overview Card */}
-      <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-4 shadow-xl">
+      <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 shadow-xl">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-[#FFD89B] to-[#FECB6E] flex items-center justify-center font-black text-[#171E25] text-2xl shadow-lg">
+          <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-[#8AEADB] to-[#69DDC9] flex items-center justify-center font-black text-[#171E25] text-2xl shadow-lg">
             {user?.full_name?.[0] || 'A'}
           </div>
           <div>
             <h2 className="text-xl font-black text-white">{user?.full_name || 'Admin User'}</h2>
-            <p className="text-xs font-mono font-bold text-[#FECB6E]">{user?.user_id || 'PP-ADM-001'}</p>
-            <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border uppercase bg-indigo-500/10 text-indigo-400 border-indigo-500/30">
+            <p className="text-xs font-mono font-bold text-[#69DDC9]">{user?.user_id || 'PP-ADM-001'}</p>
+            <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border uppercase bg-teal-500/10 text-teal-400 border-teal-500/30">
               {user?.role || 'SUPER_ADMIN'}
             </span>
           </div>
@@ -53,20 +53,20 @@ export const AdminProfile: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-slate-700/50">
           <div className="p-3.5 rounded-2xl bg-[#141620] border border-slate-700/50">
-            <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">Email</span>
+            <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">Email</span>
             <p className="text-xs font-bold text-white mt-0.5">{user?.email || 'admin@paypulse.io'}</p>
           </div>
           <div className="p-3.5 rounded-2xl bg-[#141620] border border-slate-700/50">
-            <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">Last Login</span>
+            <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">Last Login</span>
             <p className="text-xs font-bold text-white mt-0.5">{new Date().toLocaleString()}</p>
           </div>
         </div>
       </div>
 
       {/* Password Change */}
-      <form onSubmit={handlePasswordChange} className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-4 shadow-xl">
+      <form onSubmit={handlePasswordChange} className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 shadow-xl">
         <h3 className="text-sm font-black text-white flex items-center gap-2">
-          <Key className="w-4 h-4 text-[#FECB6E]" /> Change Admin Password
+          <Key className="w-4 h-4 text-[#69DDC9]" /> Change Admin Password
         </h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -76,7 +76,7 @@ export const AdminProfile: React.FC = () => {
               type="password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full bg-[#141620] text-xs font-bold text-white px-4 py-2.5 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#141620] text-xs font-bold text-white px-4 py-2.5 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-[#69DDC9]"
               placeholder="••••••••"
             />
           </div>
@@ -86,7 +86,7 @@ export const AdminProfile: React.FC = () => {
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full bg-[#141620] text-xs font-bold text-white px-4 py-2.5 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#141620] text-xs font-bold text-white px-4 py-2.5 rounded-2xl border border-slate-700/50 focus:outline-none focus:border-[#69DDC9]"
               placeholder="••••••••"
             />
           </div>
@@ -94,15 +94,15 @@ export const AdminProfile: React.FC = () => {
 
         <button
           type="submit"
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] text-xs font-black hover:opacity-90 transition shadow-md"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] text-xs font-black hover:opacity-90 transition shadow-md"
         >
           Update Password
         </button>
       </form>
 
       {/* MFA Notice */}
-      <div className="p-4 rounded-3xl bg-indigo-500/10 border border-indigo-500/30 flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-3xl bg-teal-500/10 border border-teal-500/30 flex items-start gap-3">
+        <ShieldCheck className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
         <div>
           <h4 className="text-xs font-black text-white">Multi-Factor Authentication (MFA)</h4>
           <p className="text-[11px] text-slate-300 mt-0.5">

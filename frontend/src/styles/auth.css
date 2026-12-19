@@ -12,11 +12,11 @@
 
    Palette: deep ink surfaces (#060A14 → #0E1628) with a blue → cyan brand
    gradient, hairline slate borders, and frosted glass panels.
-   Type:    Plus Jakarta Sans (UI) + JetBrains Mono (tokens/codes).
+   Type:    Raleway (UI) + JetBrains Mono (tokens/codes).
    ========================================================================== */
 
 :root {
-  --ppa-font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+  --ppa-font: "Raleway", ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --ppa-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
     monospace;
@@ -26,9 +26,9 @@
   --ppa-ink-850: #0c1322;
   --ppa-ink-800: #0e1628;
 
-  --ppa-blue: #3b82f6;
-  --ppa-blue-deep: #2563eb;
-  --ppa-cyan: #22d3ee;
+  --ppa-teal: #3EB5A9;
+  --ppa-teal-deep: #0E9384;
+  --ppa-teal-bright: #69DDC9;
 
   --ppa-text: #e2e8f0;
   --ppa-text-dim: #94a3b8;
@@ -42,7 +42,7 @@
     rgba(255, 255, 255, 0.065) 0%,
     rgba(255, 255, 255, 0.022) 100%
   );
-  --ppa-radius: 18px;
+  --ppa-radius: 10px;
   --ppa-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -53,13 +53,21 @@
   min-height: 100vh;
   font-family: var(--ppa-font);
   color: var(--ppa-text);
-  background:
-    radial-gradient(920px 520px at 10% -12%, rgba(59, 130, 246, 0.16), transparent 62%),
-    radial-gradient(840px 500px at 108% 12%, rgba(34, 211, 238, 0.1), transparent 58%),
-    radial-gradient(760px 540px at 50% 118%, rgba(45, 212, 191, 0.07), transparent 62%),
-    linear-gradient(162deg, var(--ppa-ink-950) 0%, var(--ppa-ink-900) 46%, var(--ppa-ink-850) 100%);
-  background-attachment: fixed;
+  background: transparent;
   color-scheme: dark;
+}
+
+/* Register / reset flows render the same gradient in its red variant and
+   fade in over the default slate-to-teal body on mount. */
+.ppa-page--red {
+  background: linear-gradient(180deg, rgba(34, 46, 64, 1) 0%, rgba(240, 48, 64, 1) 100%);
+  background-attachment: fixed;
+  animation: ppa-red-in 0.5s var(--ppa-ease) both;
+}
+
+@keyframes ppa-red-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Faint engineering grid — fades out towards the edges. */
@@ -122,8 +130,8 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(34, 211, 238, 0.35) 45%,
-    rgba(59, 130, 246, 0.3) 60%,
+    rgba(105, 221, 201, 0.35) 45%,
+    rgba(62, 181, 169, 0.3) 60%,
     transparent 100%
   );
 }
@@ -136,7 +144,7 @@
   width: 115%;
   opacity: 0.05;
   pointer-events: none;
-  color: var(--ppa-cyan);
+  color: var(--ppa-teal-bright);
 }
 
 .ppa-brand__top,
@@ -160,7 +168,7 @@
 
 .ppa-headline em {
   font-style: normal;
-  background: linear-gradient(100deg, #60a5fa 0%, #22d3ee 100%);
+  background: linear-gradient(100deg, #8AEADB 0%, #69DDC9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -193,9 +201,9 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  color: #7dd3fc;
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.22);
+  color: #8AEADB;
+  background: rgba(105, 221, 201, 0.08);
+  border: 1px solid rgba(105, 221, 201, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -312,14 +320,16 @@
 
 .ppa-panel {
   position: relative;
-  background: var(--ppa-glass), rgba(10, 16, 32, 0.78);
+  /* Reference card: slate glossy panel with a teal top edge. */
+  background: linear-gradient(42deg, #2a2e36 0%, #616b7d 100%);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid var(--ppa-line);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #4fc1b7;
   border-radius: var(--ppa-radius);
   box-shadow:
-    0 26px 64px rgba(2, 6, 16, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    0 30px 60px -15px rgba(56, 75, 99, 0.61),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 /* Top-edge gloss sweep. */
@@ -333,7 +343,7 @@
     90deg,
     transparent 4%,
     rgba(255, 255, 255, 0.28) 30%,
-    rgba(34, 211, 238, 0.35) 50%,
+    rgba(105, 221, 201, 0.35) 50%,
     rgba(255, 255, 255, 0.22) 70%,
     transparent 96%
   );
@@ -396,12 +406,12 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: linear-gradient(150deg, rgba(59, 130, 246, 0.22), rgba(34, 211, 238, 0.12));
-  border: 1px solid rgba(96, 165, 250, 0.4);
+  background: linear-gradient(150deg, rgba(62, 181, 169, 0.22), rgba(105, 221, 201, 0.12));
+  border: 1px solid rgba(138, 234, 219, 0.4);
   box-shadow:
-    0 8px 24px rgba(37, 99, 235, 0.28),
+    0 8px 24px rgba(14, 147, 132, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  color: #7dd3fc;
+  color: #8AEADB;
 }
 
 .ppa-mark--lg {
@@ -419,7 +429,7 @@
 }
 
 .ppa-wordmark span {
-  background: linear-gradient(100deg, #60a5fa, #22d3ee);
+  background: linear-gradient(100deg, #8AEADB, #69DDC9);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -433,7 +443,7 @@
   letter-spacing: 0.155em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(147, 197, 253, 0.78);
+  color: rgba(167, 239, 227, 0.78);
 }
 
 .ppa-mobile-brand .ppa-signature {
@@ -472,7 +482,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #7dd3fc;
+  color: #8AEADB;
 }
 
 .ppa-group__grid {
@@ -567,37 +577,34 @@
 }
 
 .ppa-field:focus-within .ppa-field__icon {
-  color: #38bdf8;
+  color: #5FD1C1;
 }
 
 .ppa-field__input {
   width: 100%;
   height: 42px;
-  padding: 0 0.9rem;
-  border-radius: 12px;
-  background: rgba(6, 10, 20, 0.66);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: inset 0 2px 6px rgba(2, 6, 16, 0.45);
-  color: #f1f5f9;
+  padding: 0 0.15rem;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #5a6374;
+  box-shadow: none;
+  color: #ffffff;
   font-family: var(--ppa-font);
   font-size: 0.8125rem;
   font-weight: 500;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.25s var(--ppa-ease),
-    background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.25s var(--ppa-ease);
 }
 
 .ppa-field__input:hover {
-  border-color: rgba(148, 163, 184, 0.3);
+  border-bottom-color: rgba(95, 209, 193, 0.55);
 }
 
 .ppa-field__input:focus {
-  background: rgba(8, 13, 26, 0.85);
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow:
-    0 0 0 3px rgba(34, 211, 238, 0.13),
-    0 0 22px rgba(34, 211, 238, 0.1),
-    inset 0 2px 6px rgba(2, 6, 16, 0.45);
+  background: transparent;
+  border-bottom-color: #5fd1c1;
+  box-shadow: 0 1px 0 #5fd1c1;
 }
 
 .ppa-field__input.has-icon {
@@ -643,9 +650,8 @@
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #67e8f9;
-  background: linear-gradient(180deg, rgba(10, 16, 32, 0.96), rgba(10, 16, 32, 0.75));
-  border-radius: 6px;
+  color: #7fe7d9;
+  background: transparent;
 }
 
 /* trailing slot (eye toggle etc.) */
@@ -695,9 +701,9 @@
 }
 
 .ppa-select:focus {
-  border-color: rgba(34, 211, 238, 0.55);
+  border-color: rgba(105, 221, 201, 0.55);
   box-shadow:
-    0 0 0 3px rgba(34, 211, 238, 0.13),
+    0 0 0 3px rgba(105, 221, 201, 0.13),
     inset 0 2px 6px rgba(2, 6, 16, 0.45);
 }
 
@@ -736,7 +742,7 @@
 }
 
 .ppa-select-wrap:focus-within .ppa-field__label {
-  color: #67e8f9;
+  color: #7FE7D9;
 }
 
 .ppa-select-wrap__chevron {
@@ -757,7 +763,7 @@
   gap: 0.5rem;
   height: 40px;
   padding: 0 1.1rem;
-  border-radius: 12px;
+  border-radius: 999px;
   font-family: var(--ppa-font);
   font-size: 0.78rem;
   font-weight: 700;
@@ -770,7 +776,7 @@
 }
 
 .ppa-btn:focus-visible {
-  outline: 2px solid rgba(34, 211, 238, 0.75);
+  outline: 2px solid rgba(105, 221, 201, 0.75);
   outline-offset: 2px;
 }
 
@@ -782,20 +788,22 @@
 }
 
 .ppa-btn--primary {
-  color: #f8fafc;
-  background: linear-gradient(135deg, var(--ppa-blue-deep) 0%, #0891b2 100%);
-  border-color: rgba(96, 165, 250, 0.45);
+  color: #ffffff;
+  background: linear-gradient(180deg, #69ddc9 0%, #4fc1b7 100%);
+  border-color: rgba(255, 255, 255, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   box-shadow:
-    0 10px 28px rgba(37, 99, 235, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 0 37px -9px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .ppa-btn--primary:not(:disabled):hover {
   transform: translateY(-1px);
+  filter: brightness(1.05);
   box-shadow:
-    0 14px 34px rgba(37, 99, 235, 0.42),
-    0 0 0 1px rgba(34, 211, 238, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 0 44px -8px rgba(0, 0, 0, 0.8),
+    0 0 24px rgba(105, 221, 201, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .ppa-btn--primary:not(:disabled):active {
@@ -822,13 +830,13 @@
   height: 34px;
   padding: 0 0.9rem;
   font-size: 0.72rem;
-  border-radius: 10px;
+  border-radius: 999px;
 }
 
 /* ---------------------------------------------------------------- misc ---- */
 
 .ppa-link {
-  color: #67e8f9;
+  color: #7FE7D9;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.18s ease;
@@ -876,8 +884,8 @@
 }
 
 .ppa-check input:checked {
-  background: linear-gradient(135deg, var(--ppa-blue-deep), #0891b2);
-  border-color: rgba(96, 165, 250, 0.7);
+  background: linear-gradient(135deg, var(--ppa-teal-deep), #4FC1B7);
+  border-color: rgba(138, 234, 219, 0.7);
 }
 
 .ppa-check input:checked::after {
@@ -890,7 +898,7 @@
 }
 
 .ppa-check input:focus-visible {
-  outline: 2px solid rgba(34, 211, 238, 0.7);
+  outline: 2px solid rgba(105, 221, 201, 0.7);
   outline-offset: 1px;
 }
 
@@ -973,9 +981,9 @@
 }
 
 .ppa-status-icon--info {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #5FD1C1;
+  background: rgba(95, 209, 193, 0.1);
+  border: 1px solid rgba(95, 209, 193, 0.4);
 }
 
 /* ------------------------------------------------------------ steps ------- */
@@ -1013,14 +1021,14 @@
 }
 
 .ppa-steps__item.is-active {
-  color: #67e8f9;
+  color: #7FE7D9;
 }
 
 .ppa-steps__item.is-active .ppa-steps__dot {
-  background: linear-gradient(135deg, var(--ppa-blue-deep), #0891b2);
-  border-color: rgba(96, 165, 250, 0.6);
+  background: linear-gradient(135deg, var(--ppa-teal-deep), #4FC1B7);
+  border-color: rgba(138, 234, 219, 0.6);
   color: #fff;
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 14px rgba(105, 221, 201, 0.35);
 }
 
 .ppa-steps__item.is-done {
@@ -1056,7 +1064,7 @@
 
 .ppa-strength__seg.is-on-1 { background: #fb7185; }
 .ppa-strength__seg.is-on-2 { background: #fbbf24; }
-.ppa-strength__seg.is-on-3 { background: #38bdf8; }
+.ppa-strength__seg.is-on-3 { background: #5FD1C1; }
 .ppa-strength__seg.is-on-4 { background: #34d399; }
 
 .ppa-rules {
@@ -1188,7 +1196,7 @@
 
 .ppa-userid-box {
   border-radius: 12px;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  border: 1px solid rgba(138, 234, 219, 0.28);
   background: rgba(6, 10, 20, 0.7);
   box-shadow: inset 0 2px 6px rgba(2, 6, 16, 0.45);
   padding: 0.85rem 0.9rem;
@@ -1203,7 +1211,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7dd3fc;
+  color: #8AEADB;
 }
 
 .ppa-userid-box__value {
@@ -1248,8 +1256,8 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 2.5px solid rgba(34, 211, 238, 0.25);
-  border-top-color: #22d3ee;
+  border: 2.5px solid rgba(105, 221, 201, 0.25);
+  border-top-color: #69DDC9;
   animation: ppaSpin 0.8s linear infinite;
   margin: 0 auto;
 }
@@ -1310,10 +1318,10 @@
 }
 
 .ppa-otp:focus {
-  border-color: rgba(34, 211, 238, 0.6);
+  border-color: rgba(105, 221, 201, 0.6);
   box-shadow:
-    0 0 0 3px rgba(34, 211, 238, 0.14),
-    0 0 24px rgba(34, 211, 238, 0.12);
+    0 0 0 3px rgba(105, 221, 201, 0.14),
+    0 0 24px rgba(105, 221, 201, 0.12);
 }
 
 .ppa-otp::placeholder {

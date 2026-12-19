@@ -110,7 +110,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
       control = (
         <button
           onClick={() => setVal(s.key, !value)}
-          className={`relative w-12 h-6.5 h-7 rounded-full transition border ${value ? 'bg-[#FECB6E]/90 border-[#FECB6E]' : 'bg-[#0F1118] border-[#CBA378]/30'}`}
+          className={`relative w-12 h-6.5 h-7 rounded-full transition border ${value ? 'bg-[#69DDC9]/90 border-[#69DDC9]' : 'bg-[#0F1118] border-[#4FC1B7]/30'}`}
           aria-pressed={value}
         >
           <span className={`absolute top-0.5 w-5.5 w-[22px] h-[22px] rounded-full bg-white shadow transition-all ${value ? 'left-[calc(100%-26px)]' : 'left-0.5'}`} />
@@ -122,7 +122,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
           type="number"
           value={value ?? ''}
           onChange={(e) => setVal(s.key, e.target.value === '' ? null : Number(e.target.value))}
-          className="w-32 bg-[#0F1118] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#FECB6E]/70 outline-none"
+          className="w-32 bg-[#0F1118] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#69DDC9]/70 outline-none"
         />
       );
     } else if (String(s.value ?? '').length > 60) {
@@ -131,7 +131,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
           value={value ?? ''}
           onChange={(e) => setVal(s.key, e.target.value)}
           rows={2}
-          className="w-full max-w-lg bg-[#0F1118] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#FECB6E]/70 outline-none"
+          className="w-full max-w-lg bg-[#0F1118] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#69DDC9]/70 outline-none"
         />
       );
     } else {
@@ -140,18 +140,18 @@ export const AdminSystemSettingsPage: React.FC = () => {
           type="text"
           value={value ?? ''}
           onChange={(e) => setVal(s.key, e.target.value)}
-          className="w-full max-w-lg bg-[#0F1118] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#FECB6E]/70 outline-none"
+          className="w-full max-w-lg bg-[#0F1118] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#69DDC9]/70 outline-none"
         />
       );
     }
 
     return (
-      <div key={s.key} className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border transition ${isDirty ? 'border-[#FECB6E]/50 bg-[#FECB6E]/5' : 'border-white/5 bg-white/[0.02]'}`}>
+      <div key={s.key} className={`flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border transition ${isDirty ? 'border-[#69DDC9]/50 bg-[#69DDC9]/5' : 'border-white/5 bg-white/[0.02]'}`}>
         <div className="min-w-0 max-w-xl">
           <div className="flex items-center gap-2">
             <p className="text-xs font-bold text-white">{s.label || s.key}</p>
             {isOverridden && <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[9px] font-bold uppercase tracking-wide">modified</span>}
-            {isDirty && <span className="px-1.5 py-0.5 rounded bg-[#FECB6E]/20 text-[#FECB6E] text-[9px] font-bold uppercase tracking-wide">unsaved</span>}
+            {isDirty && <span className="px-1.5 py-0.5 rounded bg-[#69DDC9]/20 text-[#69DDC9] text-[9px] font-bold uppercase tracking-wide">unsaved</span>}
           </div>
           {s.description && <p className="text-[11px] text-[#B8B8AC] mt-0.5">{s.description}</p>}
           <p className="text-[10px] text-[#B8B8AC] mt-0.5 font-mono">{s.key}</p>
@@ -163,7 +163,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
               onClick={() => handleReset(s.key)}
               disabled={resettingKey === s.key}
               title="Reset to default"
-              className="p-2 rounded-xl bg-[#0F1118] border border-[#CBA378]/30 text-slate-400 hover:text-[#FECB6E] hover:border-[#FECB6E]/60 transition disabled:opacity-50"
+              className="p-2 rounded-xl bg-[#0F1118] border border-[#4FC1B7]/30 text-slate-400 hover:text-[#69DDC9] hover:border-[#69DDC9]/60 transition disabled:opacity-50"
             >
               {resettingKey === s.key ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
             </button>
@@ -180,10 +180,10 @@ export const AdminSystemSettingsPage: React.FC = () => {
       {/* Title */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E]">
+          <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9]">
             Platform System Settings
           </h1>
-          <p className="text-xs font-bold text-[#FECB6E] mt-0.5">
+          <p className="text-xs font-bold text-[#69DDC9] mt-0.5">
             Live platform configuration — every value is read from and written to the backend
           </p>
         </div>
@@ -192,14 +192,14 @@ export const AdminSystemSettingsPage: React.FC = () => {
             <button
               onClick={handleTestEmail}
               disabled={testingEmail}
-              className="px-4 py-2.5 rounded-xl bg-[#1A1C25] border border-[#CBA378]/40 text-[#FECB6E] text-xs font-black flex items-center gap-2 hover:border-[#FECB6E]/70 transition disabled:opacity-60"
+              className="px-4 py-2.5 rounded-xl bg-[#1A1C25] border border-[#4FC1B7]/40 text-[#69DDC9] text-xs font-black flex items-center gap-2 hover:border-[#69DDC9]/70 transition disabled:opacity-60"
             >
               {testingEmail ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Test E-mail
             </button>
           )}
           <button
             onClick={load}
-            className="p-2.5 rounded-xl bg-[#1A1C25] border border-[#CBA378]/40 text-slate-300 hover:text-[#FECB6E] transition"
+            className="p-2.5 rounded-xl bg-[#1A1C25] border border-[#4FC1B7]/40 text-slate-300 hover:text-[#69DDC9] transition"
             title="Reload"
           >
             <RefreshCcw className="w-4 h-4" />
@@ -207,7 +207,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
           <button
             onClick={handleSave}
             disabled={saving || !changed.length}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] text-xs font-black flex items-center gap-2 hover:opacity-90 transition shadow-lg disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] text-xs font-black flex items-center gap-2 hover:opacity-90 transition shadow-lg disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save Configuration{changed.length ? ` (${changed.length})` : ''}
@@ -222,7 +222,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 bg-[#141620] p-1.5 rounded-2xl border border-[#CBA378]/20 overflow-x-auto">
+      <div className="flex items-center gap-2 bg-[#141620] p-1.5 rounded-2xl border border-[#4FC1B7]/20 overflow-x-auto">
         {GROUP_TABS.map((tab) => {
           const Icon = tab.icon;
           const count = (groups.get(tab.id) || []).length;
@@ -232,12 +232,12 @@ export const AdminSystemSettingsPage: React.FC = () => {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
-                activeTab === tab.id ? 'bg-[#2A2D3E] text-[#FECB6E]' : 'text-slate-400 hover:text-white'
+                activeTab === tab.id ? 'bg-[#1E293B] text-[#69DDC9]' : 'text-slate-400 hover:text-white'
               }`}
             >
               <Icon className="w-3.5 h-3.5" /> {tab.label}
               {count > 0 && <span className="text-[10px] text-[#B8B8AC]">({count})</span>}
-              {dirty > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[#FECB6E]" />}
+              {dirty > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[#69DDC9]" />}
             </button>
           );
         })}

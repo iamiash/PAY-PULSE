@@ -9,13 +9,13 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", '"Helvetica Neue"', "Arial", "sans-serif"],
+        sans: ['"Raleway"', "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", '"Helvetica Neue"', "Arial", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       colors: {
         // ------------------------------------------------------------------
         // PAY-PULSE brand tokens (single source of truth).
-        // Deep ink surfaces + blue→cyan accent gradient, used across the
+        // Deep ink surfaces + teal accent gradient (reference palette),
         // app. Applied in the auth module first; remaining pages migrate
         // to these tokens module by module.
         // ------------------------------------------------------------------
@@ -28,34 +28,34 @@ export default {
           600: "#1B2740",
         },
         brand: {
-          DEFAULT: "#3B82F6",
-          soft: "#60A5FA",
-          deep: "#1D4ED8",
-          cyan: "#22D3EE",
-          teal: "#2DD4BF",
+          DEFAULT: "#3EB5A9",
+          soft: "#8AEADB",
+          deep: "#0B6E63",
+          cyan: "#69DDC9",
+          teal: "#4FC1B7",
         },
         // Legacy palette tokens (kept until every page migrates).
         palette: {
-          cream: "#EFE6D6",
+          cream: "#F1F5F9",
           platinum: "#B8B8AC",
-          bronze: "#CBA378",
-          terracotta: "#C86D39",
-          slate: "#2E4C63",
-          charcoal: "#2C2927",
+          bronze: "#4FC1B7",
+          terracotta: "#0D8F81",
+          slate: "#334155",
+          charcoal: "#1E293B",
         },
         zenta: {
-          bg: "#2C2927",
-          card: "#1F2231",
+          bg: "#1E293B",
+          card: "#1E293B",
           "card-light": "rgba(44, 41, 39, 0.92)",
-          gold: "#CBA378",
-          "gold-hover": "#EFE6D6",
-          amber: "#C86D39",
-          border: "rgba(203, 163, 120, 0.35)"
+          gold: "#4FC1B7",
+          "gold-hover": "#F1F5F9",
+          amber: "#0D8F81",
+          border: "rgba(79, 193, 183, 0.35)"
         },
         jupiter: {
-          peach: "#EFE6D6",
-          blue: "#2E4C63",
-          "blue-hover": "#1E364A"
+          peach: "#F1F5F9",
+          blue: "#334155",
+          "blue-hover": "#1E293B"
         },
         // Semantic status tokens (single source of truth for state colors)
         success: {
@@ -74,20 +74,20 @@ export default {
           border: "rgba(251, 113, 133, 0.40)",
         },
         info: {
-          DEFAULT: "#38BDF8",
-          soft: "rgba(56, 189, 248, 0.15)",
-          border: "rgba(56, 189, 248, 0.40)",
+          DEFAULT: "#5FD1C1",
+          soft: "rgba(95, 209, 193, 0.15)",
+          border: "rgba(95, 209, 193, 0.40)",
         },
       },
       boxShadow: {
-        '3d-bronze': '0 4px 0 #9E7B4F, 0 6px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5)',
-        '3d-terracotta': '0 4px 0 #934C24, 0 6px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
+        '3d-bronze': '0 4px 0 #0B6E63, 0 6px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5)',
+        '3d-terracotta': '0 4px 0 #0B6E63, 0 6px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
         '3d-slate': '0 4px 0 #1A3041, 0 6px 15px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
-        'glow-bronze': '0 0 25px rgba(203, 163, 120, 0.75)',
-        'glow-terracotta': '0 0 25px rgba(200, 109, 57, 0.75)',
-        'glow-cream': '0 0 25px rgba(239, 230, 214, 0.85)',
+        'glow-bronze': '0 0 25px rgba(79, 193, 183, 0.75)',
+        'glow-terracotta': '0 0 25px rgba(13, 143, 129, 0.75)',
+        'glow-cream': '0 0 25px rgba(241, 245, 249, 0.85)',
         'glow-slate': '0 0 25px rgba(46, 76, 99, 0.85)',
-        'gloss-card': '0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(239, 230, 214, 0.4)',
+        'gloss-card': '0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(241, 245, 249, 0.4)',
       }
     },
   },

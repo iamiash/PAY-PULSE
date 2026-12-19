@@ -57,16 +57,16 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
   return (
     <>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 overflow-y-auto">
-        <div className="glass-card-lighter-zenta border border-indigo-500/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98">
+        <div className="glass-card-lighter-zenta border border-teal-500/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98">
           <button 
             onClick={onClose} 
-            className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition border border-[#CBA378]/20"
+            className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition border border-[#4FC1B7]/20"
           >
             <X className="w-4 h-4"/>
           </button>
 
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-lg shrink-0">
+            <div className="p-2.5 rounded-2xl bg-gradient-to-r from-teal-500 to-teal-500 text-white shadow-lg shrink-0">
               <Landmark className="w-5 h-5" />
             </div>
             <div>
@@ -91,7 +91,7 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
                 placeholder="e.g. City Bank / HSBC" 
                 value={bankName} 
                 onChange={(e) => setBankName(e.target.value)} 
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
               />
             </div>
 
@@ -102,7 +102,7 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
                 placeholder="Account Holder Name" 
                 value={accountName} 
                 onChange={(e) => setAccountName(e.target.value)} 
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
               />
             </div>
 
@@ -114,7 +114,7 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
                 placeholder="110293849201" 
                 value={accountNumber} 
                 onChange={(e) => setAccountNumber(e.target.value)} 
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
               />
             </div>
 
@@ -126,7 +126,7 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
                 placeholder="Gulshan Branch" 
                 value={branchName} 
                 onChange={(e) => setBranchName(e.target.value)} 
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
               />
             </div>
 
@@ -138,7 +138,7 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
                 placeholder="09027182" 
                 value={routingNumber} 
                 onChange={(e) => setRoutingNumber(e.target.value)} 
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
               />
             </div>
 

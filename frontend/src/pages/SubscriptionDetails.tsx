@@ -49,7 +49,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <RefreshCw className="w-8 h-8 text-[#FECB6E] animate-spin" />
+        <RefreshCw className="w-8 h-8 text-[#69DDC9] animate-spin" />
       </div>
     );
   }
@@ -64,7 +64,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
         </p>
         <button
           onClick={() => navigate('/subscriptions')}
-          className="px-5 py-2.5 rounded-xl bg-[#FECB6E] text-[#141620] text-xs font-black hover:bg-[#fede95] transition"
+          className="px-5 py-2.5 rounded-xl bg-[#69DDC9] text-[#141620] text-xs font-black hover:bg-[#8AEADB] transition"
         >
           Back to Subscriptions
         </button>
@@ -120,14 +120,14 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 text-[#EFE6D6] page-transition">
+    <div className="max-w-6xl mx-auto space-y-6 text-[#F1F5F9] page-transition">
       
       {/* Top Navigation & Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#CBA378]/20 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#4FC1B7]/20 pb-4">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/subscriptions')}
-            className="p-2 rounded-xl bg-[#171E25] border border-[#CBA378]/30 text-[#B8B8AC] hover:text-white hover:border-[#FECB6E] transition"
+            className="p-2 rounded-xl bg-[#171E25] border border-[#4FC1B7]/30 text-[#B8B8AC] hover:text-white hover:border-[#69DDC9] transition"
             title="Back to Subscriptions"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -145,9 +145,9 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowEditModal(true)}
-            className="px-3.5 py-1.5 rounded-xl bg-[#171E25] border border-[#CBA378]/30 text-xs font-bold text-[#EFE6D6] hover:text-[#FECB6E] hover:border-[#FECB6E] transition flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-xl bg-[#171E25] border border-[#4FC1B7]/30 text-xs font-bold text-[#F1F5F9] hover:text-[#69DDC9] hover:border-[#69DDC9] transition flex items-center gap-1.5"
           >
-            <Edit3 className="w-3.5 h-3.5 text-[#FECB6E]" /> Edit
+            <Edit3 className="w-3.5 h-3.5 text-[#69DDC9]" /> Edit
           </button>
 
           {sub.status === 'Active' ? (
@@ -180,7 +180,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
         
         {/* Card 1: Service Information */}
         <div className="glass-card-lighter-zenta p-4 rounded-2xl space-y-3">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-2 text-[#FECB6E]">
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-2 text-[#69DDC9]">
             <Globe className="w-4 h-4" />
             <h3 className="text-xs font-black uppercase tracking-wider text-white">Service Info</h3>
           </div>
@@ -200,7 +200,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
                   href={sub.website} 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="text-cyan-400 hover:underline font-bold flex items-center gap-1 truncate"
+                  className="text-teal-400 hover:underline font-bold flex items-center gap-1 truncate"
                 >
                   {sub.website.replace('https://', '')} <ExternalLink className="w-3 h-3" />
                 </a>
@@ -211,7 +211,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
 
         {/* Card 2: Account Information */}
         <div className="glass-card-lighter-zenta p-4 rounded-2xl space-y-3">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-2 text-[#A78BFA]">
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-2 text-[#A78BFA]">
             <User className="w-4 h-4" />
             <h3 className="text-xs font-black uppercase tracking-wider text-white">Account Info</h3>
           </div>
@@ -233,7 +233,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
 
         {/* Card 3: Billing Summary */}
         <div className="glass-card-lighter-zenta p-4 rounded-2xl space-y-3">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-2 text-[#10B981]">
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-2 text-[#10B981]">
             <DollarSign className="w-4 h-4" />
             <h3 className="text-xs font-black uppercase tracking-wider text-white">Billing Details</h3>
           </div>
@@ -248,9 +248,9 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
             </div>
             <div className="flex justify-between items-center">
               <span className="text-[#B8B8AC]">Next Renewal:</span>
-              <span className="font-bold text-[#FECB6E]">{formatDate(sub.next_billing_date)}</span>
+              <span className="font-bold text-[#69DDC9]">{formatDate(sub.next_billing_date)}</span>
             </div>
-            <div className="flex justify-between items-center border-t border-[#CBA378]/10 pt-1">
+            <div className="flex justify-between items-center border-t border-[#4FC1B7]/10 pt-1">
               <span className="text-[#B8B8AC]">Annual Cost:</span>
               <span className="font-black text-emerald-400">{formatCurrency(annualEquivalent)}</span>
             </div>
@@ -259,14 +259,14 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
 
         {/* Card 4: Linked Payment Method */}
         <div className="glass-card-lighter-zenta p-4 rounded-2xl space-y-3">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-2 text-[#38BDF8]">
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-2 text-[#5FD1C1]">
             <CreditCard className="w-4 h-4" />
             <h3 className="text-xs font-black uppercase tracking-wider text-white">Payment Source</h3>
           </div>
           <div className="space-y-2 text-xs">
-            <div className="p-3 rounded-xl bg-[#171E25] border border-[#38BDF8]/30 space-y-1">
+            <div className="p-3 rounded-xl bg-[#171E25] border border-[#5FD1C1]/30 space-y-1">
               <p className="text-[10px] text-[#B8B8AC] uppercase font-bold">Connected Method</p>
-              <p className="font-black text-cyan-300 text-sm font-mono">{getPaymentBadge()}</p>
+              <p className="font-black text-teal-300 text-sm font-mono">{getPaymentBadge()}</p>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-[#B8B8AC]">Auto-Renewal:</span>
@@ -284,12 +284,12 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
         
         {/* Renewal Timeline Card */}
         <div className="glass-card-lighter-zenta p-5 rounded-2xl space-y-4">
-          <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-3">
-            <Clock className="w-4 h-4 text-[#FECB6E]" />
+          <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-3">
+            <Clock className="w-4 h-4 text-[#69DDC9]" />
             <h3 className="text-sm font-black text-white">Subscription Timeline</h3>
           </div>
 
-          <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#CBA378]/30">
+          <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#4FC1B7]/30">
             {/* Step 1: Started */}
             <div className="relative">
               <div className="absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-[#171E25]" />
@@ -299,22 +299,22 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
 
             {/* Step 2: Trial */}
             <div className="relative">
-              <div className={`absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full ${sub.trial_period ? 'bg-cyan-400' : 'bg-slate-600'} ring-4 ring-[#171E25]`} />
+              <div className={`absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full ${sub.trial_period ? 'bg-teal-400' : 'bg-slate-600'} ring-4 ring-[#171E25]`} />
               <p className="text-xs font-bold text-white">Trial Period</p>
               <p className="text-[10px] text-[#B8B8AC]">{sub.trial_period ? 'Completed' : 'No trial'}</p>
             </div>
 
             {/* Step 3: Renewed */}
             <div className="relative">
-              <div className="absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#FECB6E] ring-4 ring-[#171E25]" />
+              <div className="absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#69DDC9] ring-4 ring-[#171E25]" />
               <p className="text-xs font-bold text-white">Last Renewed</p>
               <p className="text-[10px] text-[#B8B8AC]">2026-07-12</p>
             </div>
 
             {/* Step 4: Next Renewal */}
             <div className="relative">
-              <div className="absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#38BDF8] ring-4 ring-[#171E25] animate-pulse" />
-              <p className="text-xs font-bold text-cyan-300">Next Renewal</p>
+              <div className="absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#5FD1C1] ring-4 ring-[#171E25] animate-pulse" />
+              <p className="text-xs font-bold text-teal-300">Next Renewal</p>
               <p className="text-[10px] text-[#B8B8AC]">{formatDate(sub.next_billing_date)}</p>
             </div>
           </div>
@@ -322,12 +322,12 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
 
         {/* Spending History Small Chart */}
         <div className="glass-card-lighter-zenta p-5 rounded-2xl space-y-4">
-          <div className="flex items-center justify-between border-b border-[#CBA378]/20 pb-3">
+          <div className="flex items-center justify-between border-b border-[#4FC1B7]/20 pb-3">
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-[#10B981]" />
               <h3 className="text-sm font-black text-white">Spending History</h3>
             </div>
-            <span className="text-[10px] font-bold text-[#FECB6E] px-2 py-0.5 rounded-full bg-[#171E25] border border-[#CBA378]/30">
+            <span className="text-[10px] font-bold text-[#69DDC9] px-2 py-0.5 rounded-full bg-[#171E25] border border-[#4FC1B7]/30">
               6 Months
             </span>
           </div>
@@ -342,10 +342,10 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
               { month: 'Jun', cost: sub.cost },
             ].map((bar, idx) => (
               <div key={idx} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
-                <span className="text-[9px] font-bold text-[#FECB6E] opacity-0 group-hover:opacity-100 transition">
+                <span className="text-[9px] font-bold text-[#69DDC9] opacity-0 group-hover:opacity-100 transition">
                   ${bar.cost}
                 </span>
-                <div className="w-full max-w-[24px] h-[70%] rounded-t-lg bg-gradient-to-t from-[#C86D39] via-[#CBA378] to-[#FFD89B] shadow-md group-hover:brightness-125 transition" />
+                <div className="w-full max-w-[24px] h-[70%] rounded-t-lg bg-gradient-to-t from-[#0D8F81] via-[#4FC1B7] to-[#8AEADB] shadow-md group-hover:brightness-125 transition" />
                 <span className="text-[10px] font-semibold text-[#B8B8AC]">{bar.month}</span>
               </div>
             ))}

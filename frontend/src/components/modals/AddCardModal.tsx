@@ -145,7 +145,7 @@ export const AddCardModal: React.FC<{
               ? '#EB001B'
               : cardBrand === 'Amex'
                 ? '#2E77BC'
-                : '#6366F1',
+                : '#3EB5A9',
       });
 
       showToast('Payment card added successfully!', 'success');
@@ -183,7 +183,7 @@ export const AddCardModal: React.FC<{
           </button>
 
           <div className="mb-5 flex items-center gap-3">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] shadow-lg">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] shadow-lg">
               <CreditCard className="h-6 w-6" />
             </div>
 
@@ -204,7 +204,7 @@ export const AddCardModal: React.FC<{
             <div className="pp-field-group">
               <label className="pp-field-label">Card Nickname *</label>
               <div className="pp-field-shell glow-amber">
-                <CreditCard className="h-4 w-4 text-[#FECB6E]" />
+                <CreditCard className="h-4 w-4 text-[#69DDC9]" />
                 <input
                   type="text"
                   required
@@ -309,9 +309,9 @@ export const AddCardModal: React.FC<{
             </div>
 
             {generatedReference && (
-              <div className="rounded-2xl border border-cyan-300/15 bg-cyan-300/5 p-3 text-[11px] font-semibold text-slate-300">
-                <span className="font-black text-cyan-200">Secure reference:</span> a backend-valid encrypted card
-                reference will be generated ending with <span className="font-mono text-[#FECB6E]">•••• {lastFour}</span>.
+              <div className="rounded-2xl border border-teal-300/15 bg-teal-300/5 p-3 text-[11px] font-semibold text-slate-300">
+                <span className="font-black text-teal-200">Secure reference:</span> a backend-valid encrypted card
+                reference will be generated ending with <span className="font-mono text-[#69DDC9]">•••• {lastFour}</span>.
               </div>
             )}
 
@@ -320,7 +320,7 @@ export const AddCardModal: React.FC<{
                 type="checkbox"
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
-                className="h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]"
+                className="h-4 w-4 rounded border-[#4FC1B7] accent-[#69DDC9]"
               />
               <span>Set as default payment method</span>
             </label>

@@ -40,12 +40,14 @@ const getInitials = (name?: string, fallback?: string) => {
 };
 
 const navClassName = (isExpanded: boolean, isActive: boolean) =>
-  `group relative flex items-center rounded-xl text-xs font-semibold transition-all duration-200 ${
-    isExpanded ? 'gap-3 px-2.5 py-2' : 'mx-auto h-9 w-9 justify-center px-0 py-0'
+  `group relative flex items-center overflow-hidden rounded-xl transition-all duration-200 ${
+    isExpanded ? 'gap-2.5 px-2 py-1.5' : 'mx-auto h-9 w-9 justify-center px-0 py-0'
   } ${
     isActive
-      ? 'border border-white/25 bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_6px_18px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.25)]'
-      : 'border border-transparent text-slate-400 hover:border-white/12 hover:bg-white/[0.05] hover:text-slate-100'
+      ? 'border border-white/25 bg-gradient-to-b from-[#0E9384] to-[#4FC1B7] font-semibold text-white shadow-[0_6px_18px_rgba(14,147,132,0.4),inset_0_1px_0_rgba(255,255,255,0.25)]'
+      : isExpanded
+        ? 'border border-transparent font-semibold text-slate-300 hover:border-white/12 hover:bg-white/[0.06] hover:text-white'
+        : 'border border-white/10 bg-white/[0.04] font-semibold text-slate-400 hover:border-[#69DDC9]/40 hover:bg-white/[0.08] hover:text-[#7FE7D9]'
   }`;
 
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggleExpand }) => {
@@ -106,8 +108,16 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
         aria-label={item.name}
         className={({ isActive }) => navClassName(isExpanded, isActive)}
       >
-        <Icon className="h-4 w-4 shrink-0" />
-        {isExpanded && <span className="truncate">{item.name}</span>}
+        {isExpanded ? (
+          <>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.06]">
+              <Icon className="h-3.5 w-3.5" />
+            </span>
+            <span className="truncate text-[11.5px] font-semibold tracking-wide">{item.name}</span>
+          </>
+        ) : (
+          <Icon className="h-4 w-4 shrink-0" />
+        )}
       </NavLink>
     );
   };
@@ -123,13 +133,13 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
         <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
           <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-white/10 bg-ink-950/95 px-2.5 backdrop-blur-xl">
             <div className="flex min-w-0 items-center gap-2 overflow-hidden">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#60A5FA]/40 bg-gradient-to-br from-[#2563EB]/40 to-[#22D3EE]/20 text-[#7DD3FC] shadow-md">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#8AEADB]/40 bg-gradient-to-br from-[#0E9384]/40 to-[#69DDC9]/20 text-[#8AEADB] shadow-md">
                 <PulseMark size={15} />
               </span>
               {isExpanded && (
                 <div className="min-w-0">
                   <span className="block truncate text-[13px] font-extrabold tracking-tight text-white">
-                    PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+                    PAY-<span className="bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] bg-clip-text text-transparent">PULSE</span>
                     <span className="ml-1 text-[10px] font-bold text-slate-500">Admin</span>
                   </span>
                   <span className="block -mt-0.5 truncate text-[8px] font-semibold uppercase tracking-[0.16em] text-slate-500">
@@ -141,7 +151,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
 
             <button
               onClick={onToggleExpand}
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-400 transition hover:border-[#22D3EE]/50 hover:text-[#67E8F9] hover:shadow-[0_0_16px_rgba(34,211,238,0.2)] active:translate-y-[1px] ${
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-400 transition hover:border-[#69DDC9]/50 hover:text-[#7FE7D9] hover:shadow-[0_0_16px_rgba(105,221,201,0.2)] active:translate-y-[1px] ${
                 isExpanded ? '' : 'mx-auto'
               }`}
               title={isExpanded ? 'Collapse menu' : 'Expand menu'}
@@ -155,12 +165,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
           {isExpanded && (
             <div className="m-2 rounded-2xl border border-white/10 bg-white/[0.04] p-2 shadow-inner">
               <div className="flex items-center gap-2">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3B82F6] to-[#0891B2] text-[10px] font-bold text-white">
+                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3EB5A9] to-[#4FC1B7] text-[10px] font-bold text-white">
                   {getInitials(adminName, adminId)}
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-[11px] font-bold text-white">{adminName}</p>
-                  <p className="truncate text-[9px] font-semibold text-[#67E8F9]">{adminId}</p>
+                  <p className="truncate text-[9px] font-semibold text-[#7FE7D9]">{adminId}</p>
                 </div>
               </div>
               <div className="mt-2 flex items-center gap-1.5 rounded-xl border border-emerald-400/15 bg-emerald-400/10 px-2 py-1 text-[9px] font-black uppercase tracking-wider text-emerald-200">

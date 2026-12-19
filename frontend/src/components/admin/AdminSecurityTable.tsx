@@ -13,22 +13,22 @@ export const AdminSecurityTable: React.FC<AdminSecurityTableProps> = ({ events, 
     if (sev === 'CRITICAL') return 'bg-rose-500/20 text-rose-400 border-rose-500/40 animate-pulse';
     if (sev === 'HIGH') return 'bg-rose-500/10 text-rose-400 border-rose-500/30';
     if (sev === 'MEDIUM') return 'bg-amber-500/10 text-amber-400 border-amber-500/30';
-    return 'bg-sky-500/10 text-sky-400 border-sky-500/30';
+    return 'bg-teal-500/10 text-teal-400 border-teal-500/30';
   };
 
   const getSeverityIcon = (severity: string) => {
     const sev = severity.toUpperCase();
     if (sev === 'CRITICAL' || sev === 'HIGH') return <ShieldAlert className="w-4 h-4 text-rose-400" />;
     if (sev === 'MEDIUM') return <AlertTriangle className="w-4 h-4 text-amber-400" />;
-    return <Info className="w-4 h-4 text-sky-400" />;
+    return <Info className="w-4 h-4 text-teal-400" />;
   };
 
   return (
-    <div className="glass-card-lighter-zenta rounded-3xl border border-[#CBA378]/30 overflow-hidden shadow-2xl">
+    <div className="glass-card-lighter-zenta rounded-3xl border border-[#4FC1B7]/30 overflow-hidden shadow-2xl">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#CBA378]/20 bg-[#141620] text-[10px] font-black text-[#FECB6E] uppercase tracking-wider">
+            <tr className="border-b border-[#4FC1B7]/20 bg-[#141620] text-[10px] font-black text-[#69DDC9] uppercase tracking-wider">
               <th className="py-3.5 px-4">Timestamp</th>
               <th className="py-3.5 px-4">User Email</th>
               <th className="py-3.5 px-4">Event Type</th>
@@ -38,10 +38,10 @@ export const AdminSecurityTable: React.FC<AdminSecurityTableProps> = ({ events, 
               <th className="py-3.5 px-4 text-center">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#CBA378]/10 text-xs font-semibold text-slate-200">
+          <tbody className="divide-y divide-[#4FC1B7]/10 text-xs font-semibold text-slate-200">
             {loading ? (
               <tr>
-                <td colSpan={7} className="py-8 text-center text-[#FECB6E] font-bold">
+                <td colSpan={7} className="py-8 text-center text-[#69DDC9] font-bold">
                   Evaluating Security Threat Logs...
                 </td>
               </tr>
@@ -53,14 +53,14 @@ export const AdminSecurityTable: React.FC<AdminSecurityTableProps> = ({ events, 
               </tr>
             ) : (
               events.map((e) => (
-                <tr key={e.id} className="hover:bg-[#2A2D3E]/50 transition">
+                <tr key={e.id} className="hover:bg-[#1E293B]/50 transition">
                   <td className="py-3 px-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">
                     {new Date(e.timestamp).toLocaleString()}
                   </td>
                   <td className="py-3 px-4 font-bold text-white whitespace-nowrap">
                     {e.user_email || 'System / Unauthenticated'}
                   </td>
-                  <td className="py-3 px-4 font-mono font-extrabold text-[#FECB6E] uppercase whitespace-nowrap">
+                  <td className="py-3 px-4 font-mono font-extrabold text-[#69DDC9] uppercase whitespace-nowrap">
                     {e.event_type}
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">

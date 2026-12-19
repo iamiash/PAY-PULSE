@@ -200,16 +200,16 @@ export const AccountSettings: React.FC = () => {
       
       {/* Title */}
       <div className="text-center space-y-1">
-        <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E]">
+        <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9]">
           Account Settings
         </h2>
-        <p className="text-xs font-bold text-[#FECB6E]">
+        <p className="text-xs font-bold text-[#69DDC9]">
           Configure account parameters, security credentials, and system notifications
         </p>
       </div>
 
       {/* Navigation Sub-Tabs */}
-      <div className="flex flex-wrap justify-center bg-[#171E25] p-1.5 rounded-2xl border border-[#CBA378]/20 gap-1 shadow-lg">
+      <div className="flex flex-wrap justify-center bg-[#171E25] p-1.5 rounded-2xl border border-[#4FC1B7]/20 gap-1 shadow-lg">
         {[
           { id: 'profile', label: 'Profile', icon: User },
           { id: 'security', label: 'Security', icon: Shield },
@@ -226,7 +226,7 @@ export const AccountSettings: React.FC = () => {
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 isActive
-                  ? 'bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] font-black shadow-md'
+                  ? 'bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] font-black shadow-md'
                   : 'text-[#B8B8AC] hover:text-white hover:bg-[#222834]'
               }`}
             >
@@ -242,17 +242,17 @@ export const AccountSettings: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           
           {/* Avatar Card */}
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 flex flex-col sm:flex-row items-center gap-5 shadow-xl">
+          <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 flex flex-col sm:flex-row items-center gap-5 shadow-xl">
             {user?.avatar_url ? (
-              <img src={user.avatar_url} alt="Avatar" className="w-20 h-20 rounded-full object-cover border-2 border-[#FECB6E] shadow-md" />
+              <img src={user.avatar_url} alt="Avatar" className="w-20 h-20 rounded-full object-cover border-2 border-[#69DDC9] shadow-md" />
             ) : (
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#FFD89B] to-[#FECB6E] text-[#171E25] flex items-center justify-center font-black text-2xl shadow-md">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#8AEADB] to-[#69DDC9] text-[#171E25] flex items-center justify-center font-black text-2xl shadow-md">
                 {user?.full_name?.charAt(0) || 'U'}
               </div>
             )}
             <div className="space-y-2 text-center sm:text-left">
               <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
-                <label className="px-4 py-2 rounded-xl bg-[#FECB6E] text-[#1A1D27] hover:bg-[#e0b25c] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-md">
+                <label className="px-4 py-2 rounded-xl bg-[#69DDC9] text-[#1A1D27] hover:bg-[#4FC1B7] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-md">
                   <Camera className="w-4 h-4" /> Change Profile Picture
                   <input type="file" onChange={handleAvatarUpload} accept="image/*" className="hidden" />
                 </label>
@@ -267,15 +267,15 @@ export const AccountSettings: React.FC = () => {
           </div>
 
           {/* Profile Form */}
-          <form onSubmit={handleProfileSubmit} className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-5 shadow-xl">
-            <h3 className="text-sm font-black text-white border-b border-[#CBA378]/20 pb-2">User Profile Information</h3>
+          <form onSubmit={handleProfileSubmit} className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-5 shadow-xl">
+            <h3 className="text-sm font-black text-white border-b border-[#4FC1B7]/20 pb-2">User Profile Information</h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               
               {/* User ID (Immutable) */}
-              <div className="md:col-span-2 bg-[#141620]/80 p-3.5 rounded-2xl border border-[#FECB6E]/30 flex items-center justify-between">
+              <div className="md:col-span-2 bg-[#141620]/80 p-3.5 rounded-2xl border border-[#69DDC9]/30 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase block">User ID</span>
+                  <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase block">User ID</span>
                   <p className="text-base font-mono font-black text-white tracking-widest mt-0.5">
                     {user?.user_id || 'PP-7K4M9X2Q'}
                   </p>
@@ -293,9 +293,9 @@ export const AccountSettings: React.FC = () => {
                     disabled={!enabledFields.fullName}
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   />
-                  <input type="checkbox" checked={enabledFields.fullName} onChange={() => toggleField('fullName')} title="Unlock Name" className="cursor-pointer accent-[#FECB6E]" />
+                  <input type="checkbox" checked={enabledFields.fullName} onChange={() => toggleField('fullName')} title="Unlock Name" className="cursor-pointer accent-[#69DDC9]" />
                 </div>
               </div>
 
@@ -306,12 +306,12 @@ export const AccountSettings: React.FC = () => {
                     type="email"
                     disabled
                     value={user?.email || ''}
-                    className="w-full bg-[#141620]/60 border border-[#CBA378]/20 rounded-xl px-3 py-2 text-xs text-slate-400"
+                    className="w-full bg-[#141620]/60 border border-[#4FC1B7]/20 rounded-xl px-3 py-2 text-xs text-slate-400"
                   />
                   <button
                     type="button"
                     onClick={() => setShowChangeEmailModal(true)}
-                    className="px-3 py-2 bg-[#FECB6E] text-[#171E25] rounded-xl text-xs font-bold shrink-0 hover:bg-[#e0b25c] transition"
+                    className="px-3 py-2 bg-[#69DDC9] text-[#171E25] rounded-xl text-xs font-bold shrink-0 hover:bg-[#4FC1B7] transition"
                   >
                     Change Email
                   </button>
@@ -326,9 +326,9 @@ export const AccountSettings: React.FC = () => {
                     disabled={!enabledFields.contactNo}
                     value={contactNo}
                     onChange={(e) => setContactNo(e.target.value)}
-                    className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   />
-                  <input type="checkbox" checked={enabledFields.contactNo} onChange={() => toggleField('contactNo')} title="Unlock Contact" className="cursor-pointer accent-[#FECB6E]" />
+                  <input type="checkbox" checked={enabledFields.contactNo} onChange={() => toggleField('contactNo')} title="Unlock Contact" className="cursor-pointer accent-[#69DDC9]" />
                 </div>
               </div>
 
@@ -338,13 +338,13 @@ export const AccountSettings: React.FC = () => {
                   type="text"
                   disabled
                   value={user?.dob || 'Not specified'}
-                  className="w-full bg-[#141620]/60 border border-[#CBA378]/20 rounded-xl px-3 py-2 text-xs text-slate-400"
+                  className="w-full bg-[#141620]/60 border border-[#4FC1B7]/20 rounded-xl px-3 py-2 text-xs text-slate-400"
                 />
               </div>
             </div>
 
             <div className="flex justify-end pt-2">
-              <button type="submit" className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#1A1D27] text-xs font-black hover:opacity-95 transition shadow-lg">
+              <button type="submit" className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#1A1D27] text-xs font-black hover:opacity-95 transition shadow-lg">
                 Save Profile Changes
               </button>
             </div>
@@ -355,20 +355,20 @@ export const AccountSettings: React.FC = () => {
 
       {/* SECTION: SECURITY */}
       {activeTab === 'security' && (
-        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-4 animate-in fade-in duration-200 shadow-xl text-xs">
-          <h3 className="text-sm font-black text-white border-b border-[#CBA378]/20 pb-2 flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#FECB6E]" /> Security Overview & Active Sessions
+        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 animate-in fade-in duration-200 shadow-xl text-xs">
+          <h3 className="text-sm font-black text-white border-b border-[#4FC1B7]/20 pb-2 flex items-center gap-2">
+            <Shield className="w-4 h-4 text-[#69DDC9]" /> Security Overview & Active Sessions
           </h3>
-          <div className="p-4 rounded-2xl bg-[#141620] border border-[#CBA378]/20 space-y-2">
+          <div className="p-4 rounded-2xl bg-[#141620] border border-[#4FC1B7]/20 space-y-2">
             <div className="flex justify-between items-center">
               <div>
                 <p className="font-bold text-white text-xs">Two-Factor Authentication (2FA)</p>
                 <p className="text-[10px] text-[#B8B8AC]">Add an extra layer of protection to your account with TOTP authenticator apps.</p>
               </div>
-              <button onClick={() => showToast('2FA configured successfully', 'success')} className="px-3.5 py-1.5 rounded-xl bg-[#FECB6E] text-[#171E25] font-black hover:bg-[#e0b25c] transition">Enable 2FA</button>
+              <button onClick={() => showToast('2FA configured successfully', 'success')} className="px-3.5 py-1.5 rounded-xl bg-[#69DDC9] text-[#171E25] font-black hover:bg-[#4FC1B7] transition">Enable 2FA</button>
             </div>
           </div>
-          <div className="p-4 rounded-2xl bg-[#141620] border border-[#CBA378]/20 space-y-1">
+          <div className="p-4 rounded-2xl bg-[#141620] border border-[#4FC1B7]/20 space-y-1">
             <p className="font-bold text-white text-xs">Active Session Log</p>
             <p className="text-[10px] text-emerald-400 font-bold">Current Browser Session — Verified Active (IP: 103.145.x.x)</p>
           </div>
@@ -377,12 +377,12 @@ export const AccountSettings: React.FC = () => {
 
       {/* SECTION: EMAIL */}
       {activeTab === 'email' && (
-        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-4 animate-in fade-in duration-200 shadow-xl">
-          <h3 className="text-sm font-black text-white border-b border-[#CBA378]/20 pb-2 flex items-center gap-2">
-            <Mail className="w-4 h-4 text-[#FECB6E]" /> Email Address Management
+        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 animate-in fade-in duration-200 shadow-xl">
+          <h3 className="text-sm font-black text-white border-b border-[#4FC1B7]/20 pb-2 flex items-center gap-2">
+            <Mail className="w-4 h-4 text-[#69DDC9]" /> Email Address Management
           </h3>
 
-          <div className="p-4 rounded-2xl bg-[#141620] border border-[#CBA378]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-[#141620] border border-[#4FC1B7]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <p className="text-[10px] font-extrabold text-[#B8B8AC] uppercase">Primary Email Address</p>
               <p className="text-sm font-bold text-white mt-0.5">{user?.email}</p>
@@ -392,7 +392,7 @@ export const AccountSettings: React.FC = () => {
             </div>
             <button
               onClick={() => setShowChangeEmailModal(true)}
-              className="px-5 py-2.5 rounded-xl bg-[#FECB6E] text-[#171E25] font-bold text-xs hover:bg-[#e0b25c] transition shadow-md shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#69DDC9] text-[#171E25] font-bold text-xs hover:bg-[#4FC1B7] transition shadow-md shrink-0"
             >
               Change Email
             </button>
@@ -402,28 +402,28 @@ export const AccountSettings: React.FC = () => {
 
       {/* SECTION: PASSWORD */}
       {activeTab === 'password' && (
-        <form onSubmit={handlePasswordSubmit} className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-4 animate-in fade-in duration-200 shadow-xl">
-          <h3 className="text-sm font-black text-white border-b border-[#CBA378]/20 pb-2 flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-[#FECB6E]" /> Change Account Password
+        <form onSubmit={handlePasswordSubmit} className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 animate-in fade-in duration-200 shadow-xl">
+          <h3 className="text-sm font-black text-white border-b border-[#4FC1B7]/20 pb-2 flex items-center gap-2">
+            <KeyRound className="w-4 h-4 text-[#69DDC9]" /> Change Account Password
           </h3>
 
           <div className="space-y-3 text-xs">
             <div>
               <label className="text-[10px] font-extrabold text-[#B8B8AC] uppercase block mb-1">Current Password</label>
-              <input type="password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#FECB6E]" />
+              <input type="password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#69DDC9]" />
             </div>
             <div>
               <label className="text-[10px] font-extrabold text-[#B8B8AC] uppercase block mb-1">New Password</label>
-              <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#FECB6E]" />
+              <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#69DDC9]" />
             </div>
             <div>
               <label className="text-[10px] font-extrabold text-[#B8B8AC] uppercase block mb-1">Confirm New Password</label>
-              <input type="password" required value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#FECB6E]" />
+              <input type="password" required value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#69DDC9]" />
             </div>
           </div>
 
           <div className="flex justify-end pt-2">
-            <button type="submit" className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#1A1D27] text-xs font-black hover:opacity-95 transition shadow-lg">
+            <button type="submit" className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#1A1D27] text-xs font-black hover:opacity-95 transition shadow-lg">
               Update Password
             </button>
           </div>
@@ -432,8 +432,8 @@ export const AccountSettings: React.FC = () => {
 
       {/* SECTION: NOTIFICATIONS */}
       {activeTab === 'notifications' && (
-        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-4 animate-in fade-in duration-200 shadow-xl">
-          <h3 className="text-sm font-black text-white border-b border-[#CBA378]/20 pb-2">Notification Category Controls</h3>
+        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 animate-in fade-in duration-200 shadow-xl">
+          <h3 className="text-sm font-black text-white border-b border-[#4FC1B7]/20 pb-2">Notification Category Controls</h3>
 
           <div className="space-y-3 text-xs">
             {[
@@ -446,7 +446,7 @@ export const AccountSettings: React.FC = () => {
               { key: 'email_monthly_digest', label: 'Monthly digest (e-mail)', desc: 'Monthly recurring-spend summary in your inbox' },
               { key: 'email_broadcasts', label: 'Announcements (e-mail)', desc: 'Platform announcements and maintenance updates' },
             ].map((item) => (
-              <div key={item.key} className="flex items-center justify-between p-3.5 rounded-2xl bg-[#141620] border border-[#CBA378]/20">
+              <div key={item.key} className="flex items-center justify-between p-3.5 rounded-2xl bg-[#141620] border border-[#4FC1B7]/20">
                 <div>
                   <p className="font-bold text-white text-xs">{item.label}</p>
                   <p className="text-[10px] text-[#B8B8AC] mt-0.5">{item.desc}</p>
@@ -456,7 +456,7 @@ export const AccountSettings: React.FC = () => {
                   disabled={!notifLoaded || notifSaving === item.key}
                   checked={(notifCategories as any)[item.key]}
                   onChange={(e) => handleNotifToggle(item.key, e.target.checked)}
-                  className="w-4 h-4 rounded border-[#CBA378] text-[#FECB6E] focus:ring-0 cursor-pointer accent-[#FECB6E] disabled:opacity-50"
+                  className="w-4 h-4 rounded border-[#4FC1B7] text-[#69DDC9] focus:ring-0 cursor-pointer accent-[#69DDC9] disabled:opacity-50"
                 />
               </div>
             ))}
@@ -472,7 +472,7 @@ export const AccountSettings: React.FC = () => {
           </h3>
 
           <div className="space-y-3 text-xs">
-            <div className="p-4 rounded-2xl bg-[#141620] border border-[#CBA378]/20 space-y-1">
+            <div className="p-4 rounded-2xl bg-[#141620] border border-[#4FC1B7]/20 space-y-1">
               <p className="font-bold text-white">Account Status</p>
               <p className="text-[11px] text-emerald-400 font-bold">Active & Operational</p>
             </div>
@@ -498,13 +498,13 @@ export const AccountSettings: React.FC = () => {
       {/* Profile Save Confirmation Modal */}
       {showProfileSaveConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-[#FECB6E]/40 text-center space-y-4">
-            <CheckCircle2 className="w-10 h-10 text-[#FECB6E] mx-auto animate-bounce" />
+          <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-[#69DDC9]/40 text-center space-y-4">
+            <CheckCircle2 className="w-10 h-10 text-[#69DDC9] mx-auto animate-bounce" />
             <h3 className="text-sm font-black text-white">Confirm Profile Updates</h3>
             <p className="text-xs text-[#B8B8AC]">Are you sure you want to save these changes to your account?</p>
             <div className="flex gap-2">
               <button onClick={() => setShowProfileSaveConfirm(false)} className="flex-1 py-2 rounded-xl bg-[#141620] text-xs font-bold text-white">Cancel</button>
-              <button onClick={executeProfileUpdate} className="flex-1 py-2 rounded-xl bg-[#FECB6E] text-[#171E25] text-xs font-black">Confirm</button>
+              <button onClick={executeProfileUpdate} className="flex-1 py-2 rounded-xl bg-[#69DDC9] text-[#171E25] text-xs font-black">Confirm</button>
             </div>
           </div>
         </div>
@@ -513,13 +513,13 @@ export const AccountSettings: React.FC = () => {
       {/* Password Change Confirmation Modal */}
       {showPasswordChangeConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-[#FECB6E]/40 text-center space-y-4">
-            <Shield className="w-10 h-10 text-[#FECB6E] mx-auto animate-pulse" />
+          <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-sm border border-[#69DDC9]/40 text-center space-y-4">
+            <Shield className="w-10 h-10 text-[#69DDC9] mx-auto animate-pulse" />
             <h3 className="text-sm font-black text-white">Confirm Password Change</h3>
-            <p className="text-xs text-[#B8B8AC]">Updating your password will generate an audit log entry (<span className="font-mono text-[#FECB6E]">PASSWORD_CHANGED</span>).</p>
+            <p className="text-xs text-[#B8B8AC]">Updating your password will generate an audit log entry (<span className="font-mono text-[#69DDC9]">PASSWORD_CHANGED</span>).</p>
             <div className="flex gap-2">
               <button onClick={() => setShowPasswordChangeConfirm(false)} className="flex-1 py-2 rounded-xl bg-[#141620] text-xs font-bold text-white">Cancel</button>
-              <button onClick={executePasswordChange} className="flex-1 py-2 rounded-xl bg-[#FECB6E] text-[#171E25] text-xs font-black">Update Now</button>
+              <button onClick={executePasswordChange} className="flex-1 py-2 rounded-xl bg-[#69DDC9] text-[#171E25] text-xs font-black">Update Now</button>
             </div>
           </div>
         </div>

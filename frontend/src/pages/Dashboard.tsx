@@ -245,7 +245,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-[#DBEAFE] to-[#67E8F9]">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D5F5EF] to-[#7FE7D9]">
             {getGreeting()}
           </h1>
           <p className="text-xs text-slate-400 font-medium mt-1">
@@ -287,17 +287,17 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
         <div
           onClick={() => navigate('/analytics?period=monthly')}
-          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#38BDF8] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
+          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#5FD1C1] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-semibold uppercase tracking-wider">Monthly Spending</span>
-            <TrendingUp className="w-4 h-4 text-[#38BDF8]" />
+            <TrendingUp className="w-4 h-4 text-[#5FD1C1]" />
           </div>
           <div className="text-3xl font-black text-white font-mono">
             {formatCurrency(currentMonthSpend)}
           </div>
           <div className="flex items-center justify-between text-[10px]">
-            <span className="text-[#38BDF8] font-semibold">Monthly analytics →</span>
+            <span className="text-[#5FD1C1] font-semibold">Monthly analytics →</span>
             <button
               onClick={(e) => { e.stopPropagation(); setActiveModal('monthly'); }}
               className="text-slate-400 hover:text-white underline"
@@ -366,12 +366,12 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
               </p>
             </div>
 
-            <div className="flex items-center gap-1 bg-ink-950/70 p-1 rounded-xl border border-white/12">
+            <div className="flex items-center gap-1 bg-ink-950/70 p-1 rounded-full border border-white/12">
               <button
                 onClick={() => setGraphPeriod('Monthly')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition ${
                   graphPeriod === 'Monthly'
-                    ? 'bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_4px_12px_rgba(37,99,235,0.35)]'
+                    ? 'bg-gradient-to-b from-[#0E9384] to-[#4FC1B7] text-white shadow-[0_4px_12px_rgba(14,147,132,0.35)]'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -381,7 +381,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                 onClick={() => setGraphPeriod('Yearly')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition ${
                   graphPeriod === 'Yearly'
-                    ? 'bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_4px_12px_rgba(37,99,235,0.35)]'
+                    ? 'bg-gradient-to-b from-[#0E9384] to-[#4FC1B7] text-white shadow-[0_4px_12px_rgba(14,147,132,0.35)]'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -411,7 +411,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                     </span>
                     <div
                       style={{ height: `${pct}%` }}
-                      className="w-full max-w-[32px] rounded-t-lg bg-gradient-to-t from-[#1D4ED8] via-[#3B82F6] to-[#22D3EE] group-hover:scale-105 transition-all shadow-[0_0_14px_rgba(37,99,235,0.35)]"
+                      className="w-full max-w-[32px] rounded-t-lg bg-gradient-to-t from-[#0B6E63] via-[#3EB5A9] to-[#69DDC9] group-hover:scale-105 transition-all shadow-[0_0_14px_rgba(14,147,132,0.35)]"
                     />
                     <span className="text-[10px] font-semibold text-slate-400 truncate max-w-[64px]">{bar.label}</span>
                   </div>
@@ -460,7 +460,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           <h3 className="text-base font-extrabold text-white">Active Subscriptions List</h3>
           <button
             onClick={() => navigate('/subscriptions')}
-            className="text-xs font-bold text-[#67E8F9] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-[#7FE7D9] hover:underline flex items-center gap-1"
           >
             Manage All Subscriptions <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -486,7 +486,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                   <tr key={item.id} className="hover:bg-white/5 transition">
                     <td className="py-2.5 px-3 font-bold text-white">{item.name}</td>
                     <td className="py-2.5 px-3 text-slate-400">{item.category}</td>
-                    <td className="py-2.5 px-3 font-bold text-[#67E8F9]">
+                    <td className="py-2.5 px-3 font-bold text-[#7FE7D9]">
                       {formatCurrency(item.cost)}
                     </td>
                     <td className="py-2.5 px-3 text-slate-400">{item.next_billing_date}</td>
@@ -503,15 +503,15 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                     <td className="py-2.5 px-3 text-right space-x-2">
                       <button
                         onClick={() => setSelectedSub(item)}
-                        className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/12 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/12 hover:border-[#69DDC9]/45 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Eye className="w-3 h-3 text-[#67E8F9]" /> View
+                        <Eye className="w-3 h-3 text-[#7FE7D9]" /> View
                       </button>
                       <button
                         onClick={() => setEditingSub(item)}
                         className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/12 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Edit3 className="w-3 h-3 text-[#67E8F9]" /> Edit
+                        <Edit3 className="w-3 h-3 text-[#7FE7D9]" /> Edit
                       </button>
                     </td>
                   </tr>
@@ -532,7 +532,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             <div key={act.id} className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/8 text-xs">
               <div className="flex items-center gap-2.5">
                 {act.tone === 'warning' && <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />}
-                {act.tone === 'info' && <Calendar className="w-4 h-4 text-sky-400 shrink-0" />}
+                {act.tone === 'info' && <Calendar className="w-4 h-4 text-teal-400 shrink-0" />}
                 {act.tone === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
                 <span className="font-semibold text-white">{act.message}</span>
               </div>
@@ -562,7 +562,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                   key={cat}
                   onClick={() => setActiveFilterCategory(cat)}
                   className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                    activeFilterCategory === cat ? 'bg-[#6366F1] text-white' : 'bg-white/[0.05] text-slate-400'
+                    activeFilterCategory === cat ? 'bg-[#3EB5A9] text-white' : 'bg-white/[0.05] text-slate-400'
                   }`}
                 >
                   {cat}
@@ -598,12 +598,12 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-base font-black text-[#38BDF8] flex items-center gap-2">
+            <h3 className="text-base font-black text-[#5FD1C1] flex items-center gap-2">
               <DollarSign className="w-5 h-5" /> Monthly Spending Breakdown
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#38BDF8]/30">
+              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#5FD1C1]/30">
                 <p className="text-[9px] text-slate-400 uppercase font-bold">Monthly Total</p>
                 <p className="text-xs font-black text-white font-mono">{formatCurrency(currentMonthSpend)}</p>
               </div>
@@ -654,7 +654,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                     </div>
                     <div className="text-right">
                       <p className="font-bold text-[#10B981] font-mono">{formatCurrency(sub.cost)}</p>
-                      <p className="text-[9px] text-[#67E8F9]">{sub.auto_renewal ? 'Auto-Renew' : 'Manual'}</p>
+                      <p className="text-[9px] text-[#7FE7D9]">{sub.auto_renewal ? 'Auto-Renew' : 'Manual'}</p>
                     </div>
                   </div>
                 ))

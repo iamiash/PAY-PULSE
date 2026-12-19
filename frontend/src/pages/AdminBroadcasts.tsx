@@ -9,7 +9,7 @@ import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
 import { BROADCAST_AUDIENCES, BROADCAST_SEVERITIES } from '../constants/backend';
 
 const severityStyle: Record<string, { label: string; classes: string; icon: any }> = {
-  info: { label: 'Info', classes: 'bg-sky-500/15 text-sky-300', icon: Info },
+  info: { label: 'Info', classes: 'bg-teal-500/15 text-teal-300', icon: Info },
   success: { label: 'Success', classes: 'bg-emerald-500/15 text-emerald-300', icon: CheckCircle },
   warning: { label: 'Warning', classes: 'bg-amber-500/15 text-amber-300', icon: AlertTriangle },
   danger: { label: 'Critical', classes: 'bg-red-500/15 text-red-300', icon: AlertCircle },
@@ -105,10 +105,10 @@ export const AdminBroadcasts: React.FC = () => {
   return (
     <div className="py-6 px-4 max-w-6xl mx-auto space-y-6 page-transition w-full">
       <div>
-        <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E]">
+        <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9]">
           Broadcasts
         </h1>
-        <p className="text-xs font-bold text-[#FECB6E] mt-0.5">
+        <p className="text-xs font-bold text-[#69DDC9] mt-0.5">
           Reach every member directly — in-app bell plus optional e-mail
         </p>
       </div>
@@ -116,7 +116,7 @@ export const AdminBroadcasts: React.FC = () => {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         {/* Composer */}
         <div className="glass-card-3d rounded-3xl p-5 border border-white/10 text-white self-start">
-          <h2 className="text-sm font-bold flex items-center gap-2"><Megaphone className="w-4 h-4 text-[#FECB6E]" /> New broadcast</h2>
+          <h2 className="text-sm font-bold flex items-center gap-2"><Megaphone className="w-4 h-4 text-[#69DDC9]" /> New broadcast</h2>
           <div className="space-y-3.5 mt-4">
             <div>
               <label className="text-xs text-slate-400">Title</label>
@@ -124,7 +124,7 @@ export const AdminBroadcasts: React.FC = () => {
                 value={form.title}
                 onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="Scheduled maintenance this Sunday"
-                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#CBA378]/30 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/70 outline-none"
+                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#4FC1B7]/30 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/70 outline-none"
               />
             </div>
             <div>
@@ -134,7 +134,7 @@ export const AdminBroadcasts: React.FC = () => {
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 rows={4}
                 placeholder="Details your members should know…"
-                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#CBA378]/30 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/70 outline-none resize-y"
+                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#4FC1B7]/30 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/70 outline-none resize-y"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -143,7 +143,7 @@ export const AdminBroadcasts: React.FC = () => {
                 <select
                   value={form.audience}
                   onChange={(e) => setForm((f) => ({ ...f, audience: e.target.value }))}
-                  className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#CBA378]/30 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/70 outline-none"
+                  className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#4FC1B7]/30 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/70 outline-none"
                 >
                   {BROADCAST_AUDIENCES.map((a) => <option key={a} value={a} className="bg-[#171E25]">{a[0].toUpperCase() + a.slice(1)}</option>)}
                 </select>
@@ -156,7 +156,7 @@ export const AdminBroadcasts: React.FC = () => {
                 <select
                   value={form.severity}
                   onChange={(e) => setForm((f) => ({ ...f, severity: e.target.value }))}
-                  className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#CBA378]/30 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/70 outline-none"
+                  className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#4FC1B7]/30 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/70 outline-none"
                 >
                   {BROADCAST_SEVERITIES.map((s) => <option key={s} value={s} className="bg-[#171E25]">{severityStyle[s]?.label || s}</option>)}
                 </select>
@@ -168,7 +168,7 @@ export const AdminBroadcasts: React.FC = () => {
                 value={form.action_url}
                 onChange={(e) => setForm((f) => ({ ...f, action_url: e.target.value }))}
                 placeholder="/reports or https://status.paypulse.app"
-                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#CBA378]/30 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/70 outline-none"
+                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#4FC1B7]/30 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/70 outline-none"
               />
             </div>
             <div>
@@ -177,24 +177,24 @@ export const AdminBroadcasts: React.FC = () => {
                 type="datetime-local"
                 value={form.scheduled_for}
                 onChange={(e) => setForm((f) => ({ ...f, scheduled_for: e.target.value }))}
-                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#CBA378]/30 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/70 outline-none [color-scheme:dark]"
+                className="mt-1 w-full rounded-xl bg-[#0F1118] border border-[#4FC1B7]/30 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/70 outline-none [color-scheme:dark]"
               />
               <p className="mt-1 text-[11px] text-[#B8B8AC] flex items-center gap-1"><Clock className="w-3 h-3" /> Leave empty to send immediately.</p>
             </div>
             <div className="flex items-center gap-5 pt-1">
               <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" checked={form.send_email} onChange={(e) => setForm((f) => ({ ...f, send_email: e.target.checked }))} className="accent-[#FECB6E]" />
+                <input type="checkbox" checked={form.send_email} onChange={(e) => setForm((f) => ({ ...f, send_email: e.target.checked }))} className="accent-[#69DDC9]" />
                 Also send e-mail
               </label>
               <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" checked={form.is_pinned} onChange={(e) => setForm((f) => ({ ...f, is_pinned: e.target.checked }))} className="accent-[#FECB6E]" />
+                <input type="checkbox" checked={form.is_pinned} onChange={(e) => setForm((f) => ({ ...f, is_pinned: e.target.checked }))} className="accent-[#69DDC9]" />
                 <Pin className="w-3 h-3" /> Pin
               </label>
             </div>
             <button
               onClick={() => valid && setConfirmSend(true)}
               disabled={!valid || sending}
-              className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] text-sm font-black flex items-center justify-center gap-2 hover:opacity-90 transition disabled:opacity-50"
+              className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] text-sm font-black flex items-center justify-center gap-2 hover:opacity-90 transition disabled:opacity-50"
             >
               {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               {form.scheduled_for ? 'Schedule broadcast' : `Send now${audienceCount !== null ? ` to ${audienceCount} user${audienceCount === 1 ? '' : 's'}` : ''}`}
@@ -205,8 +205,8 @@ export const AdminBroadcasts: React.FC = () => {
         {/* History */}
         <div className="space-y-4">
           {scheduled.length > 0 && (
-            <div className="glass-card-3d rounded-3xl p-5 border border-[#FECB6E]/30 text-white">
-              <h2 className="text-sm font-bold flex items-center gap-2"><Clock className="w-4 h-4 text-[#FECB6E]" /> Scheduled ({scheduled.length})</h2>
+            <div className="glass-card-3d rounded-3xl p-5 border border-[#69DDC9]/30 text-white">
+              <h2 className="text-sm font-bold flex items-center gap-2"><Clock className="w-4 h-4 text-[#69DDC9]" /> Scheduled ({scheduled.length})</h2>
               <div className="space-y-2.5 mt-3">
                 {scheduled.map((b) => (
                   <div key={b.id} className="flex items-start justify-between gap-3 rounded-2xl bg-white/[0.03] border border-white/5 px-4 py-3">
@@ -241,7 +241,7 @@ export const AdminBroadcasts: React.FC = () => {
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${sev.classes}`}><SevIcon className="w-3 h-3" />{sev.label}</span>
-                            {b.is_pinned && <Pin className="w-3 h-3 text-[#FECB6E]" />}
+                            {b.is_pinned && <Pin className="w-3 h-3 text-[#69DDC9]" />}
                             <span className="text-[10px] text-[#B8B8AC]">{b.audience}</span>
                           </div>
                           <p className="text-sm font-semibold mt-1.5 truncate">{b.title}</p>

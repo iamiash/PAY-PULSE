@@ -16,15 +16,15 @@ export const AdminSubscriptionTable: React.FC<AdminSubscriptionTableProps> = ({
     if (st === 'ACTIVE') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.15)]';
     if (st === 'PAUSED' || st === 'IDLE') return 'bg-amber-500/10 text-amber-400 border-amber-500/30';
     if (st === 'EXPIRED' || st === 'CANCELLED') return 'bg-rose-500/10 text-rose-400 border-rose-500/30';
-    return 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30';
+    return 'bg-teal-500/10 text-teal-400 border-teal-500/30';
   };
 
   return (
-    <div className="glass-card-lighter-zenta rounded-3xl border border-[#CBA378]/30 overflow-hidden shadow-2xl backdrop-blur-xl">
+    <div className="glass-card-lighter-zenta rounded-3xl border border-[#4FC1B7]/30 overflow-hidden shadow-2xl backdrop-blur-xl">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#CBA378]/20 bg-[#141620]/90 text-[10px] font-black text-[#FECB6E] uppercase tracking-wider">
+            <tr className="border-b border-[#4FC1B7]/20 bg-[#141620]/90 text-[10px] font-black text-[#69DDC9] uppercase tracking-wider">
               <th className="py-3.5 px-4">User ID</th>
               <th className="py-3.5 px-4">Service</th>
               <th className="py-3.5 px-4">Plan</th>
@@ -36,12 +36,12 @@ export const AdminSubscriptionTable: React.FC<AdminSubscriptionTableProps> = ({
               <th className="py-3.5 px-4">Created</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#CBA378]/10 text-xs font-semibold text-slate-200">
+          <tbody className="divide-y divide-[#4FC1B7]/10 text-xs font-semibold text-slate-200">
             {loading ? (
               <tr>
-                <td colSpan={9} className="py-12 text-center text-[#FECB6E] font-bold">
+                <td colSpan={9} className="py-12 text-center text-[#69DDC9] font-bold">
                   <div className="flex items-center justify-center gap-2">
-                    <RefreshCw className="w-4 h-4 animate-spin text-[#FECB6E]" />
+                    <RefreshCw className="w-4 h-4 animate-spin text-[#69DDC9]" />
                     <span>Fetching Global Subscriptions...</span>
                   </div>
                 </td>
@@ -54,12 +54,12 @@ export const AdminSubscriptionTable: React.FC<AdminSubscriptionTableProps> = ({
               </tr>
             ) : (
               subscriptions.map((sub) => (
-                <tr key={sub.id} className="hover:bg-[#2A2D3E]/50 transition duration-200">
-                  <td className="py-3.5 px-4 font-mono font-bold text-[#FECB6E] whitespace-nowrap">
+                <tr key={sub.id} className="hover:bg-[#1E293B]/50 transition duration-200">
+                  <td className="py-3.5 px-4 font-mono font-bold text-[#69DDC9] whitespace-nowrap">
                     {sub.user_id}
                   </td>
                   <td className="py-3.5 px-4 font-extrabold text-white whitespace-nowrap flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-xl bg-[#2A2D3E] border border-[#FECB6E]/30 flex items-center justify-center text-[#FECB6E]">
+                    <div className="w-7 h-7 rounded-xl bg-[#1E293B] border border-[#69DDC9]/30 flex items-center justify-center text-[#69DDC9]">
                       <CreditCard className="w-3.5 h-3.5" />
                     </div>
                     {sub.service}
@@ -77,7 +77,7 @@ export const AdminSubscriptionTable: React.FC<AdminSubscriptionTableProps> = ({
                   </td>
                   <td className="py-3.5 px-4 text-slate-300 whitespace-nowrap font-mono text-[11px]">
                     <div className="flex items-center gap-1.5 text-slate-300">
-                      <Calendar className="w-3 h-3 text-[#FECB6E]" />
+                      <Calendar className="w-3 h-3 text-[#69DDC9]" />
                       {sub.next_billing_date}
                     </div>
                   </td>
@@ -88,7 +88,7 @@ export const AdminSubscriptionTable: React.FC<AdminSubscriptionTableProps> = ({
                   </td>
                   <td className="py-3.5 px-4 text-slate-300 whitespace-nowrap">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#141620] text-slate-200 font-medium text-[11px] border border-slate-700/50">
-                      <ShieldCheck className="w-3 h-3 text-[#FECB6E]" />
+                      <ShieldCheck className="w-3 h-3 text-[#69DDC9]" />
                       {sub.payment_type}
                     </span>
                   </td>

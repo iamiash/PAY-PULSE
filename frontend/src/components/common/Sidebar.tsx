@@ -39,12 +39,14 @@ const getInitials = (name?: string, fallback?: string) => {
 };
 
 const navClassName = (isExpanded: boolean, isActive: boolean) =>
-  `group relative flex items-center overflow-hidden rounded-xl text-xs font-semibold transition-all duration-200 ${
-    isExpanded ? 'gap-2.5 px-2.5 py-2' : 'mx-auto h-9 w-9 justify-center px-0 py-0'
+  `group relative flex items-center overflow-hidden rounded-xl transition-all duration-200 ${
+    isExpanded ? 'gap-2.5 px-2 py-1.5' : 'mx-auto h-9 w-9 justify-center px-0 py-0'
   } ${
     isActive
-      ? 'border border-white/25 bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_6px_18px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.25)]'
-      : 'border border-transparent text-slate-400 hover:border-white/12 hover:bg-white/[0.05] hover:text-slate-100'
+      ? 'border border-white/25 bg-gradient-to-b from-[#0E9384] to-[#4FC1B7] font-semibold text-white shadow-[0_6px_18px_rgba(14,147,132,0.4),inset_0_1px_0_rgba(255,255,255,0.25)]'
+      : isExpanded
+        ? 'border border-transparent font-semibold text-slate-300 hover:border-white/12 hover:bg-white/[0.06] hover:text-white'
+        : 'border border-white/10 bg-white/[0.04] font-semibold text-slate-400 hover:border-[#69DDC9]/40 hover:bg-white/[0.08] hover:text-[#7FE7D9]'
   }`;
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -127,12 +129,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-white/10 bg-ink-950/95 px-2 backdrop-blur-xl">
             {isExpanded && (
               <div className="flex min-w-0 items-center gap-2 pl-1">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#60A5FA]/40 bg-gradient-to-br from-[#2563EB]/40 to-[#22D3EE]/20 text-[#7DD3FC] shadow-md">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#8AEADB]/40 bg-gradient-to-br from-[#0E9384]/40 to-[#69DDC9]/20 text-[#8AEADB] shadow-md">
                   <PulseMark size={15} />
                 </span>
                 <div className="min-w-0">
                   <span className="block truncate text-[13px] font-extrabold tracking-tight text-white">
-                    PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+                    PAY-<span className="bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] bg-clip-text text-transparent">PULSE</span>
                   </span>
                   <span className="block -mt-0.5 truncate text-[8px] font-semibold uppercase tracking-[0.16em] text-slate-500">
                     User Workspace
@@ -146,7 +148,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               title={isExpanded ? 'Collapse menu' : 'Expand menu'}
               aria-label={isExpanded ? 'Collapse menu' : 'Expand menu'}
               type="button"
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-400 transition-all hover:border-[#22D3EE]/50 hover:text-[#67E8F9] hover:shadow-[0_0_16px_rgba(34,211,238,0.2)] active:translate-y-[1px] ${
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-400 transition-all hover:border-[#69DDC9]/50 hover:text-[#7FE7D9] hover:shadow-[0_0_16px_rgba(105,221,201,0.2)] active:translate-y-[1px] ${
                 isExpanded ? '' : 'mx-auto'
               }`}
             >
@@ -172,8 +174,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   aria-label={item.title}
                   className={({ isActive }) => navClassName(isExpanded, isActive)}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                  {isExpanded && <span className="truncate text-[11px] tracking-wide">{item.title}</span>}
+                  {isExpanded ? (
+                    <>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.06]">
+                        <Icon className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="truncate text-[11.5px] font-semibold tracking-wide">{item.title}</span>
+                    </>
+                  ) : (
+                    <Icon className="h-4 w-4 shrink-0" />
+                  )}
                 </NavLink>
               );
             })}
@@ -199,8 +209,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   aria-label={item.title}
                   className={({ isActive }) => navClassName(isExpanded, isActive)}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                  {isExpanded && <span className="truncate text-[11px] tracking-wide">{item.title}</span>}
+                  {isExpanded ? (
+                    <>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.06]">
+                        <Icon className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="truncate text-[11.5px] font-semibold tracking-wide">{item.title}</span>
+                    </>
+                  ) : (
+                    <Icon className="h-4 w-4 shrink-0" />
+                  )}
                 </NavLink>
               );
             })}
@@ -210,12 +228,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
               title={!isExpanded ? 'Sign Out' : undefined}
               aria-label="Sign Out"
               type="button"
-              className={`group flex items-center rounded-xl border border-transparent text-xs font-bold text-rose-400 transition-all hover:border-rose-400/25 hover:bg-rose-950/40 hover:text-rose-200 ${
-                isExpanded ? 'w-full gap-2.5 px-2.5 py-2 text-left' : 'mx-auto h-9 w-9 justify-center p-0'
+              className={`group flex items-center rounded-xl transition-all ${
+                isExpanded
+                  ? 'w-full gap-2.5 border border-transparent px-2 py-1.5 text-left text-[11.5px] font-semibold text-rose-400 hover:border-rose-400/25 hover:bg-rose-950/40 hover:text-rose-200'
+                  : 'mx-auto h-9 w-9 justify-center border border-white/10 bg-white/[0.04] p-0 text-rose-400 hover:border-rose-400/30 hover:bg-rose-950/40'
               }`}
             >
-              <LogOut className="h-3.5 w-3.5 shrink-0" />
-              {isExpanded && <span className="truncate text-[11px] tracking-wide">Sign Out</span>}
+              {isExpanded ? (
+                <>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-rose-400/20 bg-rose-500/10">
+                    <LogOut className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="truncate">Sign Out</span>
+                </>
+              ) : (
+                <LogOut className="h-4 w-4 shrink-0" />
+              )}
             </button>
           </div>
 
@@ -236,7 +264,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   className="h-7 w-7 shrink-0 rounded-full border border-white/25 object-cover shadow-md"
                 />
               ) : (
-                <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3B82F6] to-[#0891B2] text-[10px] font-bold text-white shadow-[0_2px_8px_rgba(37,99,235,0.4)]">
+                <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3EB5A9] to-[#4FC1B7] text-[10px] font-bold text-white shadow-[0_2px_8px_rgba(14,147,132,0.4)]">
                   {getInitials(displayName, displayId)}
                 </div>
               )}
@@ -244,7 +272,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {isExpanded && (
                 <div className="min-w-0 overflow-hidden">
                   <p className="truncate text-[11px] font-bold text-white">{displayName}</p>
-                  <p className="truncate text-[9px] font-semibold text-[#67E8F9]">{displayId}</p>
+                  <p className="truncate text-[9px] font-semibold text-[#7FE7D9]">{displayId}</p>
                 </div>
               )}
             </button>
@@ -271,9 +299,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     navigate('/profile');
                   }}
                   type="button"
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-[#67E8F9]"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-[#7FE7D9]"
                 >
-                  <UserIcon className="h-3.5 w-3.5 text-[#60A5FA]" />
+                  <UserIcon className="h-3.5 w-3.5 text-[#8AEADB]" />
                   View Profile
                 </button>
 
@@ -283,9 +311,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     navigate('/settings');
                   }}
                   type="button"
-                  className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-[#67E8F9]"
+                  className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-[#7FE7D9]"
                 >
-                  <Settings className="h-3.5 w-3.5 text-[#60A5FA]" />
+                  <Settings className="h-3.5 w-3.5 text-[#8AEADB]" />
                   Account Settings
                 </button>
 

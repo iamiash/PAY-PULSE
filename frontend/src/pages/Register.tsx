@@ -165,7 +165,7 @@ export const Register: React.FC = () => {
   );
 
   return (
-    <AuthShell variant="split" width="register" scroll>
+    <AuthShell variant="split" width="register" scroll tone="red">
       <section className="ppa-panel" aria-labelledby="register-title">
         <div className="ppa-panel__body ppa-scroll">
           <header className="ppa-panel__header">

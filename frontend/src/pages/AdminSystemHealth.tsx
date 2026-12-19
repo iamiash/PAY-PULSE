@@ -100,8 +100,8 @@ const fmtSize = (bytes: number | null): string => {
   return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
 };
 
-const card = 'rounded-2xl bg-[#15171F] border border-[#CBA378]/20 p-5';
-const statValue = 'text-2xl font-black text-[#F5F1E8] tracking-tight';
+const card = 'rounded-2xl bg-[#15171F] border border-[#4FC1B7]/20 p-5';
+const statValue = 'text-2xl font-black text-[#F1F5F9] tracking-tight';
 const label = 'text-[10px] uppercase tracking-[0.14em] font-bold text-[#8A8F9E]';
 
 export const AdminSystemHealth = () => {
@@ -170,11 +170,11 @@ export const AdminSystemHealth = () => {
         {/* header */}
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-xl bg-gradient-to-b from-[#FECB6E] to-[#D9A45B] flex items-center justify-center shadow-[0_4px_14px_rgba(254,203,110,0.3)]">
-              <ShieldCheck className="h-5 w-5 text-[#17130C]" />
+            <div className="h-11 w-11 rounded-xl bg-gradient-to-b from-[#69DDC9] to-[#2FA79B] flex items-center justify-center shadow-[0_4px_14px_rgba(105,221,201,0.3)]">
+              <ShieldCheck className="h-5 w-5 text-[#FFFFFF]" />
             </div>
             <div>
-              <h1 className="text-2xl font-black text-[#F5F1E8] tracking-tight">System Health</h1>
+              <h1 className="text-2xl font-black text-[#F1F5F9] tracking-tight">System Health</h1>
               <p className="text-xs font-semibold text-[#8A8F9E]">
                 {health ? `${health.environment} - v${health.version} - checked ${fmtStamp(health.checked_at)}` : 'Operational view of the platform'}
               </p>
@@ -191,7 +191,7 @@ export const AdminSystemHealth = () => {
         </div>
 
         {error && (
-          <div className="mb-6 rounded-xl border border-[#E8A090]/40 bg-[#2A1A18] px-4 py-3 text-sm font-bold text-[#E8A090]">
+          <div className="mb-6 rounded-xl border border-[#7FE7D9]/40 bg-[#2A1A18] px-4 py-3 text-sm font-bold text-[#7FE7D9]">
             {error}
           </div>
         )}
@@ -200,15 +200,15 @@ export const AdminSystemHealth = () => {
         {health && (
           <div
             className={`mb-6 rounded-2xl border px-5 py-4 flex flex-wrap items-center gap-3 ${
-              ok ? 'border-[#FECB6E]/35 bg-[#1A1710]' : 'border-[#E8A090]/45 bg-[#2A1A18]'
+              ok ? 'border-[#69DDC9]/35 bg-[#1A1710]' : 'border-[#7FE7D9]/45 bg-[#2A1A18]'
             }`}
           >
             {ok ? (
-              <ShieldCheck className="h-5 w-5 text-[#FECB6E] shrink-0" />
+              <ShieldCheck className="h-5 w-5 text-[#69DDC9] shrink-0" />
             ) : (
-              <AlertTriangle className="h-5 w-5 text-[#E8A090] shrink-0" />
+              <AlertTriangle className="h-5 w-5 text-[#7FE7D9] shrink-0" />
             )}
-            <span className="text-sm font-black text-[#F5F1E8] uppercase tracking-wider">
+            <span className="text-sm font-black text-[#F1F5F9] uppercase tracking-wider">
               {ok ? 'All systems operational' : `Status: ${health.status}`}
             </span>
             <span className="text-xs font-bold text-[#B8B8AC]">
@@ -224,13 +224,13 @@ export const AdminSystemHealth = () => {
         {em && (
           <div
             className={`mb-6 rounded-2xl border px-5 py-4 ${
-              em.configured ? 'border-[#FECB6E]/30 bg-[#15171F]' : 'border-[#FECB6E]/50 bg-[#1F1A10]'
+              em.configured ? 'border-[#69DDC9]/30 bg-[#15171F]' : 'border-[#69DDC9]/50 bg-[#1F1A10]'
             }`}
           >
             <div className="flex items-start gap-3">
-              <Mail className={`h-5 w-5 mt-0.5 shrink-0 ${em.configured ? 'text-[#FECB6E]' : 'text-[#FFD89B]'}`} />
+              <Mail className={`h-5 w-5 mt-0.5 shrink-0 ${em.configured ? 'text-[#69DDC9]' : 'text-[#8AEADB]'}`} />
               <div className="min-w-0">
-                <p className="text-sm font-black text-[#F5F1E8]">
+                <p className="text-sm font-black text-[#F1F5F9]">
                   {em.configured ? `E-mail delivery: live SMTP (${em.mode})` : 'E-mail delivery: outbox mode (SMTP not configured)'}
                   {!em.enabled && ' - sending is disabled in settings'}
                 </p>
@@ -252,44 +252,44 @@ export const AdminSystemHealth = () => {
             <div className={card}>
               <div className="flex items-center justify-between mb-2">
                 <span className={label}>Status</span>
-                <ShieldCheck className="h-4 w-4 text-[#FECB6E]" />
+                <ShieldCheck className="h-4 w-4 text-[#69DDC9]" />
               </div>
               <p className={statValue}>{health.status}</p>
             </div>
             <div className={card}>
               <div className="flex items-center justify-between mb-2">
                 <span className={label}>Uptime</span>
-                <Clock className="h-4 w-4 text-[#CBA378]" />
+                <Clock className="h-4 w-4 text-[#4FC1B7]" />
               </div>
               <p className={statValue}>{fmtUptime(health.uptime_seconds)}</p>
             </div>
             <div className={card}>
               <div className="flex items-center justify-between mb-2">
                 <span className={label}>DB latency</span>
-                <Server className="h-4 w-4 text-[#CBA378]" />
+                <Server className="h-4 w-4 text-[#4FC1B7]" />
               </div>
               <p className={statValue}>{db.latency_ms} ms</p>
             </div>
             <div className={card}>
               <div className="flex items-center justify-between mb-2">
                 <span className={label}>Failures 1h</span>
-                <AlertTriangle className={`h-4 w-4 ${health.errors_last_hour > 0 ? 'text-[#E8A090]' : 'text-[#CBA378]'}`} />
+                <AlertTriangle className={`h-4 w-4 ${health.errors_last_hour > 0 ? 'text-[#7FE7D9]' : 'text-[#4FC1B7]'}`} />
               </div>
-              <p className={`${statValue} ${health.errors_last_hour > 0 ? 'text-[#E8A090]' : ''}`}>
+              <p className={`${statValue} ${health.errors_last_hour > 0 ? 'text-[#7FE7D9]' : ''}`}>
                 {health.errors_last_hour}
               </p>
             </div>
             <div className={card}>
               <div className="flex items-center justify-between mb-2">
                 <span className={label}>Users online</span>
-                <Wifi className="h-4 w-4 text-[#CBA378]" />
+                <Wifi className="h-4 w-4 text-[#4FC1B7]" />
               </div>
               <p className={statValue}>{ws.connected_users}</p>
             </div>
             <div className={card}>
               <div className="flex items-center justify-between mb-2">
                 <span className={label}>Events sent</span>
-                <Activity className="h-4 w-4 text-[#CBA378]" />
+                <Activity className="h-4 w-4 text-[#4FC1B7]" />
               </div>
               <p className={statValue}>{ws.events_delivered}</p>
             </div>
@@ -301,17 +301,17 @@ export const AdminSystemHealth = () => {
           <div className="grid lg:grid-cols-2 gap-4 mb-6">
             <div className={card}>
               <div className="flex items-center gap-2 mb-4">
-                <Database className="h-4 w-4 text-[#FECB6E]" />
-                <h2 className="text-sm font-black text-[#F5F1E8] uppercase tracking-wider">Database</h2>
+                <Database className="h-4 w-4 text-[#69DDC9]" />
+                <h2 className="text-sm font-black text-[#F1F5F9] uppercase tracking-wider">Database</h2>
               </div>
               <div className="flex flex-wrap gap-3 mb-4 text-xs font-bold">
-                <span className="px-3 py-1 rounded-lg bg-[#0E121E] border border-[#CBA378]/20 text-[#B8B8AC]">
+                <span className="px-3 py-1 rounded-lg bg-[#0E121E] border border-[#4FC1B7]/20 text-[#B8B8AC]">
                   {db.kind}
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-[#0E121E] border border-[#CBA378]/20 text-[#B8B8AC]">
+                <span className="px-3 py-1 rounded-lg bg-[#0E121E] border border-[#4FC1B7]/20 text-[#B8B8AC]">
                   {db.latency_ms} ms
                 </span>
-                <span className="px-3 py-1 rounded-lg bg-[#0E121E] border border-[#CBA378]/20 text-[#B8B8AC]">
+                <span className="px-3 py-1 rounded-lg bg-[#0E121E] border border-[#4FC1B7]/20 text-[#B8B8AC]">
                   {fmtSize(db.size_bytes)}
                 </span>
               </div>
@@ -319,10 +319,10 @@ export const AdminSystemHealth = () => {
                 {Object.entries(db.tables).map(([name, count]) => (
                   <div
                     key={name}
-                    className="flex items-center justify-between rounded-lg bg-[#0E121E] border border-[#CBA378]/15 px-3 py-2"
+                    className="flex items-center justify-between rounded-lg bg-[#0E121E] border border-[#4FC1B7]/15 px-3 py-2"
                   >
                     <span className="text-[11px] font-bold text-[#8A8F9E]">{name}</span>
-                    <span className="text-xs font-black text-[#FECB6E]">{count}</span>
+                    <span className="text-xs font-black text-[#69DDC9]">{count}</span>
                   </div>
                 ))}
               </div>
@@ -330,22 +330,22 @@ export const AdminSystemHealth = () => {
 
             <div className={card}>
               <div className="flex items-center gap-2 mb-4">
-                <HardDrive className="h-4 w-4 text-[#FECB6E]" />
-                <h2 className="text-sm font-black text-[#F5F1E8] uppercase tracking-wider">Storage</h2>
+                <HardDrive className="h-4 w-4 text-[#69DDC9]" />
+                <h2 className="text-sm font-black text-[#F1F5F9] uppercase tracking-wider">Storage</h2>
               </div>
               <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="rounded-xl bg-[#0E121E] border border-[#CBA378]/15 p-3">
+                <div className="rounded-xl bg-[#0E121E] border border-[#4FC1B7]/15 p-3">
                   <p className={label}>Free</p>
-                  <p className="text-xl font-black text-[#F5F1E8]">{st.free_gb} GB</p>
+                  <p className="text-xl font-black text-[#F1F5F9]">{st.free_gb} GB</p>
                 </div>
-                <div className="rounded-xl bg-[#0E121E] border border-[#CBA378]/15 p-3">
+                <div className="rounded-xl bg-[#0E121E] border border-[#4FC1B7]/15 p-3">
                   <p className={label}>Total</p>
-                  <p className="text-xl font-black text-[#F5F1E8]">{st.total_gb} GB</p>
+                  <p className="text-xl font-black text-[#F1F5F9]">{st.total_gb} GB</p>
                 </div>
               </div>
-              <div className="h-2.5 rounded-full bg-[#0E121E] border border-[#CBA378]/15 overflow-hidden mb-3">
+              <div className="h-2.5 rounded-full bg-[#0E121E] border border-[#4FC1B7]/15 overflow-hidden mb-3">
                 <div
-                  className="h-full bg-gradient-to-r from-[#FECB6E] to-[#D9A45B]"
+                  className="h-full bg-gradient-to-r from-[#69DDC9] to-[#2FA79B]"
                   style={{ width: `${usedPct.toFixed(1)}%` }}
                 />
               </div>
@@ -361,12 +361,12 @@ export const AdminSystemHealth = () => {
           <div className="grid lg:grid-cols-2 gap-4 mb-6">
             <div className={card}>
               <div className="flex items-center gap-2 mb-4">
-                <Clock className="h-4 w-4 text-[#FECB6E]" />
-                <h2 className="text-sm font-black text-[#F5F1E8] uppercase tracking-wider">Scheduler</h2>
+                <Clock className="h-4 w-4 text-[#69DDC9]" />
+                <h2 className="text-sm font-black text-[#F1F5F9] uppercase tracking-wider">Scheduler</h2>
                 <span
                   className={`ml-auto text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border ${
                     sch.running
-                      ? 'border-[#FECB6E]/50 text-[#FECB6E] bg-[#1F1A10]'
+                      ? 'border-[#69DDC9]/50 text-[#69DDC9] bg-[#1F1A10]'
                       : 'border-[#8A8F9E]/40 text-[#8A8F9E] bg-[#0E121E]'
                   }`}
                 >
@@ -378,9 +378,9 @@ export const AdminSystemHealth = () => {
               </p>
               <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                 {sch.jobs.map((job) => (
-                  <div key={job.id} className="rounded-lg bg-[#0E121E] border border-[#CBA378]/15 px-3 py-2">
+                  <div key={job.id} className="rounded-lg bg-[#0E121E] border border-[#4FC1B7]/15 px-3 py-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-black text-[#FECB6E]">{job.id}</span>
+                      <span className="text-xs font-black text-[#69DDC9]">{job.id}</span>
                       <span className="text-[10px] font-bold text-[#8A8F9E]">
                         last: {job.last_run ? fmtStamp(job.last_run) : 'never'}
                       </span>
@@ -396,25 +396,25 @@ export const AdminSystemHealth = () => {
 
             <div className={card}>
               <div className="flex items-center gap-2 mb-4">
-                <Wifi className="h-4 w-4 text-[#FECB6E]" />
-                <h2 className="text-sm font-black text-[#F5F1E8] uppercase tracking-wider">Realtime channel</h2>
+                <Wifi className="h-4 w-4 text-[#69DDC9]" />
+                <h2 className="text-sm font-black text-[#F1F5F9] uppercase tracking-wider">Realtime channel</h2>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl bg-[#0E121E] border border-[#CBA378]/15 p-3">
+                <div className="rounded-xl bg-[#0E121E] border border-[#4FC1B7]/15 p-3">
                   <p className={label}>Users online</p>
-                  <p className="text-xl font-black text-[#F5F1E8]">{ws.connected_users}</p>
+                  <p className="text-xl font-black text-[#F1F5F9]">{ws.connected_users}</p>
                 </div>
-                <div className="rounded-xl bg-[#0E121E] border border-[#CBA378]/15 p-3">
+                <div className="rounded-xl bg-[#0E121E] border border-[#4FC1B7]/15 p-3">
                   <p className={label}>Connections</p>
-                  <p className="text-xl font-black text-[#F5F1E8]">{ws.connections}</p>
+                  <p className="text-xl font-black text-[#F1F5F9]">{ws.connections}</p>
                 </div>
-                <div className="rounded-xl bg-[#0E121E] border border-[#CBA378]/15 p-3">
+                <div className="rounded-xl bg-[#0E121E] border border-[#4FC1B7]/15 p-3">
                   <p className={label}>Admin sockets</p>
-                  <p className="text-xl font-black text-[#F5F1E8]">{ws.admin_connections}</p>
+                  <p className="text-xl font-black text-[#F1F5F9]">{ws.admin_connections}</p>
                 </div>
-                <div className="rounded-xl bg-[#0E121E] border border-[#CBA378]/15 p-3">
+                <div className="rounded-xl bg-[#0E121E] border border-[#4FC1B7]/15 p-3">
                   <p className={label}>Events delivered</p>
-                  <p className="text-xl font-black text-[#F5F1E8]">{ws.events_delivered}</p>
+                  <p className="text-xl font-black text-[#F1F5F9]">{ws.events_delivered}</p>
                 </div>
               </div>
             </div>
@@ -424,9 +424,9 @@ export const AdminSystemHealth = () => {
         {/* outbox */}
         <div className={card}>
           <div className="flex items-center gap-2 mb-1">
-            <Mail className="h-4 w-4 text-[#FECB6E]" />
-            <h2 className="text-sm font-black text-[#F5F1E8] uppercase tracking-wider">E-mail Outbox</h2>
-            <span className="text-[10px] font-black text-[#17130C] bg-[#FECB6E] px-2 py-0.5 rounded-lg">
+            <Mail className="h-4 w-4 text-[#69DDC9]" />
+            <h2 className="text-sm font-black text-[#F1F5F9] uppercase tracking-wider">E-mail Outbox</h2>
+            <span className="text-[10px] font-black text-[#FFFFFF] bg-[#69DDC9] px-2 py-0.5 rounded-lg">
               {outbox.length}
             </span>
           </div>
@@ -443,22 +443,22 @@ export const AdminSystemHealth = () => {
               {outbox.map((item) => (
                 <div
                   key={item.file}
-                  className="flex flex-wrap items-center gap-3 rounded-xl bg-[#0E121E] border border-[#CBA378]/15 px-4 py-3"
+                  className="flex flex-wrap items-center gap-3 rounded-xl bg-[#0E121E] border border-[#4FC1B7]/15 px-4 py-3"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black text-[#F5F1E8] truncate">{item.subject || '(no subject)'}</p>
+                    <p className="text-sm font-black text-[#F1F5F9] truncate">{item.subject || '(no subject)'}</p>
                     <p className="text-[11px] font-bold text-[#8A8F9E] truncate">
                       to {item.to} - {fmtStamp(item.at)}
                     </p>
                   </div>
                   {item.failed && (
-                    <span className="text-[10px] font-black uppercase tracking-wider text-[#E8A090] border border-[#E8A090]/40 px-2 py-1 rounded-lg">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-[#7FE7D9] border border-[#7FE7D9]/40 px-2 py-1 rounded-lg">
                       failed
                     </span>
                   )}
                   <button
                     onClick={() => void openItem(item.file)}
-                    className="px-4 py-1.5 rounded-xl text-xs font-black border border-[#FECB6E] text-[#FECB6E] hover:bg-[#FECB6E]/10 transition"
+                    className="px-4 py-1.5 rounded-xl text-xs font-black border border-[#69DDC9] text-[#69DDC9] hover:bg-[#69DDC9]/10 transition"
                   >
                     View
                   </button>
@@ -468,12 +468,12 @@ export const AdminSystemHealth = () => {
           )}
 
           {viewer && (
-            <div className="mt-5 rounded-xl border border-[#CBA378]/25 overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-2.5 bg-[#0E121E] border-b border-[#CBA378]/20">
-                <p className="text-xs font-black text-[#F5F1E8] truncate">{viewer.name}</p>
+            <div className="mt-5 rounded-xl border border-[#4FC1B7]/25 overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#0E121E] border-b border-[#4FC1B7]/20">
+                <p className="text-xs font-black text-[#F1F5F9] truncate">{viewer.name}</p>
                 <button
                   onClick={() => setViewer(null)}
-                  className="text-[11px] font-black text-[#8A8F9E] hover:text-[#FECB6E] transition"
+                  className="text-[11px] font-black text-[#8A8F9E] hover:text-[#69DDC9] transition"
                 >
                   Close
                 </button>

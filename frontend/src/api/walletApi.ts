@@ -183,7 +183,7 @@ export const walletApi = {
       account_number: String(data.account_number || '').replace(/\D/g, ''),
       routing_number: data.routing_number ? String(data.routing_number).replace(/\D/g, '') : undefined,
       is_default: Boolean(data.is_default ?? data.is_primary ?? false),
-      color_hex: data.color_hex || '#0EA5E9',
+      color_hex: data.color_hex || '#14B8A6',
     };
 
     const response = await api.post<any>('/wallet/banks', payload);

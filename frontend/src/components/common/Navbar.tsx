@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Search, Bell, CheckCircle, X, Sparkles, SearchX,
@@ -29,7 +30,9 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
   const [searchQuery, setSearchQuery] = useState('');
   const [suggestions, setSuggestions] = useState<AppSearchResult[]>([]);
   const [hasSearched, setHasSearched] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [showBellPopover, setShowBellPopover] = useState(false);
+  const [bellPos, setBellPos] = useState<{ top: number; right: number } | null>(null);
   
   const { user } = useAuth();
   const { 
@@ -45,19 +48,32 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
 
   const searchRef = useRef<HTMLDivElement>(null);
   const bellRef = useRef<HTMLDivElement>(null);
+  const bellPopRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (searchRef.current && !searchRef.current.contains(target)) {
         setSuggestions([]);
         setHasSearched(false);
+        setSearchQuery('');
+        setSearchOpen(false);
       }
-      if (bellRef.current && !bellRef.current.contains(event.target as Node)) {
-        setShowBellPopover(false);
-      }
+      const inBell = bellRef.current?.contains(target) || bellPopRef.current?.contains(target);
+      if (!inBell) setShowBellPopover(false);
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setShowBellPopover(false);
+      setSearchOpen(false);
+      setSuggestions([]);
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const handleSearchChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -173,6 +189,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
     setSuggestions([]);
     setSearchQuery('');
     setHasSearched(false);
+    setSearchOpen(false);
   };
 
   const handleSearchSubmit = async () => {
@@ -188,6 +205,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
           if (onSelectSubscription) onSelectSubscription(res.data[0]);
           navigate(`/subscriptions/${res.data[0].id}`);
           setSuggestions([]);
+          setSearchOpen(false);
         }
       } catch (err) {
         console.error(err);
@@ -207,6 +225,13 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
 
   const handleBellToggle = () => {
     if (!showBellPopover) {
+      const rect = bellRef.current?.getBoundingClientRect();
+      if (rect) {
+        setBellPos({
+          top: Math.round(rect.bottom + 10),
+          right: Math.max(12, Math.round(window.innerWidth - rect.right)),
+        });
+      }
       refreshNotifications(selectedCategory);
     }
     setShowBellPopover(!showBellPopover);
@@ -218,76 +243,98 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
   };
 
   return (
-    <header className="h-12 bg-ink-950/85 backdrop-blur-xl border-b border-white/10 px-5 flex items-center justify-between sticky top-0 z-30 shadow-[0_6px_20px_rgba(0,0,0,0.35)]">
-      {/* Universal Search */}
-      <div className="relative w-full max-w-md mx-auto" ref={searchRef}>
-        <div className="relative flex items-center gap-2">
-          <div className="relative flex-1 flex items-center">
-            <Search className="absolute left-3 w-3.5 h-3.5 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={handleSearchChange}
-              onKeyDown={(e) => e.key === 'Enter' && handleSearchSubmit()}
-              placeholder="Search Subscriptions, Payment sources, Reports..."
-              className="w-full bg-ink-900/90 border border-white/12 rounded-xl pl-8 pr-7 py-1 text-xs font-medium text-white placeholder-slate-500 focus:outline-none focus:border-[#22D3EE]/60 focus:ring-2 focus:ring-[#22D3EE]/25 transition shadow-inner"
-            />
-            {searchQuery.length > 0 && (
-              <button
-                onClick={handleClearSearch}
-                className="absolute right-2 p-0.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            )}
-          </div>
-
+    <header className="h-12 bg-ink-950/85 backdrop-blur-xl border-b border-white/10 px-5 flex items-center justify-between sticky top-0 z-40 shadow-[0_6px_20px_rgba(0,0,0,0.35)]">
+      {/* Universal Search — compact pill that expands on click */}
+      <div className="relative mx-auto w-full max-w-md flex justify-center" ref={searchRef}>
+        {!searchOpen ? (
           <button
-            onClick={handleSearchSubmit}
-            className="px-3.5 py-1 bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white font-bold text-xs rounded-xl border border-[#60A5FA]/50 shadow-[0_4px_12px_rgba(37,99,235,0.35)] hover:shadow-[0_0_18px_rgba(34,211,238,0.35)] hover:scale-105 active:translate-y-[1px] transition-all shrink-0"
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Open search"
+            className="flex h-9 items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 text-xs font-semibold text-slate-400 transition-all hover:border-[#69DDC9]/45 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_0_16px_rgba(105,221,201,0.18)]"
           >
-            Search
+            <Search className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Search…</span>
           </button>
-        </div>
-
-        {/* Dropdown Suggestions */}
-        {suggestions.length > 0 && (
-          <div className="absolute left-0 right-0 mt-2 bg-ink-950/97 border border-white/12 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] overflow-hidden z-50 max-h-72 overflow-y-auto divide-y divide-white/8 animate-in fade-in duration-150">
-            {suggestions.map((result) => (
-              <div
-                key={result.id}
-                onClick={() => handleSelectResult(result)}
-                className="px-4 py-2 hover:bg-white/[0.06] cursor-pointer flex justify-between items-center transition bg-transparent"
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`p-1.5 rounded-xl border ${
-                    result.type === 'subscription' 
-                      ? 'bg-[#22D3EE]/10 border-[#22D3EE]/30 text-[#67E8F9]' 
-                      : result.type === 'payment_method'
-                      ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                      : 'bg-purple-500/10 border-purple-500/30 text-purple-400'
-                  }`}>
-                    {result.type === 'subscription' && <SubIcon className="w-3.5 h-3.5" />}
-                    {result.type === 'payment_method' && <WalletIcon className="w-3.5 h-3.5" />}
-                    {result.type === 'report' && <FileText className="w-3.5 h-3.5" />}
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">{result.name}</p>
-                    <p className="text-[10px] text-slate-400 font-medium">{result.subtext}</p>
-                  </div>
-                </div>
-                <span className="text-[9px] px-2 py-0.5 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/15 text-[#67E8F9] font-semibold">
-                  {result.category}
-                </span>
+        ) : (
+          <div className="relative w-full animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center gap-2">
+              <div className="relative flex flex-1 items-center">
+                <Search className="absolute left-3 w-3.5 h-3.5 text-slate-400" />
+                <input
+                  autoFocus
+                  type="text"
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleSearchSubmit();
+                    if (e.key === 'Escape') {
+                      handleClearSearch();
+                      setSearchOpen(false);
+                    }
+                  }}
+                  placeholder="Search subscriptions, payments, reports…"
+                  className="w-full rounded-full border border-white/12 bg-ink-950/90 py-2 pl-9 pr-8 text-xs font-medium text-white placeholder-slate-500 shadow-inner transition focus:border-[#69DDC9]/60 focus:outline-none focus:ring-2 focus:ring-[#69DDC9]/25"
+                />
+                {searchQuery.length > 0 && (
+                  <button
+                    onClick={handleClearSearch}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 rounded-full p-0.5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
               </div>
-            ))}
-          </div>
-        )}
 
-        {searchQuery.trim().length >= 1 && suggestions.length === 0 && hasSearched && (
-          <div className="absolute left-0 right-0 mt-2 bg-ink-950/97 border border-rose-500/40 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] p-4 text-center z-50">
-            <SearchX className="w-6 h-6 text-rose-400 mx-auto mb-1 animate-bounce" />
-            <p className="text-xs font-bold text-white">No matching result found</p>
+              <button
+                onClick={handleSearchSubmit}
+                className="h-9 shrink-0 rounded-full border border-white/25 bg-gradient-to-b from-[#69DDC9] to-[#4FC1B7] px-4 text-xs font-bold text-white shadow-[0_0_37px_-9px_rgba(0,0,0,0.75)] transition hover:brightness-105 active:translate-y-px"
+              >
+                Search
+              </button>
+            </div>
+
+            {/* Dropdown Suggestions */}
+            {suggestions.length > 0 && (
+              <div className="absolute left-0 right-0 top-full mt-2 overflow-hidden max-h-72 overflow-y-auto divide-y divide-white/8 rounded-2xl border border-white/12 bg-ink-950/97 shadow-[0_25px_60px_rgba(0,0,0,0.6)] animate-in fade-in duration-150">
+                {suggestions.map((result) => (
+                  <div
+                    key={result.id}
+                    onClick={() => handleSelectResult(result)}
+                    className="flex cursor-pointer items-center justify-between px-4 py-2 transition hover:bg-white/[0.06]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`p-1.5 rounded-xl border ${
+                        result.type === 'subscription'
+                          ? 'bg-[#69DDC9]/10 border-[#69DDC9]/30 text-[#7FE7D9]'
+                          : result.type === 'payment_method'
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                          : 'bg-purple-500/10 border-purple-500/30 text-purple-400'
+                      }`}>
+                        {result.type === 'subscription' && <SubIcon className="w-3.5 h-3.5" />}
+                        {result.type === 'payment_method' && <WalletIcon className="w-3.5 h-3.5" />}
+                        {result.type === 'report' && <FileText className="w-3.5 h-3.5" />}
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-white">{result.name}</p>
+                        <p className="text-[10px] font-medium text-slate-400">{result.subtext}</p>
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-[#69DDC9]/35 bg-[#69DDC9]/15 px-2 py-0.5 text-[9px] font-semibold text-[#7FE7D9]">
+                      {result.category}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {searchQuery.trim().length >= 1 && suggestions.length === 0 && hasSearched && (
+              <div className="absolute left-0 right-0 top-full mt-2 rounded-2xl border border-rose-500/40 bg-ink-950/97 p-4 text-center shadow-[0_25px_60px_rgba(0,0,0,0.6)]">
+                <SearchX className="w-6 h-6 text-rose-400 mx-auto mb-1 animate-bounce" />
+                <p className="text-xs font-bold text-white">No matching result found</p>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -297,7 +344,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
         <div className="relative" ref={bellRef}>
           <button
             onClick={handleBellToggle}
-            className="relative p-1.5 rounded-xl bg-ink-900/90 border border-white/12 text-slate-300 hover:border-[#22D3EE]/50 hover:text-[#67E8F9] hover:shadow-[0_0_16px_rgba(34,211,238,0.25)] hover:scale-105 active:translate-y-[1px] transition-all"
+            className="relative p-1.5 rounded-xl bg-ink-900/90 border border-white/12 text-slate-300 hover:border-[#69DDC9]/50 hover:text-[#7FE7D9] hover:shadow-[0_0_16px_rgba(105,221,201,0.25)] hover:scale-105 active:translate-y-[1px] transition-all"
           >
             <Bell className="w-3.5 h-3.5" />
             {unreadCount > 0 && (
@@ -307,25 +354,30 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
             )}
           </button>
 
-          {showBellPopover && (
-            <div className="absolute right-0 mt-3 w-[22rem] bg-ink-950/97 border border-white/12 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+          {showBellPopover && bellPos &&
+            createPortal(
+              <div
+                ref={bellPopRef}
+                style={{ top: bellPos.top, right: bellPos.right }}
+                className="fixed z-[100] w-[22rem] max-w-[calc(100vw-1.5rem)] bg-ink-950/97 border border-white/12 rounded-2xl shadow-[0_30px_70px_rgba(0,0,0,0.6)] p-4 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200"
+              >
               
               {/* Header */}
               <div className="flex justify-between items-center pb-2 border-b border-white/10 mb-3">
                 <span className="flex items-center gap-1.5 text-xs font-bold text-white">
-                  <Sparkles className="w-3.5 h-3.5 text-[#67E8F9]" /> Notifications
+                  <Sparkles className="w-3.5 h-3.5 text-[#7FE7D9]" /> Notifications
                 </span>
                 <div className="flex items-center gap-2">
                   {unreadCount > 0 && (
                     <button 
                       onClick={markAllAsRead} 
-                      className="text-[10px] text-[#67E8F9] hover:underline flex items-center gap-1 font-semibold"
+                      className="text-[10px] text-[#7FE7D9] hover:underline flex items-center gap-1 font-semibold"
                       title="Mark all as read"
                     >
                       <CheckCheck className="w-3 h-3" /> Mark Read
                     </button>
                   )}
-                  <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[#22D3EE]/15 text-[#67E8F9] border border-[#22D3EE]/35">
+                  <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[#69DDC9]/15 text-[#7FE7D9] border border-[#69DDC9]/35">
                     {unreadCount} Unread
                   </span>
                 </div>
@@ -342,7 +394,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                       onClick={() => handleCategorySelect(cat.id)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 transition flex items-center gap-1 ${
                         isActive
-                          ? 'bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_4px_12px_rgba(37,99,235,0.35)]'
+                          ? 'bg-gradient-to-b from-[#0E9384] to-[#4FC1B7] text-white shadow-[0_4px_12px_rgba(14,147,132,0.35)]'
                           : 'bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/10'
                       }`}
                     >
@@ -362,15 +414,15 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                     <div
                       key={n.id}
                       onClick={() => handleNotificationClick(n.id, n.subscription_id)}
-                      className={`p-2.5 rounded-xl text-xs border cursor-pointer transition hover:scale-[1.01] ${
+                      className={`p-2.5 rounded-xl text-xs border cursor-pointer transition hover:brightness-125 ${
                         n.is_read 
                           ? 'bg-white/[0.03] border-white/8 text-slate-400' 
-                          : 'bg-white/[0.07] border-[#22D3EE]/40 text-white shadow-md hover:border-[#22D3EE]/70'
+                          : 'bg-white/[0.07] border-[#69DDC9]/40 text-white shadow-md hover:border-[#69DDC9]/70'
                       }`}
                     >
                       <div className="flex justify-between items-start gap-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-md font-bold uppercase bg-[#22D3EE]/15 text-[#67E8F9] border border-[#22D3EE]/30">
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-md font-bold uppercase bg-[#69DDC9]/15 text-[#7FE7D9] border border-[#69DDC9]/30">
                             {n.category || 'Renewal'}
                           </span>
                           <p className="font-bold text-white text-xs">{n.title}</p>
@@ -391,8 +443,9 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                 )}
               </div>
 
-            </div>
-          )}
+              </div>,
+              document.body,
+            )}
         </div>
 
         <Link to="/settings" className="flex items-center gap-2 group">
@@ -403,7 +456,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
               className="w-7 h-7 rounded-full object-cover border border-white/25 shadow-md group-hover:scale-105 transition-transform"
             />
           ) : (
-            <div className="w-7 h-7 rounded-full bg-gradient-to-b from-[#3B82F6] to-[#0891B2] text-white flex items-center justify-center font-bold text-xs shadow-[0_4px_12px_rgba(37,99,235,0.4)] group-hover:scale-105 transition-transform">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-b from-[#3EB5A9] to-[#4FC1B7] text-white flex items-center justify-center font-bold text-xs shadow-[0_4px_12px_rgba(14,147,132,0.4)] group-hover:scale-105 transition-transform">
               {user?.full_name?.charAt(0) || 'U'}
             </div>
           )}

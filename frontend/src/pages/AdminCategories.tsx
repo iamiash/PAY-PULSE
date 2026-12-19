@@ -49,7 +49,7 @@ export const AdminCategories: React.FC = () => {
   useRealtimeRefresh(fetchCategories, /category|subscription/i);
 
   const handleOpenCreateModal = () => {
-    setEditingCategory({ name: '', description: '', color_hex: '#FECB6E', icon: 'Tag', is_active: true });
+    setEditingCategory({ name: '', description: '', color_hex: '#69DDC9', icon: 'Tag', is_active: true });
     setIsEditModalOpen(true);
   };
 
@@ -69,7 +69,7 @@ export const AdminCategories: React.FC = () => {
     const payload = {
       name: editingCategory.name.trim(),
       description: editingCategory.description || '',
-      color: editingCategory.color_hex || '#FECB6E',
+      color: editingCategory.color_hex || '#69DDC9',
       icon: editingCategory.icon || 'Tag',
     };
     try {
@@ -132,24 +132,24 @@ export const AdminCategories: React.FC = () => {
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2">
         <div>
-          <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-[#FECB6E]">
+          <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-[#69DDC9]">
             Category Taxonomy
           </h1>
-          <p className="text-xs text-[#FECB6E] font-bold mt-1 tracking-wide">
+          <p className="text-xs text-[#69DDC9] font-bold mt-1 tracking-wide">
             Manage subscription groupings, icons, and visibility
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={fetchCategories}
-            className="px-4 py-2 rounded-xl bg-[#2A2D3E] border border-[#FECB6E]/40 text-[#FECB6E] text-xs font-bold flex items-center gap-2 hover:bg-[#32364a] transition shadow-md"
+            className="px-4 py-2 rounded-xl bg-[#1E293B] border border-[#69DDC9]/40 text-[#69DDC9] text-xs font-bold flex items-center gap-2 hover:bg-[#32364a] transition shadow-md"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
           <button
             onClick={handleOpenCreateModal}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#141620] text-xs font-black flex items-center gap-2 hover:brightness-110 transition shadow-lg"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#141620] text-xs font-black flex items-center gap-2 hover:brightness-110 transition shadow-lg"
           >
             <Plus className="w-4 h-4 stroke-[3]" />
             Add Category
@@ -159,8 +159,8 @@ export const AdminCategories: React.FC = () => {
 
       {/* METRICS ROW — every figure is computed from live server data */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#CBA378]/30 flex items-center gap-4 shadow-lg">
-          <div className="p-3 rounded-xl bg-[#FECB6E]/10 border border-[#FECB6E]/30 text-[#FECB6E]">
+        <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#4FC1B7]/30 flex items-center gap-4 shadow-lg">
+          <div className="p-3 rounded-xl bg-[#69DDC9]/10 border border-[#69DDC9]/30 text-[#69DDC9]">
             <Layers className="w-6 h-6" />
           </div>
           <div>
@@ -168,7 +168,7 @@ export const AdminCategories: React.FC = () => {
             <p className="text-xl font-black text-white mt-0.5">{categories.length}</p>
           </div>
         </div>
-        <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#CBA378]/30 flex items-center gap-4 shadow-lg">
+        <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#4FC1B7]/30 flex items-center gap-4 shadow-lg">
           <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
             <CheckCircle className="w-6 h-6" />
           </div>
@@ -177,20 +177,20 @@ export const AdminCategories: React.FC = () => {
             <p className="text-xl font-black text-emerald-400 mt-0.5">{activeCategories}</p>
           </div>
         </div>
-        <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#CBA378]/30 flex items-center gap-4 shadow-lg">
-          <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+        <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#4FC1B7]/30 flex items-center gap-4 shadow-lg">
+          <div className="p-3 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400">
             <Tag className="w-6 h-6" />
           </div>
           <div>
             <span className="text-[10px] font-extrabold text-slate-400 uppercase block">Mapped Subscriptions</span>
-            <p className="text-xl font-black text-cyan-400 mt-0.5">{totalMappedSubscriptions.toLocaleString()}</p>
+            <p className="text-xl font-black text-teal-400 mt-0.5">{totalMappedSubscriptions.toLocaleString()}</p>
           </div>
         </div>
       </div>
 
       {/* SEARCH BAR */}
-      <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#CBA378]/30 flex items-center gap-3 shadow-md">
-        <Search className="w-4 h-4 text-[#FECB6E]" />
+      <div className="glass-card-lighter-zenta p-4 rounded-2xl border border-[#4FC1B7]/30 flex items-center gap-3 shadow-md">
+        <Search className="w-4 h-4 text-[#69DDC9]" />
         <input
           type="text"
           placeholder="Filter categories by name or description..."
@@ -219,12 +219,12 @@ export const AdminCategories: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((cat) => {
             const IconComp = getCategoryIcon(cat.icon);
-            const color = cat.color_hex || '#FECB6E';
+            const color = cat.color_hex || '#69DDC9';
             const inactive = cat.is_active === false;
             return (
               <div
                 key={cat.id}
-                className={`glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 flex flex-col justify-between space-y-4 hover:border-[#FECB6E]/60 transition shadow-xl relative group ${inactive ? 'opacity-55' : ''}`}
+                className={`glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 flex flex-col justify-between space-y-4 hover:border-[#69DDC9]/60 transition shadow-xl relative group ${inactive ? 'opacity-55' : ''}`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -239,7 +239,7 @@ export const AdminCategories: React.FC = () => {
                         <h3 className="text-base font-black text-white">{cat.name}</h3>
                         <div className="flex items-center gap-1.5">
                           {cat.is_system && (
-                            <span className="text-[9px] font-extrabold text-[#FECB6E] bg-[#FECB6E]/10 border border-[#FECB6E]/30 px-2 py-0.5 rounded-full uppercase">
+                            <span className="text-[9px] font-extrabold text-[#69DDC9] bg-[#69DDC9]/10 border border-[#69DDC9]/30 px-2 py-0.5 rounded-full uppercase">
                               System Core
                             </span>
                           )}
@@ -255,7 +255,7 @@ export const AdminCategories: React.FC = () => {
                     <div className="flex items-center gap-1 opacity-90 group-hover:opacity-100 transition">
                       <button
                         onClick={() => handleOpenEditModal(cat)}
-                        className="p-1.5 rounded-xl bg-[#141620] border border-[#CBA378]/30 text-slate-300 hover:text-[#FECB6E] hover:border-[#FECB6E] transition"
+                        className="p-1.5 rounded-xl bg-[#141620] border border-[#4FC1B7]/30 text-slate-300 hover:text-[#69DDC9] hover:border-[#69DDC9] transition"
                         title="Edit Category"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export const AdminCategories: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#CBA378]/20 flex items-center justify-between text-xs">
+                <div className="pt-3 border-t border-[#4FC1B7]/20 flex items-center justify-between text-xs">
                   <div>
                     <span className="text-[10px] text-slate-400 font-bold uppercase block">Mapped Subscriptions</span>
                     <span className="font-mono font-bold text-white">{cat.subscriptions_count ?? 0}</span>
@@ -308,14 +308,14 @@ export const AdminCategories: React.FC = () => {
       {/* CREATE / EDIT MODAL */}
       {isEditModalOpen && editingCategory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-md border border-[#FECB6E]/40 space-y-4 shadow-2xl">
-            <div className="flex justify-between items-center border-b border-[#FECB6E]/20 pb-3">
+          <div className="glass-card-lighter-zenta p-6 rounded-3xl w-full max-w-md border border-[#69DDC9]/40 space-y-4 shadow-2xl">
+            <div className="flex justify-between items-center border-b border-[#69DDC9]/20 pb-3">
               <h3 className="text-lg font-black text-white">
                 {editingCategory.id ? 'Edit Category' : 'Create New Category'}
               </h3>
               <button
                 onClick={() => setIsEditModalOpen(false)}
-                className="p-1 rounded-xl text-slate-400 hover:text-white hover:bg-[#2A2D3E] transition"
+                className="p-1 rounded-xl text-slate-400 hover:text-white hover:bg-[#1E293B] transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -323,52 +323,52 @@ export const AdminCategories: React.FC = () => {
 
             <form onSubmit={handleSaveCategory} className="space-y-3">
               <div>
-                <label className="text-xs font-bold text-[#FECB6E] uppercase block mb-1">Category Name</label>
+                <label className="text-xs font-bold text-[#69DDC9] uppercase block mb-1">Category Name</label>
                 <input
                   type="text"
                   required
                   value={editingCategory.name || ''}
                   onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
                   placeholder="e.g. AI Tools, Gaming, Utilities"
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#FECB6E] uppercase block mb-1">Description</label>
+                <label className="text-xs font-bold text-[#69DDC9] uppercase block mb-1">Description</label>
                 <textarea
                   rows={2}
                   value={editingCategory.description || ''}
                   onChange={(e) => setEditingCategory({ ...editingCategory, description: e.target.value })}
                   placeholder="What belongs in this category?"
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E] resize-none"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9] resize-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#FECB6E] uppercase block mb-1">Theme Color</label>
+                <label className="text-xs font-bold text-[#69DDC9] uppercase block mb-1">Theme Color</label>
                 <div className="flex items-center gap-3">
                   <input
                     type="color"
-                    value={editingCategory.color_hex || '#FECB6E'}
+                    value={editingCategory.color_hex || '#69DDC9'}
                     onChange={(e) => setEditingCategory({ ...editingCategory, color_hex: e.target.value })}
-                    className="w-10 h-9 rounded-lg bg-transparent border border-[#CBA378]/30 cursor-pointer"
+                    className="w-10 h-9 rounded-lg bg-transparent border border-[#4FC1B7]/30 cursor-pointer"
                   />
                   <input
                     type="text"
-                    value={editingCategory.color_hex || '#FECB6E'}
+                    value={editingCategory.color_hex || '#69DDC9'}
                     onChange={(e) => setEditingCategory({ ...editingCategory, color_hex: e.target.value })}
-                    className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#69DDC9]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#FECB6E] uppercase block mb-1">Icon Type</label>
+                <label className="text-xs font-bold text-[#69DDC9] uppercase block mb-1">Icon Type</label>
                 <select
                   value={editingCategory.icon || 'Tag'}
                   onChange={(e) => setEditingCategory({ ...editingCategory, icon: e.target.value })}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 >
                   <option value="Tag">Default Tag</option>
                   <option value="Film">Streaming / Film</option>
@@ -383,14 +383,14 @@ export const AdminCategories: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsEditModalOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-[#1A1C25] text-slate-300 text-xs font-bold hover:bg-[#2A2D3E] transition border border-[#CBA378]/30"
+                  className="flex-1 py-2.5 rounded-xl bg-[#1A1C25] text-slate-300 text-xs font-bold hover:bg-[#1E293B] transition border border-[#4FC1B7]/30"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#141620] text-xs font-black hover:brightness-110 transition shadow-lg flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#141620] text-xs font-black hover:brightness-110 transition shadow-lg flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   {editingCategory.id ? 'Save Changes' : 'Create Category'}
@@ -418,7 +418,7 @@ export const AdminCategories: React.FC = () => {
             <div className="flex items-center gap-3 pt-2">
               <button
                 onClick={() => { setIsDeleteModalOpen(false); setDeletingCategory(null); }}
-                className="flex-1 py-2.5 rounded-xl bg-[#1A1C25] text-slate-300 text-xs font-bold hover:bg-[#2A2D3E] transition border border-[#CBA378]/30"
+                className="flex-1 py-2.5 rounded-xl bg-[#1A1C25] text-slate-300 text-xs font-bold hover:bg-[#1E293B] transition border border-[#4FC1B7]/30"
               >
                 Keep Category
               </button>

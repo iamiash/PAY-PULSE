@@ -21,26 +21,26 @@ export const AnalyticsMetricCard: React.FC<Props> = ({
   isActive = false
 }) => {
   const glowStyles = {
-    indigo: 'hover:border-indigo-400 hover:shadow-[0_0_25px_rgba(99,102,241,0.7)]',
-    cyan: 'hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.7)]',
+    indigo: 'hover:border-teal-400 hover:shadow-[0_0_25px_rgba(99,102,241,0.7)]',
+    cyan: 'hover:border-teal-400 hover:shadow-[0_0_25px_rgba(6,182,212,0.7)]',
     violet: 'hover:border-violet-400 hover:shadow-[0_0_25px_rgba(168,85,247,0.7)]',
     emerald: 'hover:border-emerald-400 hover:shadow-[0_0_25px_rgba(16,185,129,0.7)]',
     rose: 'hover:border-rose-400 hover:shadow-[0_0_25px_rgba(244,63,94,0.7)]',
-    amber: 'hover:border-[#FECB6E] hover:shadow-[0_0_25px_rgba(254,203,110,0.8)]',
+    amber: 'hover:border-[#69DDC9] hover:shadow-[0_0_25px_rgba(105,221,201,0.8)]',
   };
 
   const activeRing = isActive 
-    ? 'border-[#FECB6E] shadow-[0_0_25px_rgba(254,203,110,0.8)] scale-[1.02]' 
-    : 'border-[#FECB6E]/30';
+    ? 'border-[#69DDC9] shadow-[0_0_25px_rgba(105,221,201,0.8)] scale-[1.02]' 
+    : 'border-[#69DDC9]/30';
 
   return (
     <div
       onClick={onClick}
-      className={`bg-[#2A2D3E] p-5 rounded-2xl cursor-pointer hover:-translate-y-1 transition-all duration-300 relative overflow-hidden border shadow-lg ${glowStyles[accentGlow]} ${activeRing}`}
+      className={`bg-[#1E293B] p-5 rounded-2xl cursor-pointer hover:-translate-y-1 transition-all duration-300 relative overflow-hidden border shadow-lg ${glowStyles[accentGlow]} ${activeRing}`}
     >
       <div className="flex justify-between items-center mb-3">
-        <span className="text-xs font-black text-[#FECB6E] uppercase tracking-wider">{title}</span>
-        <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#FFE093] to-[#FECB6E] text-[#1A1C23] shadow-[0_3px_0_#9E6F13]">
+        <span className="text-xs font-black text-[#69DDC9] uppercase tracking-wider">{title}</span>
+        <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#8AEADB] to-[#69DDC9] text-[#1A1C23] shadow-[0_3px_0_#9E6F13]">
           <Icon className="w-4 h-4" />
         </div>
       </div>
