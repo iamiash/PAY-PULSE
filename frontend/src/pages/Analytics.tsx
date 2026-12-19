@@ -116,9 +116,9 @@ export const Analytics: React.FC = () => {
             <button
               key={p}
               onClick={() => setPeriod(p)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
+              className={`btn-slant px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                 period === p
-                  ? 'bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] shadow-md scale-105'
+                  ? 'btn-page-primary shadow-md scale-105'
                   : 'text-[#B8B8AC] hover:text-white'
               }`}
             >

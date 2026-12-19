@@ -245,7 +245,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    /* `none` (not 0) — a lingering transform would trap fixed dialogs
+       inside the page container instead of the window. */
+    transform: none;
   }
 }
 

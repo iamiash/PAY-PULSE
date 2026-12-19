@@ -645,10 +645,10 @@
 }
 
 .ppa-btn--primary {
-  --face: linear-gradient(180deg, #69ddc9 0%, #4fc1b7 100%);
-  --ring: rgba(105, 221, 201, 0.95);
-  --halo: rgba(105, 221, 201, 0.5);
-  --tab-ico: #0e9384;
+  --face: linear-gradient(180deg, var(--page-accent-light, #69ddc9) 0%, var(--page-accent, #4fc1b7) 100%);
+  --ring: color-mix(in srgb, var(--page-accent-light, #69ddc9) 92%, transparent);
+  --halo: color-mix(in srgb, var(--page-accent-light, #69ddc9) 50%, transparent);
+  --tab-ico: var(--page-accent, #0e9384);
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
@@ -1394,4 +1394,51 @@
     0 0 0 1.5px rgba(251, 191, 36, 0.5),
     0 0 26px -10px rgba(251, 191, 36, 0.9),
     0 26px 64px rgba(2, 6, 16, 0.55);
+}
+
+
+/* Idle nav rows wear the same cut; hover lights the selected shape. */
+.slant-row.nav-idle .slant-row__ico {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--slant, #4fc1b7);
+  box-shadow: none;
+}
+
+.slant-row.nav-idle .slant-row__body {
+  background: transparent;
+  color: #cbd5e1;
+}
+
+.slant-row.nav-idle:hover .slant-row__ico,
+.slant-row.nav-idle:focus-visible .slant-row__ico {
+  background: #ffffff;
+}
+
+.slant-row.nav-idle:hover .slant-row__body,
+.slant-row.nav-idle:focus-visible .slant-row__body {
+  background: var(--slant-body);
+  color: #ffffff;
+}
+
+/* Collapsed rail: rows stay icon-sized; the cut only shows on the chip. */
+.is-collapsed .slant-row {
+  width: 2.25rem;
+  margin-inline: auto;
+}
+
+/* Solid surface for dialogs that reference the legacy card class. */
+.pp-modal-card {
+  background: linear-gradient(160deg, #1e293b 0%, #171d29 100%);
+  border: 1px solid rgba(79, 193, 183, 0.35);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* Flat primary action that takes the current page's accent. */
+.btn-page-primary {
+  background: linear-gradient(
+    180deg,
+    var(--page-accent-light, #69ddc9) 0%,
+    color-mix(in srgb, var(--page-accent-light, #69ddc9) 55%, var(--page-accent, #4fc1b7)) 100%
+  );
+  color: #0c1920;
 }

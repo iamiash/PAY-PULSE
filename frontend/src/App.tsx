@@ -45,12 +45,24 @@ import { AdminCategories } from './pages/AdminCategories';
 import { AdminBroadcasts } from './pages/AdminBroadcasts';
 import { AdminSystemHealth } from './pages/AdminSystemHealth';
 import { Subscription } from './types';
+import { accentForPath } from './theme/navAccents';
 
 const AnimatedRoutes: React.FC<{ selectedSearchSub: Subscription | null }> = ({ selectedSearchSub }) => {
   const location = useLocation();
+  /* The page adopts its section's colour for primary actions. */
+  const accent = accentForPath(location.pathname);
 
   return (
-    <div key={location.pathname} className="page-transition min-h-[calc(100vh-7.5rem)]">
+    <div
+        key={location.pathname}
+        className="page-transition min-h-[calc(100vh-7.5rem)]"
+        style={
+          {
+            '--page-accent': accent.solid,
+            '--page-accent-light': accent.light,
+          } as React.CSSProperties
+        }
+      >
       <Routes location={location}>
         <Route index element={<Dashboard selectedSearchSub={selectedSearchSub} />} />
         <Route path="dashboard" element={<Dashboard selectedSearchSub={selectedSearchSub} />} />

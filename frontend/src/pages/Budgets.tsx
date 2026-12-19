@@ -147,7 +147,7 @@ export const Budgets: React.FC = () => {
           </div>
           <button
             onClick={openCreate}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#69DDC9] text-[#1A1C25] font-semibold text-sm hover:bg-[#8AEADB] transition shadow-[0_8px_20px_rgba(105,221,201,0.25)]"
+            className="btn-slant btn-page-primary flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition shadow-[0_8px_20px_rgba(105,221,201,0.25)]"
           >
             <Plus className="w-4 h-4" /> New Budget
           </button>
@@ -175,7 +175,7 @@ export const Budgets: React.FC = () => {
           <Target className="w-10 h-10 mx-auto text-[#B8B8AC]" />
           <p className="mt-4 font-semibold">No budgets yet</p>
           <p className="text-sm text-slate-400 mt-1">Create your first category budget to get overspend alerts.</p>
-          <button onClick={openCreate} className="mt-5 px-5 py-2.5 rounded-xl bg-[#69DDC9] text-[#1A1C25] font-semibold text-sm hover:bg-[#8AEADB] transition">
+          <button onClick={openCreate} className="btn-slant btn-page-primary mt-5 px-5 py-2.5 rounded-xl font-semibold text-sm transition">
             <Plus className="w-4 h-4 inline -mt-0.5 mr-1" /> New Budget
           </button>
         </div>
@@ -270,8 +270,8 @@ export const Budgets: React.FC = () => {
                 />
               </div>
               <div className="flex gap-3 pt-1">
-                <button onClick={() => setModalOpen(false)} className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-300 hover:bg-white/10 transition">Cancel</button>
-                <button onClick={save} disabled={saving} className="flex-1 px-4 py-2.5 rounded-xl bg-[#69DDC9] text-[#1A1C25] font-semibold text-sm hover:bg-[#8AEADB] transition disabled:opacity-60">
+                <button onClick={() => setModalOpen(false)} className="btn-slant flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-300 hover:bg-white/10 transition">Cancel</button>
+                <button onClick={save} disabled={saving} className="btn-slant btn-page-primary flex-1 px-4 py-2.5 rounded-xl font-semibold text-sm transition disabled:opacity-60">
                   {saving ? 'Saving…' : editing ? 'Save changes' : 'Create budget'}
                 </button>
               </div>

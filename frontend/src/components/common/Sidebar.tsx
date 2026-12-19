@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Gauge,
@@ -19,6 +19,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { ConfirmModal } from './ConfirmModal';
 import { PulseMark } from '../auth/PulseMark';
+import { accentForPath } from '../../theme/navAccents';
 
 interface SidebarProps {
   isExpanded?: boolean;
@@ -41,34 +42,6 @@ type NavSection = {
   items: NavItem[];
 };
 
-const ACCENT: Record<
-  Accent,
-  {
-    active: string; ring: string; tile: string; icon: string;
-    hoverTile: string; edge: string; hex: string; grad: string;
-  }
-> = {
-  teal: {
-    active: 'bg-gradient-to-r from-[#0E9384] to-[#4FC1B7] text-white shadow-[0_6px_16px_rgba(14,147,132,0.4)]',
-    ring: 'hover:shadow-[0_0_0_1.5px_rgba(105,221,201,0.35)]',
-    tile: 'border-[#4FC1B7]/25 bg-[#4FC1B7]/10 text-[#7FE7D9]',
-    icon: 'group-hover:text-[#8AEADB]',
-    hoverTile: 'group-hover:border-[#4FC1B7]/55 group-hover:bg-[#4FC1B7]/16',
-    edge: 'bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]',
-    hex: '#0E9384',
-    grad: 'linear-gradient(90deg, #0E9384 0%, #4FC1B7 100%)',
-  },
-  violet: {
-    active: 'bg-gradient-to-r from-[#7C3AED] to-[#A78BFA] text-white shadow-[0_6px_16px_rgba(124,58,237,0.4)]',
-    ring: 'hover:shadow-[0_0_0_1.5px_rgba(167,139,250,0.4)]',
-    tile: 'border-[#A78BFA]/25 bg-[#A78BFA]/10 text-[#C4B5FD]',
-    icon: 'group-hover:text-[#DDD6FE]',
-    hoverTile: 'group-hover:border-[#A78BFA]/55 group-hover:bg-[#A78BFA]/16',
-    edge: 'bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]',
-    hex: '#7C3AED',
-    grad: 'linear-gradient(90deg, #7C3AED 0%, #A78BFA 100%)',
-  },
-};
 
 const getInitials = (name?: string, fallback?: string) => {
   const source = String(name || fallback || 'User').trim();
@@ -136,6 +109,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
     if (onResetSelectedSub) onResetSelectedSub();
   };
 
+  /* Closing on any click outside the popup or its trigger. */
+  useEffect(() => {
+    if (!showProfileMenu) return;
+    const onDown = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (target.closest('[data-profile-popup]') || target.closest('[data-profile-trigger]')) return;
+      setShowProfileMenu(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [showProfileMenu]);
+
   const requestSignOut = () => {
     setShowProfileMenu(false);
     setShowSignoutConfirm(true);
@@ -149,42 +134,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   let itemIndex = 0;
-  const renderItem = (item: NavItem, accent: Accent) => {
+  const renderItem = (item: NavItem) => {
     const Icon = item.icon;
     const active = isActive(item.path);
-    const a = ACCENT[accent];
+    const acc = accentForPath(item.path);
     const delay = `${(itemIndex++ % 10) * 30}ms`;
-    if (active) {
-      /* Selected = reference language: white icon chip, then the word on a
-         coloured slant body — one colour per section. */
-      return (
-        <Link
-          key={item.path}
-          to={item.path}
-          onClick={handleNavClick}
-          title={!isExpanded ? item.title : undefined}
-          aria-label={item.title}
-          aria-current="page"
-          className={`slant-row group relative animate-in fade-in slide-in-from-left-3 duration-300 ${
-            isExpanded ? '' : 'mx-auto h-9 w-9 justify-center'
-          }`}
-          style={
-            {
-              '--slant': a.hex,
-              '--slant-body': a.grad,
-              '--halo': a.hex === '#0E9384' ? 'rgba(105,221,201,0.45)' : 'rgba(167,139,250,0.45)',
-              animationDelay: delay,
-            } as React.CSSProperties
-          }
-        >
-          <span className="slant-row__ico">
-            <Icon className="h-4 w-4" />
-          </span>
-          {isExpanded && <span className="slant-row__body">{item.title}</span>}
-          <span className={`absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full ${a.edge}`} />
-        </Link>
-      );
-    }
+    /* One row language for every state: white icon chip → coloured slant
+       body. Idle rows stay quiet and light the full shape on hover;
+       the selected row stays lit in its route's colour. */
     return (
       <Link
         key={item.path}
@@ -192,20 +149,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
         onClick={handleNavClick}
         title={!isExpanded ? item.title : undefined}
         aria-label={item.title}
-        className={`group relative flex animate-in fade-in slide-in-from-left-3 duration-300 items-center rounded-xl text-slate-300 transition-all duration-200 hover:bg-white/[0.05] hover:text-white ${a.ring} ${
-          isExpanded ? 'gap-2.5 px-2.5 py-[7px]' : 'mx-auto h-9 w-9 justify-center p-0'
-        }`}
-        style={{ animationDelay: delay }}
+        aria-current={active ? 'page' : undefined}
+        className={`slant-row group relative animate-in fade-in slide-in-from-left-3 duration-300 ${
+          active ? '' : 'nav-idle'
+        } ${isExpanded ? '' : 'h-9 justify-center'}`}
+        style={
+          {
+            '--slant': acc.solid,
+            '--slant-body': acc.grad,
+            '--halo': acc.halo,
+            animationDelay: delay,
+          } as React.CSSProperties
+        }
       >
-        <span
-          className={`grid shrink-0 place-items-center rounded-[10px] border transition-all duration-200 ${a.tile} ${a.hoverTile} ${
-            isExpanded ? 'h-8 w-8' : 'h-7 w-7'
-          }`}
-        >
-          <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+        <span className="slant-row__ico">
+          <Icon className="h-4 w-4" />
         </span>
-        {isExpanded && (
-          <span className="truncate text-[12px] font-semibold tracking-[0.04em]">{item.title}</span>
+        {isExpanded && <span className="slant-row__body">{item.title}</span>}
+        {active && (
+          <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]" />
         )}
       </Link>
     );
@@ -254,7 +216,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Navigation — fits top to bottom, no scrolling needed */}
-        <nav className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-2 pb-2 pt-3.5 custom-scrollbar" aria-label="Primary menu">
+        <nav className={`flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-2 pb-2 pt-3.5 custom-scrollbar ${isExpanded ? '' : 'is-collapsed'}`} aria-label="Primary menu">
           {sections.map((section) => (
             <div key={section.label}>
               {isExpanded && (
@@ -267,7 +229,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   {section.label}
                 </p>
               )}
-              <div className="space-y-1">{section.items.map((item) => renderItem(item, section.accent))}</div>
+              <div className="space-y-1">{section.items.map((item) => renderItem(item))}</div>
             </div>
           ))}
         </nav>
@@ -279,6 +241,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             title={profileTitle}
             aria-label="Open profile menu"
             aria-expanded={showProfileMenu}
+            data-profile-trigger
             type="button"
             className={`group flex w-full items-center rounded-xl border border-white/10 bg-white/[0.04] transition-all hover:border-[#69DDC9]/45 hover:bg-white/[0.07] hover:shadow-[0_0_0_1.5px_rgba(105,221,201,0.25)] ${
               isExpanded ? 'gap-2.5 p-2 text-left' : 'justify-center p-1.5'
@@ -311,10 +274,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
           </button>
 
+        </div>
+      </aside>
+
+      {/* Profile popup — sibling of the rail so overflow never crops it. */}
           {showProfileMenu && (
             <div
-              className={`absolute bottom-14 z-[70] w-56 rounded-2xl border border-white/12 bg-[#0A1017] p-2 text-white shadow-[0_24px_70px_rgba(0,0,0,0.7)] animate-in fade-in zoom-in-95 duration-150 ${
-                isExpanded ? 'left-2' : 'left-11'
+              data-profile-popup
+              className={`fixed bottom-14 z-[70] rounded-2xl border border-white/12 bg-[#0A1017] p-2 text-white shadow-[0_24px_70px_rgba(0,0,0,0.7)] animate-in fade-in zoom-in-95 duration-150 ${
+                isExpanded ? 'left-1.5 w-[12.25rem]' : 'left-12 w-52'
               }`}
             >
               <div className="mb-1 rounded-xl border border-white/10 bg-white/[0.04] p-2">
@@ -374,8 +342,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </button>
             </div>
           )}
-        </div>
-      </aside>
+
 
       <ConfirmModal
         isOpen={showSignoutConfirm}
