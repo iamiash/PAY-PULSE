@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { ConfirmModal } from '../common/ConfirmModal';
+import { PulseMark } from '../auth/PulseMark';
 
 interface AdminSidebarProps {
   isExpanded: boolean;
@@ -39,12 +40,12 @@ const getInitials = (name?: string, fallback?: string) => {
 };
 
 const navClassName = (isExpanded: boolean, isActive: boolean) =>
-  `group relative flex items-center rounded-xl text-xs font-bold transition-all duration-200 ${
+  `group relative flex items-center rounded-xl text-xs font-semibold transition-all duration-200 ${
     isExpanded ? 'gap-3 px-2.5 py-2' : 'mx-auto h-9 w-9 justify-center px-0 py-0'
   } ${
     isActive
-      ? 'border border-white/60 bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] shadow-[0_2px_12px_rgba(254,203,110,0.33)]'
-      : 'border border-transparent text-[#B8B8AC] hover:border-[#FECB6E]/30 hover:bg-[#2A2D3E] hover:text-white'
+      ? 'border border-white/25 bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_6px_18px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.25)]'
+      : 'border border-transparent text-slate-400 hover:border-white/12 hover:bg-white/[0.05] hover:text-slate-100'
   }`;
 
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggleExpand }) => {
@@ -52,7 +53,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
   const navigate = useNavigate();
   const [showSignoutConfirm, setShowSignoutConfirm] = useState(false);
 
-  const adminName = user?.full_name || 'PayPulse Admin';
+  const adminName = user?.full_name || 'PAY-PULSE Admin';
   const adminId = user?.user_id || user?.email || 'ADM-ROOT';
   const roleLabel = String(user?.role || 'ADMIN').replace('_', ' ');
 
@@ -114,23 +115,24 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
   return (
     <>
       <aside
-        className={`fixed bottom-0 left-0 top-0 z-40 flex flex-col justify-between border-r border-[#FECB6E]/25 bg-[#171B25] shadow-[4px_0_28px_rgba(0,0,0,0.58)] transition-all duration-300 ${
+        className={`fixed bottom-0 left-0 top-0 z-40 flex flex-col justify-between border-r border-white/10 bg-ink-950/95 shadow-[4px_0_28px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-300 ${
           isExpanded ? 'w-52' : 'w-12'
         }`}
-        aria-label="PayPulse admin navigation"
+        aria-label="PAY-PULSE admin navigation"
       >
         <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
-          <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-[#FECB6E]/20 bg-[#171B25] px-2.5">
+          <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b border-white/10 bg-ink-950/95 px-2.5 backdrop-blur-xl">
             <div className="flex min-w-0 items-center gap-2 overflow-hidden">
-              <div className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#FFD89B] to-[#FECB6E] text-xs font-black text-[#1A1D27] shadow-md">
-                A
-              </div>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#60A5FA]/40 bg-gradient-to-br from-[#2563EB]/40 to-[#22D3EE]/20 text-[#7DD3FC] shadow-md">
+                <PulseMark size={15} />
+              </span>
               {isExpanded && (
                 <div className="min-w-0">
-                  <span className="block truncate bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E] bg-clip-text text-xs font-black text-transparent">
-                    PayPulse Admin
+                  <span className="block truncate text-[13px] font-extrabold tracking-tight text-white">
+                    PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+                    <span className="ml-1 text-[10px] font-bold text-slate-500">Admin</span>
                   </span>
-                  <span className="block -mt-0.5 truncate text-[8px] font-black uppercase tracking-[0.18em] text-[#FECB6E]/65">
+                  <span className="block -mt-0.5 truncate text-[8px] font-semibold uppercase tracking-[0.16em] text-slate-500">
                     Control Center
                   </span>
                 </div>
@@ -139,7 +141,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
 
             <button
               onClick={onToggleExpand}
-              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#FECB6E]/20 bg-[#2A2D3E] text-[#FECB6E] transition hover:border-[#FECB6E]/55 hover:shadow-[0_0_16px_rgba(254,203,110,0.35)] active:translate-y-[1px] ${
+              className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-400 transition hover:border-[#22D3EE]/50 hover:text-[#67E8F9] hover:shadow-[0_0_16px_rgba(34,211,238,0.2)] active:translate-y-[1px] ${
                 isExpanded ? '' : 'mx-auto'
               }`}
               title={isExpanded ? 'Collapse menu' : 'Expand menu'}
@@ -151,14 +153,14 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
           </div>
 
           {isExpanded && (
-            <div className="m-2 rounded-2xl border border-[#FECB6E]/15 bg-white/[0.035] p-2 shadow-inner">
+            <div className="m-2 rounded-2xl border border-white/10 bg-white/[0.04] p-2 shadow-inner">
               <div className="flex items-center gap-2">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#FFD89B] to-[#FECB6E] text-[10px] font-black text-[#171E25]">
+                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3B82F6] to-[#0891B2] text-[10px] font-bold text-white">
                   {getInitials(adminName, adminId)}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-[11px] font-black text-white">{adminName}</p>
-                  <p className="truncate text-[9px] font-bold text-[#B8B8AC]">{adminId}</p>
+                  <p className="truncate text-[11px] font-bold text-white">{adminName}</p>
+                  <p className="truncate text-[9px] font-semibold text-[#67E8F9]">{adminId}</p>
                 </div>
               </div>
               <div className="mt-2 flex items-center gap-1.5 rounded-xl border border-emerald-400/15 bg-emerald-400/10 px-2 py-1 text-[9px] font-black uppercase tracking-wider text-emerald-200">
@@ -168,9 +170,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
             </div>
           )}
 
-          <div className="border-b border-[#FECB6E]/10 px-1.5 py-3">
+          <div className="border-b border-white/8 px-1.5 py-3">
             {isExpanded && (
-              <p className="mb-1 px-2 text-[9px] font-extrabold uppercase tracking-widest text-[#FECB6E]/70">
+              <p className="mb-1 px-2 text-[9px] font-bold uppercase tracking-widest text-slate-500">
                 Core Management
               </p>
             )}
@@ -179,7 +181,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
 
           <div className="px-1.5 py-3">
             {isExpanded && (
-              <p className="mb-1 px-2 text-[9px] font-extrabold uppercase tracking-widest text-[#FECB6E]/70">
+              <p className="mb-1 px-2 text-[9px] font-bold uppercase tracking-widest text-slate-500">
                 Security & Compliance
               </p>
             )}
@@ -187,9 +189,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
           </div>
         </div>
 
-        <div className="border-t border-[#FECB6E]/20 bg-[#10131C]/95 p-1.5">
+        <div className="border-t border-white/10 bg-ink-950/95 p-1.5">
           {isExpanded && (
-            <p className="mb-1 px-2 text-[9px] font-extrabold uppercase tracking-widest text-[#FECB6E]/70">
+            <p className="mb-1 px-2 text-[9px] font-bold uppercase tracking-widest text-slate-500">
               Control & System
             </p>
           )}

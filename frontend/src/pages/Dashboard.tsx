@@ -241,23 +241,23 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
   const displayRenewals: Subscription[] = allSubscriptions.slice(0, 5);
 
   return (
-    <div className="space-y-6 text-[#EFE6D6] max-w-7xl mx-auto page-transition">
+    <div className="space-y-6 text-slate-200 max-w-7xl mx-auto page-transition">
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#CBA378]/20 pb-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#EFE6D6]">
+          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-[#DBEAFE] to-[#67E8F9]">
             {getGreeting()}
           </h1>
-          <p className="text-xs text-[#B8B8AC] font-medium mt-0.5">
+          <p className="text-xs text-slate-400 font-medium mt-1">
             Here's your live, dynamic subscription overview.
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="btn-modern-left-3d px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
+          className="ppa-btn ppa-btn--primary px-4 shrink-0 cursor-pointer"
         >
-          <Plus className="w-4 h-4 text-[#38BDF8]" /> Add Subscription
+          <Plus className="w-4 h-4" strokeWidth={2.4} /> Add Subscription
         </button>
       </div>
 
@@ -267,8 +267,8 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           onClick={() => navigate('/subscriptions?status=Active')}
           className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#A78BFA] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
-          <div className="flex items-center justify-between text-[#B8B8AC]">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Active Subscriptions</span>
+          <div className="flex items-center justify-between text-slate-400">
+            <span className="text-[11px] font-semibold uppercase tracking-wider">Active Subscriptions</span>
             <CreditCard className="w-4 h-4 text-[#A78BFA]" />
           </div>
           <div className="text-3xl font-black text-white">
@@ -278,7 +278,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             <span className="text-[#A78BFA] font-semibold">Active queue →</span>
             <button
               onClick={(e) => { e.stopPropagation(); setActiveModal('active'); }}
-              className="text-[#B8B8AC] hover:text-white underline"
+              className="text-slate-400 hover:text-white underline"
             >
               Quick Details
             </button>
@@ -289,8 +289,8 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           onClick={() => navigate('/analytics?period=monthly')}
           className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#38BDF8] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
-          <div className="flex items-center justify-between text-[#B8B8AC]">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Monthly Spending</span>
+          <div className="flex items-center justify-between text-slate-400">
+            <span className="text-[11px] font-semibold uppercase tracking-wider">Monthly Spending</span>
             <TrendingUp className="w-4 h-4 text-[#38BDF8]" />
           </div>
           <div className="text-3xl font-black text-white font-mono">
@@ -300,7 +300,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             <span className="text-[#38BDF8] font-semibold">Monthly analytics →</span>
             <button
               onClick={(e) => { e.stopPropagation(); setActiveModal('monthly'); }}
-              className="text-[#B8B8AC] hover:text-white underline"
+              className="text-slate-400 hover:text-white underline"
             >
               Breakdown
             </button>
@@ -311,8 +311,8 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           onClick={() => navigate('/subscriptions?filter=upcoming')}
           className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#10B981] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
-          <div className="flex items-center justify-between text-[#B8B8AC]">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Upcoming Renewals</span>
+          <div className="flex items-center justify-between text-slate-400">
+            <span className="text-[11px] font-semibold uppercase tracking-wider">Upcoming Renewals</span>
             <Calendar className="w-4 h-4 text-[#10B981]" />
           </div>
           <div className="text-3xl font-black text-white">
@@ -322,7 +322,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             <span className="text-[#10B981] font-semibold">Upcoming queue →</span>
             <button
               onClick={(e) => { e.stopPropagation(); setActiveModal('upcoming'); }}
-              className="text-[#B8B8AC] hover:text-white underline"
+              className="text-slate-400 hover:text-white underline"
             >
               Preview
             </button>
@@ -333,8 +333,8 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           onClick={() => navigate('/analytics?period=yearly')}
           className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#F59E0B] cursor-pointer hover:scale-[1.02] transition-transform duration-200 space-y-1.5 group"
         >
-          <div className="flex items-center justify-between text-[#B8B8AC]">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Yearly Spending</span>
+          <div className="flex items-center justify-between text-slate-400">
+            <span className="text-[11px] font-semibold uppercase tracking-wider">Yearly Spending</span>
             <Sparkles className="w-4 h-4 text-[#F59E0B]" />
           </div>
           <div className="text-3xl font-black text-white font-mono">
@@ -344,7 +344,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             <span className="text-[#F59E0B] font-semibold">Yearly projection →</span>
             <button
               onClick={(e) => { e.stopPropagation(); setActiveModal('yearly'); }}
-              className="text-[#B8B8AC] hover:text-white underline"
+              className="text-slate-400 hover:text-white underline"
             >
               Overview
             </button>
@@ -356,23 +356,23 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
         <div className="lg:col-span-2 glass-card-lighter-zenta p-5 rounded-2xl space-y-4">
-          <div className="flex items-center justify-between border-b border-[#CBA378]/20 pb-3">
+          <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <h3 className="text-base font-extrabold text-white">Subscription Spend Outlook</h3>
-              <p className="text-[10px] text-[#B8B8AC]">
+              <p className="text-[10px] text-slate-400">
                 {graphPeriod === 'Monthly'
                   ? 'Projected charges for the next 6 months, from your real billing dates'
                   : 'Annualized spend by category (active subscriptions)'}
               </p>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#171E25] p-1 rounded-xl border border-[#CBA378]/30">
+            <div className="flex items-center gap-1 bg-ink-950/70 p-1 rounded-xl border border-white/12">
               <button
                 onClick={() => setGraphPeriod('Monthly')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition ${
                   graphPeriod === 'Monthly'
-                    ? 'bg-[#FECB6E] text-[#171E25] shadow-sm'
-                    : 'text-[#B8B8AC] hover:text-white'
+                    ? 'bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_4px_12px_rgba(37,99,235,0.35)]'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Monthly
@@ -381,8 +381,8 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                 onClick={() => setGraphPeriod('Yearly')}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition ${
                   graphPeriod === 'Yearly'
-                    ? 'bg-[#FECB6E] text-[#171E25] shadow-sm'
-                    : 'text-[#B8B8AC] hover:text-white'
+                    ? 'bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_4px_12px_rgba(37,99,235,0.35)]'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Yearly
@@ -391,7 +391,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           </div>
 
           {maxBar <= 0 ? (
-            <div className="h-44 flex items-center justify-center text-xs text-[#B8B8AC]">
+            <div className="h-44 flex items-center justify-center text-xs text-slate-400">
               {graphPeriod === 'Monthly'
                 ? 'No upcoming charges in the next 6 months.'
                 : 'No active subscriptions to summarize yet.'}
@@ -406,14 +406,14 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                     title={`${bar.label}: ${formatCurrency(bar.total)}`}
                     className="flex-1 flex flex-col items-center gap-2 h-full justify-end group"
                   >
-                    <span className="text-[9px] font-bold text-[#B8B8AC] opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="text-[9px] font-semibold text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
                       {formatCurrency(bar.total)}
                     </span>
                     <div
                       style={{ height: `${pct}%` }}
-                      className="w-full max-w-[32px] rounded-t-lg bg-gradient-to-t from-[#C86D39] via-[#CBA378] to-[#FFD89B] group-hover:scale-105 transition-all shadow-[0_0_10px_rgba(254,203,110,0.3)]"
+                      className="w-full max-w-[32px] rounded-t-lg bg-gradient-to-t from-[#1D4ED8] via-[#3B82F6] to-[#22D3EE] group-hover:scale-105 transition-all shadow-[0_0_14px_rgba(37,99,235,0.35)]"
                     />
-                    <span className="text-[10px] font-bold text-[#B8B8AC] truncate max-w-[64px]">{bar.label}</span>
+                    <span className="text-[10px] font-semibold text-slate-400 truncate max-w-[64px]">{bar.label}</span>
                   </div>
                 );
               })}
@@ -428,16 +428,16 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
               <h3 className="text-base font-extrabold text-white">Smart Savings</h3>
             </div>
 
-            <p className="text-xs text-[#B8B8AC]">
+            <p className="text-xs text-slate-400">
               {monthlyWaste > 0 ? 'Potential savings detected' : 'Duplicate scan result'}
             </p>
 
             <div className="text-3xl font-black text-emerald-400 py-1 font-mono">
               {formatCurrency(monthlyWaste)}
-              <span className="text-xs text-[#B8B8AC] font-normal">/month</span>
+              <span className="text-xs text-slate-400 font-normal">/month</span>
             </div>
 
-            <p className="text-[11px] text-[#B8B8AC] leading-relaxed">
+            <p className="text-[11px] text-slate-400 leading-relaxed">
               {monthlyWaste > 0
                 ? `${duplicateGroups.length} duplicate service group${duplicateGroups.length > 1 ? 's' : ''} found. Keeping only the cheapest of each saves this every month.`
                 : 'No duplicate services found — every active subscription is unique. We scan your real data for repeated services.'}
@@ -446,7 +446,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
           <button
             onClick={() => navigate('/analytics')}
-            className="w-full py-2.5 rounded-xl btn-3d-jupiter-sm text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+            className="ppa-btn ppa-btn--primary ppa-btn--block cursor-pointer"
           >
             <span>View Insights</span>
             <ArrowRight className="w-4 h-4" />
@@ -456,11 +456,11 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       </div>
 
       <div className="glass-card-lighter-zenta p-5 rounded-2xl space-y-3">
-        <div className="flex items-center justify-between border-b border-[#CBA378]/20 pb-3">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <h3 className="text-base font-extrabold text-white">Active Subscriptions List</h3>
           <button
             onClick={() => navigate('/subscriptions')}
-            className="text-xs font-bold text-[#FECB6E] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-[#67E8F9] hover:underline flex items-center gap-1"
           >
             Manage All Subscriptions <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -472,7 +472,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           ) : (
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#CBA378]/20 text-[#B8B8AC] uppercase text-[9px] tracking-wider">
+                <tr className="border-b border-white/10 text-slate-400 uppercase text-[9px] tracking-wider">
                   <th className="py-2 px-3">Service</th>
                   <th className="py-2 px-3">Category</th>
                   <th className="py-2 px-3">Amount</th>
@@ -481,15 +481,15 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                   <th className="py-2 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#CBA378]/10 font-medium">
+              <tbody className="divide-y divide-white/8 font-medium">
                 {displayRenewals.map((item: Subscription) => (
                   <tr key={item.id} className="hover:bg-white/5 transition">
                     <td className="py-2.5 px-3 font-bold text-white">{item.name}</td>
-                    <td className="py-2.5 px-3 text-[#B8B8AC]">{item.category}</td>
-                    <td className="py-2.5 px-3 font-bold text-[#FECB6E]">
+                    <td className="py-2.5 px-3 text-slate-400">{item.category}</td>
+                    <td className="py-2.5 px-3 font-bold text-[#67E8F9]">
                       {formatCurrency(item.cost)}
                     </td>
-                    <td className="py-2.5 px-3 text-[#B8B8AC]">{item.next_billing_date}</td>
+                    <td className="py-2.5 px-3 text-slate-400">{item.next_billing_date}</td>
                     <td className="py-2.5 px-3">
                       <span
                         className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${
@@ -503,15 +503,15 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                     <td className="py-2.5 px-3 text-right space-x-2">
                       <button
                         onClick={() => setSelectedSub(item)}
-                        className="px-2.5 py-1 rounded-lg bg-[#171E25] border border-[#CBA378]/30 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/12 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Eye className="w-3 h-3 text-[#FECB6E]" /> View
+                        <Eye className="w-3 h-3 text-[#67E8F9]" /> View
                       </button>
                       <button
                         onClick={() => setEditingSub(item)}
-                        className="px-2.5 py-1 rounded-lg bg-[#171E25] border border-[#CBA378]/30 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/12 hover:bg-white/10 text-xs font-semibold text-white transition inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Edit3 className="w-3 h-3 text-cyan-400" /> Edit
+                        <Edit3 className="w-3 h-3 text-[#67E8F9]" /> Edit
                       </button>
                     </td>
                   </tr>
@@ -523,20 +523,20 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       </div>
 
       <div className="glass-card-lighter-zenta p-5 rounded-2xl space-y-3">
-        <h3 className="text-base font-extrabold text-white border-b border-[#CBA378]/20 pb-2">
+        <h3 className="text-base font-extrabold text-white border-b border-white/10 pb-2">
           Recent Activity
         </h3>
 
         <div className="space-y-2">
           {activities.map((act) => (
-            <div key={act.id} className="flex items-center justify-between p-2.5 rounded-xl bg-[#171E25] border border-white/5 text-xs">
+            <div key={act.id} className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/8 text-xs">
               <div className="flex items-center gap-2.5">
                 {act.tone === 'warning' && <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />}
                 {act.tone === 'info' && <Calendar className="w-4 h-4 text-sky-400 shrink-0" />}
                 {act.tone === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
                 <span className="font-semibold text-white">{act.message}</span>
               </div>
-              <span className="text-[10px] text-[#B8B8AC] font-mono">{act.meta}</span>
+              <span className="text-[10px] text-slate-400 font-mono">{act.meta}</span>
             </div>
           ))}
         </div>
@@ -545,7 +545,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       {activeModal === 'active' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
-            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-[#B8B8AC] hover:text-white">
+            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
@@ -554,7 +554,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             </h3>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[10px] text-[#B8B8AC] font-bold flex items-center gap-1">
+              <span className="text-[10px] text-slate-400 font-semibold flex items-center gap-1">
                 <Filter className="w-3 h-3" /> Category:
               </span>
               {filterCategories.map((cat) => (
@@ -562,7 +562,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
                   key={cat}
                   onClick={() => setActiveFilterCategory(cat)}
                   className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                    activeFilterCategory === cat ? 'bg-[#A78BFA] text-[#171E25]' : 'bg-[#171E25] text-[#B8B8AC]'
+                    activeFilterCategory === cat ? 'bg-[#6366F1] text-white' : 'bg-white/[0.05] text-slate-400'
                   }`}
                 >
                   {cat}
@@ -574,17 +574,17 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
               {allSubscriptions
                 .filter((s) => activeFilterCategory === 'All' || s.category === activeFilterCategory)
                 .map((sub) => (
-                  <div key={sub.id} className="p-2.5 rounded-xl bg-[#171E25] border border-[#CBA378]/20 flex items-center justify-between">
+                  <div key={sub.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold text-white">{sub.name}</p>
-                      <p className="text-[10px] text-[#B8B8AC]">{sub.category} • {sub.billing_cycle}</p>
+                      <p className="text-[10px] text-slate-400">{sub.category} • {sub.billing_cycle}</p>
                     </div>
                     <span className="text-xs font-bold text-[#A78BFA]">{formatCurrency(sub.cost)}</span>
                   </div>
                 ))}
             </div>
 
-            <button onClick={() => setActiveModal(null)} className="w-full py-2 rounded-lg btn-modern-left-3d text-xs font-bold">
+            <button onClick={() => setActiveModal(null)} className="ppa-btn ppa-btn--ghost ppa-btn--block">
               Close Overview
             </button>
           </div>
@@ -594,7 +594,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       {activeModal === 'monthly' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
-            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-[#B8B8AC] hover:text-white">
+            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
@@ -603,28 +603,28 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-              <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#38BDF8]/30">
-                <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Monthly Total</p>
+              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#38BDF8]/30">
+                <p className="text-[9px] text-slate-400 uppercase font-bold">Monthly Total</p>
                 <p className="text-xs font-black text-white font-mono">{formatCurrency(currentMonthSpend)}</p>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#CBA378]/20">
-                <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Yearly Projection</p>
+              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                <p className="text-[9px] text-slate-400 uppercase font-bold">Yearly Projection</p>
                 <p className="text-xs font-black text-white font-mono">{formatCurrency(yearlySpend)}</p>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#10B981]/30">
-                <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Due in 7 Days</p>
+              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#10B981]/30">
+                <p className="text-[9px] text-slate-400 uppercase font-bold">Due in 7 Days</p>
                 <p className="text-xs font-black text-emerald-400 font-mono">{formatCurrency(dueSoonTotal)}</p>
               </div>
-              <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#F59E0B]/30">
-                <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Largest Sub</p>
+              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[#F59E0B]/30">
+                <p className="text-[9px] text-slate-400 uppercase font-bold">Largest Sub</p>
                 <p className="text-xs font-black text-white font-mono truncate" title={largestSub?.name}>
                   {largestSub ? formatCurrency(largestSub.cost) : '—'}
                 </p>
-                <p className="text-[9px] text-[#B8B8AC] truncate">{largestSub?.name ?? 'No active subs'}</p>
+                <p className="text-[9px] text-slate-400 truncate">{largestSub?.name ?? 'No active subs'}</p>
               </div>
             </div>
 
-            <button onClick={() => setActiveModal(null)} className="w-full py-2 rounded-lg btn-modern-left-3d text-xs font-bold">
+            <button onClick={() => setActiveModal(null)} className="ppa-btn ppa-btn--ghost ppa-btn--block">
               Close Breakdown
             </button>
           </div>
@@ -634,7 +634,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       {activeModal === 'upcoming' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
-            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-[#B8B8AC] hover:text-white">
+            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
@@ -644,24 +644,24 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
             <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
               {upcomingQueue.length === 0 ? (
-                <p className="text-xs text-[#B8B8AC] text-center py-6">No scheduled renewals yet.</p>
+                <p className="text-xs text-slate-400 text-center py-6">No scheduled renewals yet.</p>
               ) : (
                 upcomingQueue.map((sub) => (
-                  <div key={sub.id} className="p-3 rounded-xl bg-[#171E25] border border-[#10B981]/30 flex items-center justify-between text-xs">
+                  <div key={sub.id} className="p-3 rounded-xl bg-white/[0.03] border border-[#10B981]/30 flex items-center justify-between text-xs">
                     <div>
                       <p className="font-bold text-white">{sub.name}</p>
-                      <p className="text-[10px] text-[#B8B8AC]">{renewalLabel(String(sub.next_billing_date))}</p>
+                      <p className="text-[10px] text-slate-400">{renewalLabel(String(sub.next_billing_date))}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-bold text-[#10B981] font-mono">{formatCurrency(sub.cost)}</p>
-                      <p className="text-[9px] text-[#FECB6E]">{sub.auto_renewal ? 'Auto-Renew' : 'Manual'}</p>
+                      <p className="text-[9px] text-[#67E8F9]">{sub.auto_renewal ? 'Auto-Renew' : 'Manual'}</p>
                     </div>
                   </div>
                 ))
               )}
             </div>
 
-            <button onClick={() => setActiveModal(null)} className="w-full py-2 rounded-lg btn-modern-left-3d text-xs font-bold">
+            <button onClick={() => setActiveModal(null)} className="ppa-btn ppa-btn--ghost ppa-btn--block">
               Close Preview
             </button>
           </div>
@@ -671,7 +671,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
       {activeModal === 'yearly' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in duration-200">
           <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-lg relative space-y-4">
-            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-[#B8B8AC] hover:text-white">
+            <button onClick={() => setActiveModal(null)} className="absolute top-4 right-4 text-slate-400 hover:text-white">
               <X className="w-5 h-5" />
             </button>
 
@@ -679,12 +679,12 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
               <Calendar className="w-5 h-5" /> Yearly Spending Projections
             </h3>
 
-            <div className="p-3 rounded-xl bg-[#171E25] border border-[#F59E0B]/30 text-center space-y-1">
-              <p className="text-[10px] text-[#B8B8AC] uppercase font-bold">Projected Annual Cost</p>
+            <div className="p-3 rounded-xl bg-white/[0.03] border border-[#F59E0B]/30 text-center space-y-1">
+              <p className="text-[10px] text-slate-400 uppercase font-semibold">Projected Annual Cost</p>
               <p className="text-xl font-black text-white font-mono">{formatCurrency(yearlySpend)}</p>
             </div>
 
-            <button onClick={() => setActiveModal(null)} className="w-full py-2 rounded-lg btn-modern-left-3d text-xs font-bold">
+            <button onClick={() => setActiveModal(null)} className="ppa-btn ppa-btn--ghost ppa-btn--block">
               Close Overview
             </button>
           </div>
