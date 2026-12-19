@@ -94,14 +94,14 @@ export const Renewals: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8 text-[#EFE6D6] page-transition pb-12">
+    <div className="max-w-7xl mx-auto space-y-8 text-[#F1F5F9] page-transition pb-12">
 
       {/* Centered Page Headline */}
       <div className="text-center space-y-1">
-        <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E] tracking-tight drop-shadow-md">
+        <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9] tracking-tight drop-shadow-md">
           Renewal Timeline & Schedule
         </h2>
-        <p className="text-xs font-bold text-[#FECB6E]">Focuses entirely on when money will leave your accounts</p>
+        <p className="text-xs font-bold text-[#69DDC9]">Focuses entirely on when money will leave your accounts</p>
       </div>
 
       {/* Four KPI Summary Cards */}
@@ -115,23 +115,23 @@ export const Renewals: React.FC = () => {
           <p className="text-[10px] text-slate-400 font-semibold">Immediate upcoming deductions</p>
         </div>
 
-        <div className="glass-card-lighter-zenta p-5 rounded-2xl border border-[#CBA378]/30 space-y-1 relative overflow-hidden">
-          <div className="flex justify-between items-center text-[#FECB6E]">
+        <div className="glass-card-lighter-zenta p-5 rounded-2xl border border-[#4FC1B7]/30 space-y-1 relative overflow-hidden">
+          <div className="flex justify-between items-center text-[#69DDC9]">
             <span className="text-[10px] font-black uppercase tracking-wider text-[#B8B8AC]">Monthly Spend</span>
             <DollarSign className="w-4 h-4" />
           </div>
-          <p className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] to-[#FECB6E]">
+          <p className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#8AEADB] to-[#69DDC9]">
             {formatCurrency(dueThisMonthTotal, currency)}
           </p>
           <p className="text-[10px] text-slate-400 font-semibold">Projected recurring billing</p>
         </div>
 
-        <div className="glass-card-lighter-zenta p-5 rounded-2xl border border-cyan-500/30 space-y-1 relative overflow-hidden">
-          <div className="flex justify-between items-center text-cyan-400">
+        <div className="glass-card-lighter-zenta p-5 rounded-2xl border border-teal-500/30 space-y-1 relative overflow-hidden">
+          <div className="flex justify-between items-center text-teal-400">
             <span className="text-[10px] font-black uppercase tracking-wider text-[#B8B8AC]">Next 30 Days</span>
             <CalendarIcon className="w-4 h-4" />
           </div>
-          <p className="text-2xl font-black text-cyan-300">{next30DaysCount} Subscriptions</p>
+          <p className="text-2xl font-black text-teal-300">{next30DaysCount} Subscriptions</p>
           <p className="text-[10px] text-slate-400 font-semibold">Scheduled renewal cycles</p>
         </div>
 
@@ -146,34 +146,34 @@ export const Renewals: React.FC = () => {
       </div>
 
       {/* Calendar Section */}
-      <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 space-y-5">
-        <div className="flex items-center justify-between border-b border-[#CBA378]/20 pb-4">
+      <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-5">
+        <div className="flex items-center justify-between border-b border-[#4FC1B7]/20 pb-4">
           <div className="flex items-center gap-2">
-            <CalendarIcon className="w-5 h-5 text-[#FECB6E]" />
+            <CalendarIcon className="w-5 h-5 text-[#69DDC9]" />
             <h3 className="text-lg font-black text-white">{MONTH_LABEL(year, month)} Renewal Calendar</h3>
           </div>
           <div className="flex items-center gap-1.5">
-            <button onClick={() => shiftMonth(-1)} className="p-1.5 rounded-lg bg-[#141620] border border-[#CBA378]/30 text-slate-300 hover:text-[#FECB6E] hover:border-[#FECB6E]/50 transition" title="Previous month">
+            <button onClick={() => shiftMonth(-1)} className="p-1.5 rounded-lg bg-[#141620] border border-[#4FC1B7]/30 text-slate-300 hover:text-[#69DDC9] hover:border-[#69DDC9]/50 transition" title="Previous month">
               <ChevronLeft className="w-4 h-4" />
             </button>
             {!isCurrentMonth && (
-              <button onClick={() => { setYear(today.getFullYear()); setMonth(today.getMonth()); }} className="px-2.5 py-1.5 rounded-lg bg-[#141620] border border-[#CBA378]/30 text-[10px] font-bold text-slate-300 hover:text-[#FECB6E] transition">
+              <button onClick={() => { setYear(today.getFullYear()); setMonth(today.getMonth()); }} className="px-2.5 py-1.5 rounded-lg bg-[#141620] border border-[#4FC1B7]/30 text-[10px] font-bold text-slate-300 hover:text-[#69DDC9] transition">
                 Today
               </button>
             )}
-            <button onClick={() => shiftMonth(1)} className="p-1.5 rounded-lg bg-[#141620] border border-[#CBA378]/30 text-slate-300 hover:text-[#FECB6E] hover:border-[#FECB6E]/50 transition" title="Next month">
+            <button onClick={() => shiftMonth(1)} className="p-1.5 rounded-lg bg-[#141620] border border-[#4FC1B7]/30 text-slate-300 hover:text-[#69DDC9] hover:border-[#69DDC9]/50 transition" title="Next month">
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
         <div className="flex items-center gap-3 text-xs font-bold text-[#B8B8AC]">
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#FECB6E]"></span> Renewal Date</span>
+          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#69DDC9]"></span> Renewal Date</span>
           {loading && <span className="text-[10px] text-[#B8B8AC]">Loading…</span>}
         </div>
 
         {/* Calendar Grid Header */}
-        <div className="grid grid-cols-7 text-center font-black text-xs text-[#FECB6E] pb-2 border-b border-[#CBA378]/10">
+        <div className="grid grid-cols-7 text-center font-black text-xs text-[#69DDC9] pb-2 border-b border-[#4FC1B7]/10">
           <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
         </div>
 
@@ -192,17 +192,17 @@ export const Renewals: React.FC = () => {
                 onClick={() => handleDateClick(day)}
                 className={`h-16 rounded-2xl p-2 flex flex-col justify-between border transition cursor-pointer relative group ${
                   hasRenewal
-                    ? 'bg-gradient-to-b from-[#2A2D3E] to-[#1E2230] border-[#FECB6E]/60 shadow-[0_0_15px_rgba(254,203,110,0.2)] hover:scale-105'
-                    : 'bg-[#171E25]/60 border-[#CBA378]/10 hover:border-[#CBA378]/30'
-                } ${isToday ? 'ring-1 ring-sky-400/60' : ''}`}
+                    ? 'bg-gradient-to-b from-[#1E293B] to-[#1E2230] border-[#69DDC9]/60 shadow-[0_0_15px_rgba(105,221,201,0.2)] hover:scale-105'
+                    : 'bg-[#171E25]/60 border-[#4FC1B7]/10 hover:border-[#4FC1B7]/30'
+                } ${isToday ? 'ring-1 ring-teal-400/60' : ''}`}
               >
-                <span className={`text-xs font-bold ${hasRenewal ? 'text-[#FECB6E]' : isToday ? 'text-sky-300' : 'text-[#B8B8AC]'}`}>{day}</span>
+                <span className={`text-xs font-bold ${hasRenewal ? 'text-[#69DDC9]' : isToday ? 'text-teal-300' : 'text-[#B8B8AC]'}`}>{day}</span>
                 {hasRenewal && (
                   <div className="flex flex-wrap gap-0.5">
                     {daySubs.slice(0, 3).map((s) => (
-                      <span key={s.id} className="w-1.5 h-1.5 rounded-full bg-[#FECB6E]" title={s.name} />
+                      <span key={s.id} className="w-1.5 h-1.5 rounded-full bg-[#69DDC9]" title={s.name} />
                     ))}
-                    {daySubs.length > 3 && <span className="text-[8px] text-[#FECB6E] font-bold">+{daySubs.length - 3}</span>}
+                    {daySubs.length > 3 && <span className="text-[8px] text-[#69DDC9] font-bold">+{daySubs.length - 3}</span>}
                   </div>
                 )}
               </div>
@@ -213,8 +213,8 @@ export const Renewals: React.FC = () => {
 
       {/* Day Detail Drawer */}
       {selectedDaySubs && (
-        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#FECB6E]/40 space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <div className="flex items-center justify-between border-b border-[#CBA378]/20 pb-3">
+        <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#69DDC9]/40 space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="flex items-center justify-between border-b border-[#4FC1B7]/20 pb-3">
             <h4 className="text-base font-black text-white">{selectedDaySubs.dateStr} — Renewals</h4>
             <button onClick={() => setSelectedDaySubs(null)} className="p-1.5 rounded-xl bg-[#141620] text-slate-400 hover:text-white transition">
               <X className="w-4 h-4" />
@@ -228,19 +228,19 @@ export const Renewals: React.FC = () => {
                 <button
                   key={sub.id}
                   onClick={() => setSelectedSubForModal(sub)}
-                  className="text-left p-4 rounded-2xl bg-[#141620] border border-[#CBA378]/20 hover:border-[#FECB6E]/60 transition space-y-2"
+                  className="text-left p-4 rounded-2xl bg-[#141620] border border-[#4FC1B7]/20 hover:border-[#69DDC9]/60 transition space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-bold text-white truncate">{sub.name}</p>
                     <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase ${
                       String(sub.status) === 'Active' ? 'bg-emerald-500/15 text-emerald-400'
-                      : String(sub.status) === 'Trial' ? 'bg-sky-500/15 text-sky-400'
+                      : String(sub.status) === 'Trial' ? 'bg-teal-500/15 text-teal-400'
                       : 'bg-slate-500/15 text-slate-400'
                     }`}>{sub.status}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-400">{sub.plan_type} · {sub.billing_cycle}</span>
-                    <span className="font-black text-[#FECB6E]">{formatCurrency(Number(sub.cost) || 0, String(sub.currency || currency))}</span>
+                    <span className="font-black text-[#69DDC9]">{formatCurrency(Number(sub.cost) || 0, String(sub.currency || currency))}</span>
                   </div>
                   <div className="flex items-center justify-between text-[10px] text-[#B8B8AC]">
                     <span>{getPaymentBadge(sub)}</span>
@@ -253,7 +253,7 @@ export const Renewals: React.FC = () => {
             </div>
           )}
           <p className="text-[10px] text-[#B8B8AC] flex items-center gap-1.5 pt-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#FECB6E]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#69DDC9]" />
             Reminder emails are sent per your reminder settings ({formatDate(selectedDaySubs?.items[0]?.next_billing_date)} shown per subscription).
           </p>
         </div>

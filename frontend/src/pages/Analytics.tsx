@@ -99,26 +99,26 @@ export const Analytics: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8 text-[#EFE6D6] page-transition pb-12">
+    <div className="max-w-7xl mx-auto space-y-8 text-[#F1F5F9] page-transition pb-12">
       
       {/* Header & Period Filter Controls */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-[#CBA378]/20 pb-4">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-[#4FC1B7]/20 pb-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9] tracking-tight">
             Financial Analytics & Smart Insights
           </h2>
           <p className="text-xs font-bold text-[#B8B8AC] mt-0.5">Real-time expenditure distributions and dynamic savings intelligence</p>
         </div>
 
         {/* Top Filter: Period Selection */}
-        <div className="flex flex-wrap items-center gap-2 bg-[#171E25] p-1.5 rounded-2xl border border-[#CBA378]/30">
+        <div className="flex flex-wrap items-center gap-2 bg-[#171E25] p-1.5 rounded-2xl border border-[#4FC1B7]/30">
           {(['This Month', 'Last 3 Months', 'This Year', 'Custom'] as const).map((p) => (
             <button
               key={p}
               onClick={() => setPeriod(p)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                 period === p
-                  ? 'bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] shadow-md scale-105'
+                  ? 'bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] shadow-md scale-105'
                   : 'text-[#B8B8AC] hover:text-white'
               }`}
             >
@@ -130,14 +130,14 @@ export const Analytics: React.FC = () => {
 
       {/* Custom Date Inputs if Custom Selected */}
       {period === 'Custom' && (
-        <div className="flex flex-wrap items-center gap-4 bg-[#171E25] p-4 rounded-2xl border border-[#FECB6E]/40 animate-in fade-in duration-300">
+        <div className="flex flex-wrap items-center gap-4 bg-[#171E25] p-4 rounded-2xl border border-[#69DDC9]/40 animate-in fade-in duration-300">
           <div>
             <label className="text-[10px] font-bold text-[#B8B8AC] uppercase block mb-1">Start Date</label>
             <input
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="bg-[#10141D] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white"
+              className="bg-[#10141D] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white"
             />
           </div>
           <div>
@@ -146,7 +146,7 @@ export const Analytics: React.FC = () => {
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="bg-[#10141D] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white"
+              className="bg-[#10141D] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white"
             />
           </div>
         </div>
@@ -156,10 +156,10 @@ export const Analytics: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         
         {/* Card 1: Total Spending */}
-        <div className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#FECB6E] space-y-1 hover:scale-[1.02] transition-transform">
+        <div className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#69DDC9] space-y-1 hover:scale-[1.02] transition-transform">
           <div className="flex items-center justify-between text-[#B8B8AC]">
             <span className="text-[10px] font-bold uppercase tracking-wider">Total Spending</span>
-            <DollarSign className="w-4 h-4 text-[#FECB6E]" />
+            <DollarSign className="w-4 h-4 text-[#69DDC9]" />
           </div>
           <div className="text-xl font-black text-white">
             ৳{metrics.total_spending.toLocaleString()}
@@ -168,12 +168,12 @@ export const Analytics: React.FC = () => {
         </div>
 
         {/* Card 2: Average Monthly Spending */}
-        <div className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#38BDF8] space-y-1 hover:scale-[1.02] transition-transform">
+        <div className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#5FD1C1] space-y-1 hover:scale-[1.02] transition-transform">
           <div className="flex items-center justify-between text-[#B8B8AC]">
             <span className="text-[10px] font-bold uppercase tracking-wider">Avg Monthly</span>
-            <Activity className="w-4 h-4 text-[#38BDF8]" />
+            <Activity className="w-4 h-4 text-[#5FD1C1]" />
           </div>
-          <div className="text-xl font-black text-cyan-300">
+          <div className="text-xl font-black text-teal-300">
             ৳{metrics.average_monthly_spending.toLocaleString()}
           </div>
           <p className="text-[9px] text-[#B8B8AC] font-medium">Recurring monthly mean</p>
@@ -223,22 +223,22 @@ export const Analytics: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Chart 1: Spending Over Time */}
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#CBA378]/20 pb-3">
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#4FC1B7]/20 pb-3">
             <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#FECB6E]" /> Spending Over Time
+              <TrendingUp className="w-4 h-4 text-[#69DDC9]" /> Spending Over Time
             </h3>
             <span className="text-[10px] font-bold text-[#B8B8AC]">Monthly Trend</span>
           </div>
 
-          <div className="h-52 flex items-end justify-between gap-2 pt-6 px-2 bg-[#171E25]/60 rounded-2xl border border-[#CBA378]/10">
+          <div className="h-52 flex items-end justify-between gap-2 pt-6 px-2 bg-[#171E25]/60 rounded-2xl border border-[#4FC1B7]/10">
             {charts.spending_over_time.map((pt, idx) => (
               <div key={idx} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
-                <span className="text-[9px] font-bold text-[#FECB6E] opacity-0 group-hover:opacity-100 transition duration-200">
+                <span className="text-[9px] font-bold text-[#69DDC9] opacity-0 group-hover:opacity-100 transition duration-200">
                   ৳{pt.amount}
                 </span>
                 <div 
-                  className="w-full max-w-[28px] rounded-t-lg bg-gradient-to-t from-[#C86D39] via-[#CBA378] to-[#FFD89B] shadow-[0_0_12px_rgba(254,203,110,0.3)] group-hover:brightness-125 transition-all duration-300"
+                  className="w-full max-w-[28px] rounded-t-lg bg-gradient-to-t from-[#0D8F81] via-[#4FC1B7] to-[#8AEADB] shadow-[0_0_12px_rgba(105,221,201,0.3)] group-hover:brightness-125 transition-all duration-300"
                   style={{ height: `${(pt.amount / (Math.max(...charts.spending_over_time.map(p => p.amount)) || 1)) * 100}%` }}
                 />
                 <span className="text-[10px] font-semibold text-[#B8B8AC]">{pt.month}</span>
@@ -248,10 +248,10 @@ export const Analytics: React.FC = () => {
         </div>
 
         {/* Chart 2: Spending by Category */}
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4">
-          <div className="border-b border-[#CBA378]/20 pb-3">
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4">
+          <div className="border-b border-[#4FC1B7]/20 pb-3">
             <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-              <PieChart className="w-4 h-4 text-[#38BDF8]" /> Spending by Category
+              <PieChart className="w-4 h-4 text-[#5FD1C1]" /> Spending by Category
             </h3>
           </div>
 
@@ -260,11 +260,11 @@ export const Analytics: React.FC = () => {
               <div key={cat.category} className="space-y-1">
                 <div className="flex justify-between text-xs font-bold">
                   <span className="text-white">{cat.category}</span>
-                  <span className="text-[#FECB6E]">৳{cat.amount.toLocaleString()} ({cat.percentage}%)</span>
+                  <span className="text-[#69DDC9]">৳{cat.amount.toLocaleString()} ({cat.percentage}%)</span>
                 </div>
-                <div className="w-full bg-[#171E25] rounded-full h-2 overflow-hidden border border-[#CBA378]/20">
+                <div className="w-full bg-[#171E25] rounded-full h-2 overflow-hidden border border-[#4FC1B7]/20">
                   <div 
-                    className="bg-gradient-to-r from-[#38BDF8] via-[#A78BFA] to-[#FECB6E] h-full rounded-full transition-all duration-500"
+                    className="bg-gradient-to-r from-[#5FD1C1] via-[#A78BFA] to-[#69DDC9] h-full rounded-full transition-all duration-500"
                     style={{ width: `${cat.percentage}%` }}
                   />
                 </div>
@@ -274,8 +274,8 @@ export const Analytics: React.FC = () => {
         </div>
 
         {/* Chart 3: Billing Cycle Distribution */}
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4">
-          <div className="border-b border-[#CBA378]/20 pb-3">
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4">
+          <div className="border-b border-[#4FC1B7]/20 pb-3">
             <h3 className="text-base font-extrabold text-white flex items-center gap-2">
               <Calendar className="w-4 h-4 text-[#10B981]" /> Billing Cycle Distribution
             </h3>
@@ -293,8 +293,8 @@ export const Analytics: React.FC = () => {
         </div>
 
         {/* Chart 4: Payment Source Distribution */}
-        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 space-y-4">
-          <div className="border-b border-[#CBA378]/20 pb-3">
+        <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 space-y-4">
+          <div className="border-b border-[#4FC1B7]/20 pb-3">
             <h3 className="text-base font-extrabold text-white flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-[#A78BFA]" /> Payment Source Distribution
             </h3>
@@ -314,9 +314,9 @@ export const Analytics: React.FC = () => {
       </div>
 
       {/* SMART SAVINGS SECTION */}
-      <div id="smart-savings" className="glass-card-lighter-zenta p-6 rounded-3xl border-2 border-[#FECB6E]/40 space-y-5 bg-gradient-to-r from-[#2A2D3E] via-[#222533] to-[#1A1D27]">
-        <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-3">
-          <Sparkles className="w-5 h-5 text-[#FECB6E] animate-pulse" />
+      <div id="smart-savings" className="glass-card-lighter-zenta p-6 rounded-3xl border-2 border-[#69DDC9]/40 space-y-5 bg-gradient-to-r from-[#1E293B] via-[#222533] to-[#1A1D27]">
+        <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-3">
+          <Sparkles className="w-5 h-5 text-[#69DDC9] animate-pulse" />
           <h3 className="text-lg font-black text-white">Smart Savings Intelligence</h3>
         </div>
 
@@ -363,13 +363,13 @@ export const Analytics: React.FC = () => {
           </div>
 
           {/* Section 4: Upcoming Spending */}
-          <div className="p-4 rounded-2xl bg-[#171E25] border border-[#38BDF8]/30 space-y-2 shadow-md">
-            <div className="flex items-center gap-2 text-[#38BDF8] font-bold">
+          <div className="p-4 rounded-2xl bg-[#171E25] border border-[#5FD1C1]/30 space-y-2 shadow-md">
+            <div className="flex items-center gap-2 text-[#5FD1C1] font-bold">
               <Calendar className="w-4 h-4" />
               <span>Upcoming Spending</span>
             </div>
             <p className="text-[11px] text-[#B8B8AC]">Expected next 30 days:</p>
-            <p className="text-2xl font-black text-cyan-300">
+            <p className="text-2xl font-black text-teal-300">
               ৳{smartSavings.upcoming_spending_30_days.toLocaleString()}
             </p>
           </div>

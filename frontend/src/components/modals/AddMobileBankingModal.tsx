@@ -49,10 +49,10 @@ export const AddMobileBankingModal: React.FC<{ isOpen: boolean; onClose: () => v
   return (
     <>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 overflow-y-auto">
-        <div className="glass-card-lighter-zenta border border-[#FECB6E]/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98">
+        <div className="glass-card-lighter-zenta border border-[#69DDC9]/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98">
           <button 
             onClick={onClose} 
-            className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition border border-[#CBA378]/20"
+            className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition border border-[#4FC1B7]/20"
           >
             <X className="w-4 h-4"/>
           </button>
@@ -80,7 +80,7 @@ export const AddMobileBankingModal: React.FC<{ isOpen: boolean; onClose: () => v
               <select 
                 value={provider} 
                 onChange={(e) => setProvider(e.target.value)} 
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-[#FECB6E]"
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-[#69DDC9]"
               >
                 <option value="bkash">bKash</option>
                 <option value="nagad">Nagad</option>
@@ -96,7 +96,7 @@ export const AddMobileBankingModal: React.FC<{ isOpen: boolean; onClose: () => v
                 placeholder="+8801700000000" 
                 value={mobileNumber} 
                 onChange={(e) => setMobileNumber(e.target.value)} 
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
               />
             </div>
 

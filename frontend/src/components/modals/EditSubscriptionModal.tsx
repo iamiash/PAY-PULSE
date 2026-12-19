@@ -158,13 +158,13 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
   return (
     <>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 overflow-y-auto">
-        <div className="glass-card-lighter-zenta border border-[#CBA378]/40 rounded-3xl p-6 w-full max-w-lg shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98">
+        <div className="glass-card-lighter-zenta border border-[#4FC1B7]/40 rounded-3xl p-6 w-full max-w-lg shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98">
           <button onClick={onClose} className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition">
             <X className="w-4 h-4"/>
           </button>
 
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2.5 rounded-2xl bg-[#FECB6E]/20 text-[#FECB6E] border border-[#FECB6E]/40 shrink-0">
+            <div className="p-2.5 rounded-2xl bg-[#69DDC9]/20 text-[#69DDC9] border border-[#69DDC9]/40 shrink-0">
               <Edit3 className="w-5 h-5" />
             </div>
             <div>
@@ -188,7 +188,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                   type="text" 
                   value={name} 
                   onChange={(e) => setName(e.target.value)} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
                 />
               </div>
 
@@ -197,7 +197,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 >
                   {category && !categoryOptions.some((c) => c.name === category) && <option value={category}>{category}</option>}
                   {categoryOptions.length === 0 && !category && <option value="">Loading…</option>}
@@ -216,7 +216,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                   step="0.01" 
                   value={cost} 
                   onChange={(e) => setCost(parseFloat(e.target.value) || 0)} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-[#FECB6E]" 
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs font-mono text-white focus:outline-none focus:border-[#69DDC9]" 
                 />
               </div>
 
@@ -225,7 +225,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                 <select 
                   value={currency} 
                   onChange={(e) => setCurrency(e.target.value)} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 >
                   {currencyOptions.length === 0 && <option value={currency}>{currency}</option>}
                   {currency && !currencyOptions.some((c) => c.code === currency) && currencyOptions.length > 0 && <option value={currency}>{currency}</option>}
@@ -240,7 +240,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                 <select 
                   value={billingCycle} 
                   onChange={(e) => setBillingCycle(e.target.value)} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-2 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 >
                   {BILLING_CYCLE_OPTIONS.map((o) => (
                     <option key={o.value} value={o.value}>{o.label}</option>
@@ -256,7 +256,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                   type="date" 
                   value={purchasedDate} 
                   onChange={(e) => setPurchasedDate(e.target.value)} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
                 />
               </div>
 
@@ -266,7 +266,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                   type="date" 
                   value={nextBillingDate} 
                   onChange={(e) => setNextBillingDate(e.target.value)} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]" 
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]" 
                 />
               </div>
             </div>
@@ -282,7 +282,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                     setBankId(null);
                     setMobileId(null);
                   }} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 >
                   <option value="card">Credit / Debit Card</option>
                   <option value="bank">Bank Account</option>
@@ -296,7 +296,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                   <select 
                     value={cardId || ''} 
                     onChange={(e) => setCardId(e.target.value ? Number(e.target.value) : null)} 
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   >
                     <option value="">Select Card...</option>
                     {cards.map(c => (
@@ -309,7 +309,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                   <select 
                     value={bankId || ''} 
                     onChange={(e) => setBankId(e.target.value ? Number(e.target.value) : null)} 
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   >
                     <option value="">Select Bank...</option>
                     {banks.map(b => (
@@ -322,7 +322,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                   <select 
                     value={mobileId || ''} 
                     onChange={(e) => setMobileId(e.target.value ? Number(e.target.value) : null)} 
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   >
                     <option value="">Select Mobile Wallet...</option>
                     {mobiles.map(m => (
@@ -339,7 +339,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
               />
             </div>
 
@@ -349,7 +349,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                 <select 
                   value={status} 
                   onChange={(e) => setStatus(e.target.value)} 
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-[#69DDC9]"
                 >
                   <option value="Active">Active</option>
                   <option value="Expired">Expired</option>
@@ -365,7 +365,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
                     type="checkbox" 
                     checked={autoRenewal} 
                     onChange={(e) => setAutoRenewal(e.target.checked)} 
-                    className="rounded border-[#CBA378] text-[#FECB6E] focus:ring-0" 
+                    className="rounded border-[#4FC1B7] text-[#69DDC9] focus:ring-0" 
                   />
                   <span>Auto Renewal</span>
                 </label>
@@ -374,7 +374,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
 
             <button 
               type="submit" 
-              className="w-full mt-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] font-black text-xs flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              className="w-full mt-4 py-2.5 rounded-xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] font-black text-xs flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" /> Save Changes
             </button>

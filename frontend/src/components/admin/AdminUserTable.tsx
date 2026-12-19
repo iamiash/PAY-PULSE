@@ -28,15 +28,15 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
     if (st === 'ACTIVE') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
     if (st === 'SUSPENDED') return 'bg-amber-500/10 text-amber-400 border-amber-500/30';
     if (st === 'BANNED') return 'bg-rose-500/10 text-rose-400 border-rose-500/30';
-    return 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30';
+    return 'bg-teal-500/10 text-teal-400 border-teal-500/30';
   };
 
   return (
-    <div className="glass-card-lighter-zenta rounded-3xl border border-[#CBA378]/30 overflow-hidden shadow-xl">
+    <div className="glass-card-lighter-zenta rounded-3xl border border-[#4FC1B7]/30 overflow-hidden shadow-xl">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#CBA378]/20 bg-[#141620]/80 text-[10px] font-black text-[#FECB6E] uppercase tracking-wider">
+            <tr className="border-b border-[#4FC1B7]/20 bg-[#141620]/80 text-[10px] font-black text-[#69DDC9] uppercase tracking-wider">
               <th className="py-3.5 px-4">User ID</th>
               <th className="py-3.5 px-4">Name</th>
               <th className="py-3.5 px-4">Email</th>
@@ -50,10 +50,10 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
               <th className="py-3.5 px-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#CBA378]/10 text-xs font-semibold text-slate-200">
+          <tbody className="divide-y divide-[#4FC1B7]/10 text-xs font-semibold text-slate-200">
             {loading ? (
               <tr>
-                <td colSpan={11} className="py-8 text-center text-[#FECB6E] font-bold">
+                <td colSpan={11} className="py-8 text-center text-[#69DDC9] font-bold">
                   Loading User Directory...
                 </td>
               </tr>
@@ -65,8 +65,8 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
               </tr>
             ) : (
               users.map((u) => (
-                <tr key={u.id} className="hover:bg-[#2A2D3E]/50 transition group">
-                  <td className="py-3 px-4 font-mono font-bold text-[#FECB6E] whitespace-nowrap">
+                <tr key={u.id} className="hover:bg-[#1E293B]/50 transition group">
+                  <td className="py-3 px-4 font-mono font-bold text-[#69DDC9] whitespace-nowrap">
                     {u.user_id}
                   </td>
                   <td className="py-3 px-4 font-extrabold text-white whitespace-nowrap">
@@ -110,14 +110,14 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
                     <div className="flex items-center justify-end gap-1">
                       <button
                         onClick={() => onSelectUserAction(u.id, 'overview')}
-                        className="p-1.5 rounded-lg bg-[#141620] text-[#FECB6E] hover:bg-[#FECB6E] hover:text-[#171E25] transition"
+                        className="p-1.5 rounded-lg bg-[#141620] text-[#69DDC9] hover:bg-[#69DDC9] hover:text-[#171E25] transition"
                         title="View Details"
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => setActiveMenuUserId(activeMenuUserId === u.id ? null : u.id)}
-                        className="p-1.5 rounded-lg bg-[#141620] text-slate-300 hover:text-white hover:bg-[#2A2D3E] transition"
+                        className="p-1.5 rounded-lg bg-[#141620] text-slate-300 hover:text-white hover:bg-[#1E293B] transition"
                       >
                         <MoreVertical className="w-3.5 h-3.5" />
                       </button>
@@ -125,40 +125,40 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
 
                     {/* 57. ADMIN USER ACTION DROPDOWN MENU */}
                     {activeMenuUserId === u.id && (
-                      <div className="absolute right-4 top-10 z-50 w-48 bg-[#1A1D27] border border-[#FECB6E]/30 rounded-2xl shadow-2xl p-1.5 space-y-0.5 text-left text-xs font-bold animate-in fade-in zoom-in-95">
+                      <div className="absolute right-4 top-10 z-50 w-48 bg-[#1A1D27] border border-[#69DDC9]/30 rounded-2xl shadow-2xl p-1.5 space-y-0.5 text-left text-xs font-bold animate-in fade-in zoom-in-95">
                         <button
                           onClick={() => { onSelectUserAction(u.id, 'overview'); setActiveMenuUserId(null); }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#2A2D3E] hover:text-[#FECB6E]"
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#1E293B] hover:text-[#69DDC9]"
                         >
-                          <Eye className="w-3.5 h-3.5 text-[#FECB6E]" /> View account
+                          <Eye className="w-3.5 h-3.5 text-[#69DDC9]" /> View account
                         </button>
                         <button
                           onClick={() => { onSelectUserAction(u.id, 'subscriptions'); setActiveMenuUserId(null); }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#2A2D3E] hover:text-emerald-400"
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#1E293B] hover:text-emerald-400"
                         >
                           <CreditCard className="w-3.5 h-3.5 text-emerald-400" /> View subscriptions
                         </button>
                         <button
                           onClick={() => { onSelectUserAction(u.id, 'wallet'); setActiveMenuUserId(null); }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#2A2D3E] hover:text-cyan-400"
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#1E293B] hover:text-teal-400"
                         >
-                          <Wallet className="w-3.5 h-3.5 text-cyan-400" /> View wallet
+                          <Wallet className="w-3.5 h-3.5 text-teal-400" /> View wallet
                         </button>
                         <button
                           onClick={() => { onSelectUserAction(u.id, 'activity'); setActiveMenuUserId(null); }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#2A2D3E] hover:text-indigo-400"
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#1E293B] hover:text-teal-400"
                         >
-                          <Activity className="w-3.5 h-3.5 text-indigo-400" /> View activity
+                          <Activity className="w-3.5 h-3.5 text-teal-400" /> View activity
                         </button>
                         <button
                           onClick={() => { onSelectUserAction(u.id, 'security'); setActiveMenuUserId(null); }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#2A2D3E] hover:text-amber-400"
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#1E293B] hover:text-amber-400"
                         >
                           <ShieldAlert className="w-3.5 h-3.5 text-amber-400" /> View security events
                         </button>
                         <button
                           onClick={() => { onSelectUserAction(u.id, 'audit'); setActiveMenuUserId(null); }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#2A2D3E] hover:text-purple-400"
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-slate-200 hover:bg-[#1E293B] hover:text-purple-400"
                         >
                           <FileText className="w-3.5 h-3.5 text-purple-400" /> View audit
                         </button>
@@ -199,7 +199,7 @@ export const AdminUserTable: React.FC<AdminUserTableProps> = ({
 
                         <button
                           onClick={() => { onStatusChange(u.id, 'FORCE_LOGOUT'); setActiveMenuUserId(null); }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-sky-400 hover:bg-sky-950/40"
+                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-teal-400 hover:bg-teal-950/40"
                         >
                           <LogOut className="w-3.5 h-3.5" /> Force logout
                         </button>

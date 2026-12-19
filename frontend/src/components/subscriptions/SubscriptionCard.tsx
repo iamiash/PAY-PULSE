@@ -43,7 +43,7 @@ export const SubscriptionCard: React.FC<Props> = ({ subscription, onClick, onEdi
   return (
     <div
       onClick={onClick}
-      className="glass-card-lighter-zenta p-4 rounded-2xl cursor-pointer transition-all duration-200 flex flex-col justify-between border border-[#CBA378]/30 hover:border-[#FECB6E] hover:shadow-[0_0_20px_rgba(254,203,110,0.3)] hover:-translate-y-1 group relative overflow-hidden space-y-3"
+      className="glass-card-lighter-zenta p-4 rounded-2xl cursor-pointer transition-all duration-200 flex flex-col justify-between border border-[#4FC1B7]/30 hover:border-[#69DDC9] hover:shadow-[0_0_20px_rgba(105,221,201,0.3)] hover:-translate-y-1 group relative overflow-hidden space-y-3"
     >
       <div>
         <div className="flex justify-between items-start mb-2">
@@ -52,26 +52,26 @@ export const SubscriptionCard: React.FC<Props> = ({ subscription, onClick, onEdi
               <img
                 src={subscription.logo_url}
                 alt={subscription.name}
-                className="w-8 h-8 rounded-xl object-contain bg-[#171E25] p-1 border border-[#CBA378]/30 shrink-0"
+                className="w-8 h-8 rounded-xl object-contain bg-[#171E25] p-1 border border-[#4FC1B7]/30 shrink-0"
               />
             ) : (
-              <div className="w-8 h-8 rounded-xl bg-[#171E25] border border-[#CBA378]/30 flex items-center justify-center shrink-0">
-                <Layers className="w-4 h-4 text-[#FECB6E]" />
+              <div className="w-8 h-8 rounded-xl bg-[#171E25] border border-[#4FC1B7]/30 flex items-center justify-center shrink-0">
+                <Layers className="w-4 h-4 text-[#69DDC9]" />
               </div>
             )}
             <div>
               <div className="flex items-center gap-1.5 mb-0.5">
-                <h3 className="text-sm font-black text-white group-hover:text-[#FECB6E] transition">{subscription.name}</h3>
+                <h3 className="text-sm font-black text-white group-hover:text-[#69DDC9] transition">{subscription.name}</h3>
                 {getStatusBadge(subscription.status)}
               </div>
-              <p className="text-[11px] text-[#FECB6E] font-bold">{subscription.plan_type || 'Standard'}</p>
+              <p className="text-[11px] text-[#69DDC9] font-bold">{subscription.plan_type || 'Standard'}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={onClick}
-              className="p-1 rounded-lg bg-[#171E25] text-[#B8B8AC] hover:text-[#38BDF8] border border-[#CBA378]/20 transition"
+              className="p-1 rounded-lg bg-[#171E25] text-[#B8B8AC] hover:text-[#5FD1C1] border border-[#4FC1B7]/20 transition"
               title="View Details"
             >
               <Eye className="w-3.5 h-3.5" />
@@ -79,7 +79,7 @@ export const SubscriptionCard: React.FC<Props> = ({ subscription, onClick, onEdi
             {onEdit && (
               <button
                 onClick={() => onEdit(subscription)}
-                className="p-1 rounded-lg bg-[#171E25] text-[#B8B8AC] hover:text-[#FECB6E] border border-[#CBA378]/20 transition"
+                className="p-1 rounded-lg bg-[#171E25] text-[#B8B8AC] hover:text-[#69DDC9] border border-[#4FC1B7]/20 transition"
                 title="Edit Subscription"
               >
                 <Edit3 className="w-3.5 h-3.5" />
@@ -97,9 +97,9 @@ export const SubscriptionCard: React.FC<Props> = ({ subscription, onClick, onEdi
           </div>
         </div>
 
-        <div className="space-y-1 bg-[#171E25] p-2.5 rounded-xl border border-[#CBA378]/20 text-xs">
+        <div className="space-y-1 bg-[#171E25] p-2.5 rounded-xl border border-[#4FC1B7]/20 text-xs">
           <p className="text-[#B8B8AC] flex items-center gap-1.5 font-mono">
-            <CreditCard className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+            <CreditCard className="w-3.5 h-3.5 text-teal-400 shrink-0" />
             {getPaymentSourceText()}
           </p>
           <p className="text-[#B8B8AC] flex items-center gap-1.5 font-semibold">
@@ -109,7 +109,7 @@ export const SubscriptionCard: React.FC<Props> = ({ subscription, onClick, onEdi
         </div>
       </div>
 
-      <div className="pt-2 border-t border-[#CBA378]/20 flex justify-between items-center">
+      <div className="pt-2 border-t border-[#4FC1B7]/20 flex justify-between items-center">
         <div>
           <span className="text-base font-black text-white">
             {subscription.currency === 'BDT' ? '৳' : '$'}{subscription.cost}

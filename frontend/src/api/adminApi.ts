@@ -87,7 +87,7 @@ const normalizeCharts = (raw: any): AdminDashboardCharts => ({
   account_status_distribution: (raw?.account_status_distribution || raw?.status_distribution || []).map((x: any) => ({
     status: String(x.status || x.label || x.key || 'Unknown'),
     count: asNumber(x.count ?? x.value),
-    color: x.color || x.color_hex || '#FECB6E',
+    color: x.color || x.color_hex || '#69DDC9',
   })),
   subscription_growth: (() => {
     const subPoints = points(raw?.subscription_growth);

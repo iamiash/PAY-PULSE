@@ -13,12 +13,12 @@ interface Props {
 
 export const CreditCard: React.FC<Props> = ({ card, usageCount = 0, onView, onEdit, onRemove }) => {
   return (
-    <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 hover:border-rose-400/60 transition relative flex flex-col justify-between h-52 group bg-gradient-to-br from-[#1E2230] via-[#171E25] to-[#12151C] shadow-lg">
+    <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 hover:border-rose-400/60 transition relative flex flex-col justify-between h-52 group bg-gradient-to-br from-[#1E2230] via-[#171E25] to-[#12151C] shadow-lg">
       
       {/* Brand & Type */}
       <div className="flex justify-between items-start">
         <div>
-          <span className="text-xs font-black uppercase tracking-wider text-[#FECB6E]">
+          <span className="text-xs font-black uppercase tracking-wider text-[#69DDC9]">
             {card.card_type.toUpperCase()}
           </span>
           <p className="text-[11px] text-[#B8B8AC] font-semibold truncate max-w-[160px]">
@@ -42,27 +42,27 @@ export const CreditCard: React.FC<Props> = ({ card, usageCount = 0, onView, onEd
         </p>
         <div className="flex justify-between items-center text-xs text-[#B8B8AC] font-semibold">
           <p>Expires <span className="text-white font-mono font-bold">{card.expiry_date}</span></p>
-          <p className="text-[10px] text-cyan-300 font-bold">
+          <p className="text-[10px] text-teal-300 font-bold">
             Used by {usageCount} subscription{usageCount === 1 ? '' : 's'}
           </p>
         </div>
       </div>
 
       {/* Action Buttons: [View] [Edit] [Remove] */}
-      <div className="flex items-center gap-2 pt-2 border-t border-[#CBA378]/15">
+      <div className="flex items-center gap-2 pt-2 border-t border-[#4FC1B7]/15">
         <button
           type="button"
           onClick={onView}
-          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#CBA378]/20 transition flex items-center justify-center gap-1"
+          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#4FC1B7]/20 transition flex items-center justify-center gap-1"
         >
-          <Eye className="w-3 h-3 text-cyan-400" /> View
+          <Eye className="w-3 h-3 text-teal-400" /> View
         </button>
         <button
           type="button"
           onClick={onEdit}
-          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#CBA378]/20 transition flex items-center justify-center gap-1"
+          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#4FC1B7]/20 transition flex items-center justify-center gap-1"
         >
-          <Edit3 className="w-3 h-3 text-[#FECB6E]" /> Edit
+          <Edit3 className="w-3 h-3 text-[#69DDC9]" /> Edit
         </button>
         <button
           type="button"

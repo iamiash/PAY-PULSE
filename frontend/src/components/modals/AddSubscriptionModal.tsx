@@ -253,27 +253,27 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 overflow-y-auto">
-      <div className="glass-card-lighter-zenta rounded-3xl w-full max-w-2xl flex flex-col max-h-[85vh] shadow-[0_25px_60px_rgba(0,0,0,0.85)] relative text-white my-auto border border-[#CBA378]/40 overflow-hidden bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98 backdrop-blur-2xl">
+      <div className="glass-card-lighter-zenta rounded-3xl w-full max-w-2xl flex flex-col max-h-[85vh] shadow-[0_25px_60px_rgba(0,0,0,0.85)] relative text-white my-auto border border-[#4FC1B7]/40 overflow-hidden bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98 backdrop-blur-2xl">
         
         {showConfirmModal && (
           <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 p-4 overflow-hidden">
-            <div className="glass-card-lighter-zenta border border-[#FECB6E]/40 p-6 rounded-2xl max-w-md w-full shadow-2xl text-white space-y-4 text-center my-auto">
-              <h3 className="text-lg font-black text-[#FECB6E]">Confirm New Subscription</h3>
+            <div className="glass-card-lighter-zenta border border-[#69DDC9]/40 p-6 rounded-2xl max-w-md w-full shadow-2xl text-white space-y-4 text-center my-auto">
+              <h3 className="text-lg font-black text-[#69DDC9]">Confirm New Subscription</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Add <span className="text-white font-bold">{name}</span> with a recurring cost of <span className="text-[#FECB6E] font-bold">{currency} {cost}</span> ({billingCycle})?
+                Add <span className="text-white font-bold">{name}</span> with a recurring cost of <span className="text-[#69DDC9] font-bold">{currency} {cost}</span> ({billingCycle})?
               </p>
               <div className="flex justify-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowConfirmModal(false)}
-                  className="px-4 py-2 bg-[#1A1C25] text-slate-300 font-bold text-xs rounded-xl border border-white/20 hover:bg-[#2A2D3E]"
+                  className="px-4 py-2 bg-[#1A1C25] text-slate-300 font-bold text-xs rounded-xl border border-white/20 hover:bg-[#1E293B]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleFinalSubmit}
-                  className="px-6 py-2 bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] font-black text-xs rounded-xl shadow-lg hover:scale-105 transition"
+                  className="px-6 py-2 bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] font-black text-xs rounded-xl shadow-lg hover:scale-105 transition"
                 >
                   Confirm & Save
                 </button>
@@ -282,9 +282,9 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
           </div>
         )}
 
-        <div className="p-4 border-b border-[#CBA378]/20 bg-[#171E25]/80 shrink-0 flex items-center justify-between backdrop-blur-md">
+        <div className="p-4 border-b border-[#4FC1B7]/20 bg-[#171E25]/80 shrink-0 flex items-center justify-between backdrop-blur-md">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#19547B] text-[#171E25] font-black">
+            <div className="p-2 rounded-xl bg-gradient-to-r from-[#8AEADB] via-[#69DDC9] to-[#19547B] text-[#171E25] font-black">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -294,7 +294,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-[#FECB6E] transition border border-[#CBA378]/20"
+            className="p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-[#69DDC9] transition border border-[#4FC1B7]/20"
           >
             <X className="w-4 h-4" />
           </button>
@@ -311,10 +311,10 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
 
           <form onSubmit={handleValidationAndPrompt} id="add-sub-form" className="space-y-5">
             
-            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#CBA378]/20 space-y-3">
-              <div className="flex items-center gap-2 border-b border-[#CBA378]/10 pb-2">
-                <Globe className="w-4 h-4 text-[#38BDF8]" />
-                <h3 className="text-xs font-black text-[#FFD89B] uppercase tracking-wider">Service & Category</h3>
+            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#4FC1B7]/20 space-y-3">
+              <div className="flex items-center gap-2 border-b border-[#4FC1B7]/10 pb-2">
+                <Globe className="w-4 h-4 text-[#5FD1C1]" />
+                <h3 className="text-xs font-black text-[#8AEADB] uppercase tracking-wider">Service & Category</h3>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -328,7 +328,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                       setName(e.target.value);
                       setFieldErrors((p) => ({ ...p, name: '' }));
                     }}
-                    className={`w-full mt-1 bg-[#141620] border ${fieldErrors.name ? 'border-rose-500' : 'border-[#CBA378]/30'} rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-[#FECB6E]`}
+                    className={`w-full mt-1 bg-[#141620] border ${fieldErrors.name ? 'border-rose-500' : 'border-[#4FC1B7]/30'} rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-[#69DDC9]`}
                   />
                   {fieldErrors.name && <p className="text-[9px] text-rose-400 font-bold mt-0.5">{fieldErrors.name}</p>}
                 </div>
@@ -338,7 +338,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   >
                     {categoryOptions.length === 0 && <option value="">Loading…</option>}
                     {categoryOptions.map((c) => (
@@ -356,7 +356,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     placeholder="e.g. Premium 4K, Pro Tier"
                     value={planType}
                     onChange={(e) => setPlanType(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   />
                 </div>
 
@@ -367,7 +367,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     placeholder="user@domain.com"
                     value={associatedEmail}
                     onChange={(e) => setAssociatedEmail(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   />
                 </div>
 
@@ -378,16 +378,16 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     placeholder="+1 555-0199"
                     value={associatedContact}
                     onChange={(e) => setAssociatedContact(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#CBA378]/20 space-y-3">
-              <div className="flex items-center gap-2 border-b border-[#CBA378]/10 pb-2">
+            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#4FC1B7]/20 space-y-3">
+              <div className="flex items-center gap-2 border-b border-[#4FC1B7]/10 pb-2">
                 <DollarSign className="w-4 h-4 text-[#10B981]" />
-                <h3 className="text-xs font-black text-[#FFD89B] uppercase tracking-wider">Pricing & Renewal Schedule</h3>
+                <h3 className="text-xs font-black text-[#8AEADB] uppercase tracking-wider">Pricing & Renewal Schedule</h3>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
@@ -402,7 +402,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                       setCost(e.target.value);
                       setFieldErrors((p) => ({ ...p, cost: '' }));
                     }}
-                    className={`w-full mt-1 bg-[#141620] border ${fieldErrors.cost ? 'border-rose-500' : 'border-[#CBA378]/30'} rounded-xl px-3 py-2 text-xs font-black text-white focus:outline-none focus:border-[#FECB6E]`}
+                    className={`w-full mt-1 bg-[#141620] border ${fieldErrors.cost ? 'border-rose-500' : 'border-[#4FC1B7]/30'} rounded-xl px-3 py-2 text-xs font-black text-white focus:outline-none focus:border-[#69DDC9]`}
                   />
                 </div>
 
@@ -411,7 +411,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   >
                     {currencyOptions.length === 0 && <option value={currency}>{currency}</option>}
                     {currencyOptions.map((c) => (
@@ -425,7 +425,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                   <select
                     value={billingCycle}
                     onChange={(e) => setBillingCycle(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   >
                     {BILLING_CYCLE_OPTIONS.map((o) => (
                       <option key={o.value} value={o.value}>{o.label}</option>
@@ -441,7 +441,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     type="date"
                     value={purchasedDate}
                     onChange={(e) => setPurchasedDate(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   />
                 </div>
 
@@ -451,7 +451,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     type="date"
                     value={nextBillingDate}
                     onChange={(e) => setNextBillingDate(e.target.value)}
-                    className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                    className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                   />
                 </div>
               </div>
@@ -462,17 +462,17 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     type="checkbox"
                     checked={autoRenewal}
                     onChange={(e) => setAutoRenewal(e.target.checked)}
-                    className="rounded border-[#CBA378] text-[#FECB6E] focus:ring-0"
+                    className="rounded border-[#4FC1B7] text-[#69DDC9] focus:ring-0"
                   />
                   <span>Auto Renewal Enabled</span>
                 </label>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#CBA378]/20 space-y-3">
-              <div className="flex items-center gap-2 border-b border-[#CBA378]/10 pb-2">
+            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#4FC1B7]/20 space-y-3">
+              <div className="flex items-center gap-2 border-b border-[#4FC1B7]/10 pb-2">
                 <CreditCard className="w-4 h-4 text-[#F59E0B]" />
-                <h3 className="text-xs font-black text-[#FFD89B] uppercase tracking-wider">Payment Source *</h3>
+                <h3 className="text-xs font-black text-[#8AEADB] uppercase tracking-wider">Payment Source *</h3>
               </div>
 
               <div className="grid grid-cols-4 gap-2">
@@ -491,8 +491,8 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                       onClick={() => handleSelectPaymentType(opt.id as any)}
                       className={`p-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 border ${
                         isSelected
-                          ? 'bg-[#FECB6E] text-[#171E25] border-[#FECB6E] shadow-md'
-                          : 'bg-[#141620] text-[#B8B8AC] border-[#CBA378]/20 hover:text-white'
+                          ? 'bg-[#69DDC9] text-[#171E25] border-[#69DDC9] shadow-md'
+                          : 'bg-[#141620] text-[#B8B8AC] border-[#4FC1B7]/20 hover:text-white'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -506,7 +506,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                 <select
                   value={selectedPaymentId || ''}
                   onChange={(e) => setSelectedPaymentId(Number(e.target.value))}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white"
                 >
                   <option value="" disabled>-- Select Card (e.g. Visa ****4921, Mastercard ****7218) --</option>
                   {cards.map((c) => (
@@ -521,7 +521,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                 <select
                   value={selectedPaymentId || ''}
                   onChange={(e) => setSelectedPaymentId(Number(e.target.value))}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white"
                 >
                   <option value="" disabled>-- Select Bank (e.g. DBBL ****1234) --</option>
                   {banks.map((b) => (
@@ -536,7 +536,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                 <select
                   value={selectedPaymentId || ''}
                   onChange={(e) => setSelectedPaymentId(Number(e.target.value))}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white"
                 >
                   <option value="" disabled>-- Select Mobile Account (e.g. bKash ****5678) --</option>
                   {mobiles.map((m) => (
@@ -548,7 +548,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
               )}
 
               {paymentType === 'add_new' && (
-                <div className="p-3 bg-[#141620] rounded-xl border border-[#CBA378]/30 space-y-2">
+                <div className="p-3 bg-[#141620] rounded-xl border border-[#4FC1B7]/30 space-y-2">
                   <div className="flex gap-2">
                     {(['card', 'bank', 'mobile_banking'] as const).map((t) => (
                       <button
@@ -556,7 +556,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                         type="button"
                         onClick={() => setAddNewType(t)}
                         className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase ${
-                          addNewType === t ? 'bg-[#FECB6E] text-[#171E25]' : 'bg-[#1F2630] text-[#B8B8AC]'
+                          addNewType === t ? 'bg-[#69DDC9] text-[#171E25]' : 'bg-[#1F2630] text-[#B8B8AC]'
                         }`}
                       >
                         {t === 'mobile_banking' ? 'Mobile' : t}
@@ -571,28 +571,28 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                         placeholder="Card Label (e.g. Primary Visa)"
                         value={newCardTitle}
                         onChange={(e) => setNewCardTitle(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       />
                       <input
                         type="text"
                         placeholder="16-Digit Card Number"
                         value={newCardNumber}
                         onChange={(e) => setNewCardNumber(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       />
                       <input
                         type="text"
                         placeholder="MM/YY"
                         value={newCardExpiry}
                         onChange={(e) => setNewCardExpiry(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       />
                       <input
                         type="text"
                         placeholder="CVC"
                         value={newCardCvc}
                         onChange={(e) => setNewCardCvc(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       />
                     </div>
                   )}
@@ -604,21 +604,21 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                         placeholder="Bank Name (e.g. DBBL, City Bank)"
                         value={newBankName}
                         onChange={(e) => setNewBankName(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       />
                       <input
                         type="text"
                         placeholder="Account Name"
                         value={newAccountName}
                         onChange={(e) => setNewAccountName(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       />
                       <input
                         type="text"
                         placeholder="Account Number"
                         value={newAccountNumber}
                         onChange={(e) => setNewAccountNumber(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white col-span-2"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white col-span-2"
                       />
                     </div>
                   )}
@@ -628,7 +628,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                       <select
                         value={newMobileProvider}
                         onChange={(e) => setNewMobileProvider(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       >
                         <option value="bkash">bKash</option>
                         <option value="nagad">Nagad</option>
@@ -639,7 +639,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                         placeholder="Mobile Number (017...)"
                         value={newMobileNumber}
                         onChange={(e) => setNewMobileNumber(e.target.value)}
-                        className="bg-[#1F2630] border border-[#CBA378]/20 rounded-lg p-1.5 text-white"
+                        className="bg-[#1F2630] border border-[#4FC1B7]/20 rounded-lg p-1.5 text-white"
                       />
                     </div>
                   )}
@@ -647,10 +647,10 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
               )}
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#CBA378]/20 space-y-3">
-              <div className="flex items-center gap-2 border-b border-[#CBA378]/10 pb-2">
-                <Bell className="w-4 h-4 text-[#38BDF8]" />
-                <h3 className="text-xs font-black text-[#FFD89B] uppercase tracking-wider">Reminder & Notes</h3>
+            <div className="p-4 rounded-2xl bg-[#171E25]/80 border border-[#4FC1B7]/20 space-y-3">
+              <div className="flex items-center gap-2 border-b border-[#4FC1B7]/10 pb-2">
+                <Bell className="w-4 h-4 text-[#5FD1C1]" />
+                <h3 className="text-xs font-black text-[#8AEADB] uppercase tracking-wider">Reminder & Notes</h3>
               </div>
 
               <div className="flex items-center justify-between text-xs">
@@ -659,7 +659,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     type="checkbox"
                     checked={reminderEnabled}
                     onChange={(e) => setReminderEnabled(e.target.checked)}
-                    className="rounded border-[#CBA378] text-[#FECB6E] focus:ring-0"
+                    className="rounded border-[#4FC1B7] text-[#69DDC9] focus:ring-0"
                   />
                   <span>Send Renewal Reminder</span>
                 </label>
@@ -668,7 +668,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                   <select
                     value={reminderDays}
                     onChange={(e) => setReminderDays(Number(e.target.value))}
-                    className="bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-1.5 text-xs text-white"
+                    className="bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-1.5 text-xs text-white"
                   >
                     <option value={1}>1 day before</option>
                     <option value={3}>3 days before</option>
@@ -685,7 +685,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                   placeholder="Additional notes or account references..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full mt-1 bg-[#141620] border border-[#CBA378]/30 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full mt-1 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
             </div>
@@ -693,11 +693,11 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
           </form>
         </div>
 
-        <div className="p-4 bg-[#171E25] border-t border-[#CBA378]/20 shrink-0 flex items-center justify-end gap-3">
+        <div className="p-4 bg-[#171E25] border-t border-[#4FC1B7]/20 shrink-0 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#222834] text-slate-300 hover:text-white text-xs font-bold border border-[#CBA378]/20"
+            className="px-5 py-2 rounded-xl bg-[#222834] text-slate-300 hover:text-white text-xs font-bold border border-[#4FC1B7]/20"
           >
             Cancel
           </button>

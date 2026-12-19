@@ -23,15 +23,15 @@ export const MobileBankingCard: React.FC<Props> = ({ mobile, usageCount = 0, onV
       case 'rocket':
         return <RocketIcon />;
       default: 
-        return <Smartphone className="w-5 h-5 text-[#FECB6E]" />;
+        return <Smartphone className="w-5 h-5 text-[#69DDC9]" />;
     }
   };
 
   return (
-    <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 hover:border-[#FECB6E] transition flex flex-col justify-between h-52 bg-gradient-to-br from-[#1E2230] via-[#171E25] to-[#12151C] shadow-lg">
+    <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 hover:border-[#69DDC9] transition flex flex-col justify-between h-52 bg-gradient-to-br from-[#1E2230] via-[#171E25] to-[#12151C] shadow-lg">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-[#FECB6E]/20 text-[#FECB6E] border border-[#FECB6E]/40 shrink-0 flex items-center justify-center w-10 h-10">
+          <div className="p-2.5 rounded-2xl bg-[#69DDC9]/20 text-[#69DDC9] border border-[#69DDC9]/40 shrink-0 flex items-center justify-center w-10 h-10">
             {renderIcon()}
           </div>
           <div>
@@ -45,27 +45,27 @@ export const MobileBankingCard: React.FC<Props> = ({ mobile, usageCount = 0, onV
       </div>
 
       <div className="space-y-1">
-        <p className="text-xs font-mono font-bold text-[#FECB6E]">{mobile.mobile_number}</p>
-        <p className="text-[10px] text-cyan-300 font-bold">
+        <p className="text-xs font-mono font-bold text-[#69DDC9]">{mobile.mobile_number}</p>
+        <p className="text-[10px] text-teal-300 font-bold">
           Used by {usageCount} subscription{usageCount === 1 ? '' : 's'}
         </p>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex items-center gap-2 pt-2 border-t border-[#CBA378]/15">
+      <div className="flex items-center gap-2 pt-2 border-t border-[#4FC1B7]/15">
         <button
           type="button"
           onClick={onView}
-          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#CBA378]/20 transition flex items-center justify-center gap-1"
+          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#4FC1B7]/20 transition flex items-center justify-center gap-1"
         >
-          <Eye className="w-3 h-3 text-cyan-400" /> View
+          <Eye className="w-3 h-3 text-teal-400" /> View
         </button>
         <button
           type="button"
           onClick={onEdit}
-          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#CBA378]/20 transition flex items-center justify-center gap-1"
+          className="flex-1 py-1 rounded-xl bg-[#171E25] hover:bg-[#222834] text-[10px] font-bold text-slate-200 border border-[#4FC1B7]/20 transition flex items-center justify-center gap-1"
         >
-          <Edit3 className="w-3 h-3 text-[#FECB6E]" /> Edit
+          <Edit3 className="w-3 h-3 text-[#69DDC9]" /> Edit
         </button>
         <button
           type="button"

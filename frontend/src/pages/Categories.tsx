@@ -17,7 +17,7 @@ export const Categories: React.FC = () => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [newCatName, setNewCatName] = useState('');
   const [newCatDesc, setNewCatDesc] = useState('');
-  const [newCatColor, setNewCatColor] = useState('#FECB6E');
+  const [newCatColor, setNewCatColor] = useState('#69DDC9');
 
   // Drill-down Category Detail State
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -58,15 +58,15 @@ export const Categories: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8 text-[#EFE6D6] page-transition pb-12">
+    <div className="max-w-7xl mx-auto space-y-8 text-[#F1F5F9] page-transition pb-12">
       
       {/* Centered Headline */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#CBA378]/20 pb-4">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#4FC1B7]/20 pb-4">
         <div>
-          <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E] tracking-tight drop-shadow-md">
+          <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9] tracking-tight drop-shadow-md">
             Category Management
           </h2>
-          <p className="text-xs font-bold text-[#FECB6E]">Dynamic categorization driving analytics and budget distribution</p>
+          <p className="text-xs font-bold text-[#69DDC9]">Dynamic categorization driving analytics and budget distribution</p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
@@ -92,27 +92,27 @@ export const Categories: React.FC = () => {
               <div
                 key={categoryName}
                 onClick={() => setActiveCategory(categoryName)}
-                className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#CBA378]/30 hover:border-[#FECB6E] hover:scale-[1.02] transition-all cursor-pointer space-y-4 group bg-gradient-to-br from-[#2A2D3E] via-[#222533] to-[#1A1D27]"
+                className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 hover:border-[#69DDC9] hover:scale-[1.02] transition-all cursor-pointer space-y-4 group bg-gradient-to-br from-[#1E293B] via-[#222533] to-[#1A1D27]"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-2xl bg-[#FECB6E]/20 text-[#FECB6E] border border-[#FECB6E]/40">
+                    <div className="p-2.5 rounded-2xl bg-[#69DDC9]/20 text-[#69DDC9] border border-[#69DDC9]/40">
                       <FolderKanban className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-base font-black text-white group-hover:text-[#FECB6E] transition">
+                      <h3 className="text-base font-black text-white group-hover:text-[#69DDC9] transition">
                         {categoryName}
                       </h3>
                       <p className="text-[11px] text-[#B8B8AC] font-semibold">{list.length} subscriptions</p>
                     </div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-[#B8B8AC] group-hover:text-[#FECB6E] group-hover:translate-x-1 transition" />
+                  <ChevronRight className="w-5 h-5 text-[#B8B8AC] group-hover:text-[#69DDC9] group-hover:translate-x-1 transition" />
                 </div>
 
-                <div className="space-y-2 pt-2 border-t border-[#CBA378]/20 text-xs">
+                <div className="space-y-2 pt-2 border-t border-[#4FC1B7]/20 text-xs">
                   <div className="flex justify-between items-center">
                     <span className="text-[#B8B8AC]">Monthly Spending:</span>
-                    <span className="font-black text-[#FECB6E] text-sm">{formatCurrency(monthlySpend)}</span>
+                    <span className="font-black text-[#69DDC9] text-sm">{formatCurrency(monthlySpend)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-[#B8B8AC]">Annual Spending:</span>
@@ -120,14 +120,14 @@ export const Categories: React.FC = () => {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-[#B8B8AC]">Share of Total:</span>
-                    <span className="font-bold text-cyan-300">{percentageOfTotal}%</span>
+                    <span className="font-bold text-teal-300">{percentageOfTotal}%</span>
                   </div>
                 </div>
 
                 {/* Progress bar */}
-                <div className="w-full bg-[#171E25] rounded-full h-2 overflow-hidden border border-[#CBA378]/20">
+                <div className="w-full bg-[#171E25] rounded-full h-2 overflow-hidden border border-[#4FC1B7]/20">
                   <div 
-                    className="bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] h-full rounded-full transition-all duration-500"
+                    className="bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] h-full rounded-full transition-all duration-500"
                     style={{ width: `${Math.max(percentageOfTotal, 5)}%` }}
                   />
                 </div>
@@ -140,14 +140,14 @@ export const Categories: React.FC = () => {
       {/* Category Details Modal */}
       {activeCategory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 overflow-y-auto">
-          <div className="glass-card-lighter-zenta border border-[#CBA378]/40 rounded-3xl p-6 w-full max-w-lg shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98">
+          <div className="glass-card-lighter-zenta border border-[#4FC1B7]/40 rounded-3xl p-6 w-full max-w-lg shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98">
             <button onClick={() => setActiveCategory(null)} className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition">
               <X className="w-4 h-4"/>
             </button>
 
-            <div className="mb-5 border-b border-[#CBA378]/20 pb-3">
+            <div className="mb-5 border-b border-[#4FC1B7]/20 pb-3">
               <h3 className="text-xl font-black text-white">{activeCategory}</h3>
-              <p className="text-xs font-bold text-[#FECB6E]">
+              <p className="text-xs font-bold text-[#69DDC9]">
                 Total: {formatCurrency(categoriesMap[activeCategory]?.reduce((s, item) => s + item.cost, 0) || 0)}/month
               </p>
             </div>
@@ -157,16 +157,16 @@ export const Categories: React.FC = () => {
                 <div
                   key={sub.id}
                   onClick={() => setSelectedSubForDetail(sub)}
-                  className="p-4 bg-[#171E25] hover:bg-[#222834] rounded-2xl border border-[#CBA378]/30 flex items-center justify-between cursor-pointer transition group"
+                  className="p-4 bg-[#171E25] hover:bg-[#222834] rounded-2xl border border-[#4FC1B7]/30 flex items-center justify-between cursor-pointer transition group"
                 >
                   <div>
-                    <h4 className="text-sm font-black text-white group-hover:text-[#FECB6E] flex items-center gap-1.5">
-                      {sub.name} <ExternalLink className="w-3.5 h-3.5 text-[#B8B8AC] group-hover:text-[#FECB6E]" />
+                    <h4 className="text-sm font-black text-white group-hover:text-[#69DDC9] flex items-center gap-1.5">
+                      {sub.name} <ExternalLink className="w-3.5 h-3.5 text-[#B8B8AC] group-hover:text-[#69DDC9]" />
                     </h4>
                     <p className="text-[11px] text-[#B8B8AC] font-semibold">{sub.plan_type} • {sub.billing_cycle}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-black text-[#FECB6E]">{formatCurrency(sub.cost)}</p>
+                    <p className="text-sm font-black text-[#69DDC9]">{formatCurrency(sub.cost)}</p>
                     <p className="text-[10px] text-emerald-400 font-bold">Next: {sub.next_billing_date}</p>
                   </div>
                 </div>
@@ -179,13 +179,13 @@ export const Categories: React.FC = () => {
       {/* Add Category Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 overflow-y-auto">
-          <div className="glass-card-lighter-zenta border border-[#CBA378]/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98">
+          <div className="glass-card-lighter-zenta border border-[#4FC1B7]/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98">
             <button onClick={() => setShowAddModal(false)} className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition">
               <X className="w-4 h-4"/>
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-2xl bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#1A1D27] font-black shrink-0">
+              <div className="p-2.5 rounded-2xl bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#1A1D27] font-black shrink-0">
                 <Plus className="w-5 h-5" />
               </div>
               <h3 className="text-base font-black text-white">Add New Category</h3>
@@ -200,7 +200,7 @@ export const Categories: React.FC = () => {
                   placeholder="e.g. Developer Tools"
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -211,7 +211,7 @@ export const Categories: React.FC = () => {
                   placeholder="Optional description"
                   value={newCatDesc}
                   onChange={(e) => setNewCatDesc(e.target.value)}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -221,7 +221,7 @@ export const Categories: React.FC = () => {
                   type="color"
                   value={newCatColor}
                   onChange={(e) => setNewCatColor(e.target.value)}
-                  className="w-full h-10 bg-[#141620] border border-[#CBA378]/30 rounded-xl px-2 py-1 cursor-pointer"
+                  className="w-full h-10 bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 cursor-pointer"
                 />
               </div>
 

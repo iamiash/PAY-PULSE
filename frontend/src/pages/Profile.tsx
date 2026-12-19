@@ -73,32 +73,32 @@ export const Profile: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 text-[#EFE6D6] page-transition pb-12">
+    <div className="max-w-4xl mx-auto space-y-8 text-[#F1F5F9] page-transition pb-12">
       
       {/* Centered Headline */}
       <div className="text-center space-y-1">
-        <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E] tracking-tight drop-shadow-md">
+        <h2 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9] tracking-tight drop-shadow-md">
           User Profile & Security
         </h2>
-        <p className="text-xs font-bold text-[#FECB6E]">Manage personal details, currency preferences, and authentication credentials</p>
+        <p className="text-xs font-bold text-[#69DDC9]">Manage personal details, currency preferences, and authentication credentials</p>
       </div>
 
       {/* Main Profile Card */}
-      <div className="glass-card-lighter-zenta p-8 rounded-3xl border border-[#CBA378]/40 space-y-6 bg-gradient-to-br from-[#2A2D3E] via-[#222533] to-[#1A1D27] shadow-2xl">
+      <div className="glass-card-lighter-zenta p-8 rounded-3xl border border-[#4FC1B7]/40 space-y-6 bg-gradient-to-br from-[#1E293B] via-[#222533] to-[#1A1D27] shadow-2xl">
         
         {/* Header Avatar & Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-[#CBA378]/20 pb-6">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-[#4FC1B7]/20 pb-6">
           <div className="flex items-center gap-5">
             {user?.avatar_url ? (
-              <img src={user.avatar_url} alt="Avatar" className="w-20 h-20 rounded-full object-cover border-4 border-[#FECB6E] shadow-lg" />
+              <img src={user.avatar_url} alt="Avatar" className="w-20 h-20 rounded-full object-cover border-4 border-[#69DDC9] shadow-lg" />
             ) : (
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#FFD89B] to-[#FECB6E] text-[#1A1D27] flex items-center justify-center font-black text-2xl shadow-lg">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#8AEADB] to-[#69DDC9] text-[#1A1D27] flex items-center justify-center font-black text-2xl shadow-lg">
                 {user?.full_name?.charAt(0) || 'U'}
               </div>
             )}
             <div>
               <h3 className="text-2xl font-black text-white">{user?.full_name || 'User Profile'}</h3>
-              <p className="text-xs font-semibold text-[#FECB6E]">{user?.email || 'user@paypulse.com'}</p>
+              <p className="text-xs font-semibold text-[#69DDC9]">{user?.email || 'user@paypulse.com'}</p>
               <span className="inline-flex items-center gap-1 text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full mt-1.5">
                 <ShieldCheck className="w-3 h-3" /> Verified Account
               </span>
@@ -108,7 +108,7 @@ export const Profile: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsEditing(!isEditing)}
-              className="px-4 py-2 rounded-xl bg-[#171E25] border border-[#CBA378]/40 text-xs font-black text-[#FECB6E] hover:bg-[#222834] transition flex items-center gap-1.5 shadow"
+              className="px-4 py-2 rounded-xl bg-[#171E25] border border-[#4FC1B7]/40 text-xs font-black text-[#69DDC9] hover:bg-[#222834] transition flex items-center gap-1.5 shadow"
             >
               <Edit3 className="w-4 h-4" /> {isEditing ? 'Cancel Edit' : 'Edit Profile'}
             </button>
@@ -124,34 +124,34 @@ export const Profile: React.FC = () => {
         {/* Profile Information Display / Edit Form */}
         {!isEditing ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#CBA378]/20 space-y-1">
-              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><User className="w-3.5 h-3.5 text-[#FECB6E]" /> Full Name</p>
+            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
+              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><User className="w-3.5 h-3.5 text-[#69DDC9]" /> Full Name</p>
               <p className="text-sm font-black text-white">{user?.full_name || 'N/A'}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#CBA378]/20 space-y-1">
-              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-[#FECB6E]" /> Email Address</p>
+            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
+              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-[#69DDC9]" /> Email Address</p>
               <p className="text-sm font-black text-white">{user?.email || 'N/A'}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#CBA378]/20 space-y-1">
-              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-[#FECB6E]" /> Contact Number</p>
+            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
+              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-[#69DDC9]" /> Contact Number</p>
               <p className="text-sm font-black text-white">{user?.contact_no || 'N/A'}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#CBA378]/20 space-y-1">
-              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-[#FECB6E]" /> Date of Birth</p>
+            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
+              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5 text-[#69DDC9]" /> Date of Birth</p>
               <p className="text-sm font-black text-white">{user?.dob || 'N/A'}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#CBA378]/20 space-y-1">
-              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Globe className="w-3.5 h-3.5 text-[#FECB6E]" /> Country / Region</p>
+            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
+              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Globe className="w-3.5 h-3.5 text-[#69DDC9]" /> Country / Region</p>
               <p className="text-sm font-black text-white">{(user as any)?.country || 'United States'}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#CBA378]/20 space-y-1">
-              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5 text-[#FECB6E]" /> Default Currency</p>
-              <p className="text-sm font-black text-[#FECB6E]">{(user as any)?.currency || 'USD ($)'}</p>
+            <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
+              <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5 text-[#69DDC9]" /> Default Currency</p>
+              <p className="text-sm font-black text-[#69DDC9]">{(user as any)?.currency || 'USD ($)'}</p>
             </div>
           </div>
         ) : (
@@ -163,7 +163,7 @@ export const Profile: React.FC = () => {
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full bg-[#171E25] border border-[#CBA378]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#171E25] border border-[#4FC1B7]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -173,7 +173,7 @@ export const Profile: React.FC = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#171E25] border border-[#CBA378]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#171E25] border border-[#4FC1B7]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -183,7 +183,7 @@ export const Profile: React.FC = () => {
                   type="text"
                   value={contactNo}
                   onChange={(e) => setContactNo(e.target.value)}
-                  className="w-full bg-[#171E25] border border-[#CBA378]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#171E25] border border-[#4FC1B7]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -193,7 +193,7 @@ export const Profile: React.FC = () => {
                   type="date"
                   value={dob}
                   onChange={(e) => setDob(e.target.value)}
-                  className="w-full bg-[#171E25] border border-[#CBA378]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#171E25] border border-[#4FC1B7]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export const Profile: React.FC = () => {
                   type="text"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="w-full bg-[#171E25] border border-[#CBA378]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#171E25] border border-[#4FC1B7]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -212,7 +212,7 @@ export const Profile: React.FC = () => {
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className="w-full bg-[#171E25] border border-[#CBA378]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#171E25] border border-[#4FC1B7]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 >
                   <option value="USD">USD ($)</option>
                   <option value="BDT">BDT (৳)</option>
@@ -222,7 +222,7 @@ export const Profile: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-[#CBA378]/20">
+            <div className="flex justify-end gap-3 pt-4 border-t border-[#4FC1B7]/20">
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
@@ -245,12 +245,12 @@ export const Profile: React.FC = () => {
       {/* Change Password Modal */}
       {showPasswordModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 overflow-y-auto">
-          <div className="glass-card-lighter-zenta border border-[#CBA378]/40 rounded-3xl p-6 w-full max-w-md shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#2A2D3E]/95 via-[#222533]/98 to-[#1A1D27]/98">
+          <div className="glass-card-lighter-zenta border border-[#4FC1B7]/40 rounded-3xl p-6 w-full max-w-md shadow-2xl relative text-white my-auto bg-gradient-to-b from-[#1E293B]/95 via-[#222533]/98 to-[#1A1D27]/98">
             <button onClick={() => setShowPasswordModal(false)} className="absolute top-4 right-4 p-1.5 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white transition">
               <X className="w-4 h-4"/>
             </button>
 
-            <div className="mb-4 border-b border-[#CBA378]/20 pb-3">
+            <div className="mb-4 border-b border-[#4FC1B7]/20 pb-3">
               <h3 className="text-lg font-black text-white">Change Account Password</h3>
               <p className="text-xs text-[#B8B8AC]">Ensure your account remains secure with a strong password</p>
             </div>
@@ -263,7 +263,7 @@ export const Profile: React.FC = () => {
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 
@@ -274,7 +274,7 @@ export const Profile: React.FC = () => {
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-[#141620] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                  className="w-full bg-[#141620] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
                 />
               </div>
 

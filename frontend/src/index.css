@@ -4,10 +4,11 @@
 
 @layer base {
   body {
-    background: linear-gradient(160deg, #060a14 0%, #0a1020 48%, #0c1322 100%);
+    /* Reference finish: slate-to-teal glossy gradient, viewport-anchored. */
+    background: linear-gradient(180deg, rgba(34, 46, 64, 1) 0%, rgba(81, 195, 184, 1) 100%);
     background-attachment: fixed;
     color: #e2e8f0;
-    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    font-family: "Raleway", ui-sans-serif, system-ui, -apple-system,
       BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
@@ -69,8 +70,8 @@ input:-webkit-autofill:active {
   -webkit-text-fill-color: #e2e8f0 !important;
   caret-color: #e2e8f0 !important;
   transition: background-color 5000s ease-in-out 0s;
-  border-top: 1.5px solid rgba(34, 211, 238, 0.45) !important;
-  border-left: 2.5px solid #22d3ee !important;
+  border-top: 1.5px solid rgba(105, 221, 201, 0.45) !important;
+  border-left: 2.5px solid #69DDC9 !important;
 }
 
 /* Date picker calendar icon matching accent color */
@@ -120,18 +121,18 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .glass-card-lighter-zenta:hover,
 .premium-card:hover {
-  border-color: rgba(34, 211, 238, 0.3);
+  border-color: rgba(105, 221, 201, 0.3);
   box-shadow:
     0 26px 90px rgba(2, 6, 16, 0.5),
-    0 0 40px rgba(34, 211, 238, 0.05),
+    0 0 40px rgba(105, 221, 201, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Distinct Multi-Color Focus Glows for Input Typing */
 .glow-cyan:focus {
-  border-left-color: #38BDF8 !important;
-  border-top-color: #38BDF8 !important;
-  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 0 18px rgba(56, 189, 248, 0.65) !important;
+  border-left-color: #5FD1C1 !important;
+  border-top-color: #5FD1C1 !important;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 0 18px rgba(95, 209, 193, 0.65) !important;
 }
 
 .glow-amber:focus {
@@ -160,20 +161,20 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 /* Modern Left-Side 3D Shape Accent Button with Crisp Highlight Outline (No Glow Fill) */
 .btn-modern-left-3d {
-  background: linear-gradient(135deg, #1E3A8A 0%, #0D9488 100%);
-  color: #EFE6D6;
+  background: linear-gradient(135deg, #134E4A 0%, #0D9488 100%);
+  color: #F1F5F9;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-left: 4px solid #38BDF8;
+  border-left: 4px solid #5FD1C1;
   border-radius: 8px;
-  box-shadow: -3px 0 0 #0284C7, 0 4px 10px rgba(0, 0, 0, 0.35);
+  box-shadow: -3px 0 0 #0D9488, 0 4px 10px rgba(0, 0, 0, 0.35);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   font-weight: 700;
 }
 
 .btn-modern-left-3d:hover {
   transform: translateX(1.5px);
-  border-color: #FECB6E;
-  border-left-color: #FFE7B8;
+  border-color: #69DDC9;
+  border-left-color: #A7EFE3;
 }
 
 .btn-modern-left-3d:active {
@@ -187,8 +188,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .btn-outline-cyan:hover {
-  border-color: #38BDF8 !important;
-  color: #7DD3FC !important;
+  border-color: #5FD1C1 !important;
+  color: #8AEADB !important;
 }
 
 .btn-outline-rose:hover {
@@ -202,29 +203,29 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .btn-3d-jupiter-sm {
-  background: linear-gradient(180deg, #FECB6E 0%, #D9A45B 100%);
-  color: #17130C;
-  border: 1px solid rgba(254, 203, 110, 0.65);
-  border-left: 3.5px solid #FFE7B8;
+  background: linear-gradient(180deg, #69DDC9 0%, #2FA79B 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(105, 221, 201, 0.65);
+  border-left: 3.5px solid #A7EFE3;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   font-weight: 700;
 }
 
 .btn-3d-jupiter-sm:hover {
-  border-color: #FFE093;
+  border-color: #8AEADB;
   transform: translateY(-1px);
 }
 
 .btn-3d-row-item {
   background: linear-gradient(180deg, rgba(42, 45, 62, 0.92) 0%, rgba(26, 29, 39, 0.92) 100%);
-  color: #FFD89B;
-  border: 1px solid rgba(254, 203, 110, 0.3);
+  color: #8AEADB;
+  border: 1px solid rgba(105, 221, 201, 0.3);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   font-weight: 400;
 }
 
 .btn-3d-row-item:hover {
-  border-color: #FECB6E;
+  border-color: #69DDC9;
   color: #FFFFFF;
 }
 
@@ -261,9 +262,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
    sharper button outlines, smoother cards, and accessible focus rings.
 -------------------------------------------------------------------------- */
 :root {
-  --pp-gold: #FECB6E;
-  --pp-gold-soft: #FFD89B;
-  --pp-cyan: #38BDF8;
+  --pp-gold: #69DDC9;
+  --pp-gold-soft: #8AEADB;
+  --pp-cyan: #5FD1C1;
   --pp-emerald: #10B981;
   --pp-rose: #FB7185;
   --pp-violet: #A78BFA;
@@ -274,13 +275,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 button, a, input, select, textarea { transition: border-color .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, transform .22s ease, opacity .22s ease; }
 button:not(:disabled):hover, .btn-3d-jupiter-sm:hover, .btn-3d-row-item:hover, .premium-button:hover, .premium-button-ghost:hover {
   animation: ppHueGlow 5s linear infinite;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #FECB6E) 60%, transparent), 0 12px 38px color-mix(in srgb, var(--pp-hover, #FECB6E) 20%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #69DDC9) 60%, transparent), 0 12px 38px color-mix(in srgb, var(--pp-hover, #69DDC9) 20%, transparent);
   transform: translateY(-1px);
 }
 button:active, .btn-3d-jupiter-sm:active, .btn-3d-row-item:active { transform: translateY(0) scale(.985); }
 input:focus, select:focus, textarea:focus {
   border-color: var(--pp-cyan) !important;
-  box-shadow: 0 0 0 1px rgba(56,189,248,.55), 0 0 45px rgba(56,189,248,.16) !important;
+  box-shadow: 0 0 0 1px rgba(95,209,193,.55), 0 0 45px rgba(95,209,193,.16) !important;
   background: rgba(10, 14, 25, .92) !important;
 }
 body:has(input:focus), body:has(textarea:focus), body:has(select:focus) { background-color: #03050d; }
@@ -289,12 +290,12 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 35%, rgba(56,189,248,.08), transparent 30%), rgba(0,0,0,.10);
+  background: radial-gradient(circle at 50% 35%, rgba(95,209,193,.08), transparent 30%), rgba(0,0,0,.10);
   z-index: 1;
 }
 .tooltip-card { border: 1px solid rgba(255,255,255,.12); background: rgba(7,10,18,.94); color: #fff; padding: .45rem .65rem; border-radius: .85rem; box-shadow: 0 18px 60px rgba(0,0,0,.45); font-size: 11px; font-weight: 800; backdrop-filter: blur(18px); }
 .premium-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
-.premium-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(254,203,110,.45), rgba(217,164,91,.45)); border-radius: 999px; }
+.premium-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(105,221,201,.45), rgba(217,164,91,.45)); border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
 
 /* --------------------------------------------------------------------------
@@ -307,7 +308,7 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   align-items: center;
   gap: .35rem;
   margin: 0 0 .45rem .2rem;
-  color: rgba(255,216,155,.92);
+  color: rgba(138,234,219,.92);
   font-size: .72rem;
   font-weight: 900;
   letter-spacing: .04em;
@@ -319,8 +320,8 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   gap: .65rem;
   min-height: 3.15rem;
   border-radius: 1.05rem;
-  border: 1px solid rgba(254,203,110,.24);
-  border-left: 3px solid rgba(254,203,110,.88);
+  border: 1px solid rgba(105,221,201,.24);
+  border-left: 3px solid rgba(105,221,201,.88);
   background: rgba(8,11,20,.78);
   padding: 0 .9rem;
   box-shadow: inset 0 2px 8px rgba(0,0,0,.58), 0 10px 35px rgba(0,0,0,.12);
@@ -342,8 +343,8 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   width: 100%;
   height: 3.15rem;
   border-radius: 1.05rem;
-  border: 1px solid rgba(254,203,110,.24);
-  border-left: 3px solid rgba(56,189,248,.86);
+  border: 1px solid rgba(105,221,201,.24);
+  border-left: 3px solid rgba(95,209,193,.86);
   background: rgba(8,11,20,.78);
   padding: 0 .9rem;
   color: #fff;
@@ -353,14 +354,14 @@ body:has(input:focus)::before, body:has(textarea:focus)::before, body:has(select
   box-shadow: inset 0 2px 8px rgba(0,0,0,.58);
 }
 .pp-field-shell:focus-within, .pp-native-field:focus {
-  border-color: rgba(56,189,248,.72) !important;
-  box-shadow: 0 0 0 1px rgba(56,189,248,.55), 0 0 45px rgba(56,189,248,.16), inset 0 2px 8px rgba(0,0,0,.58) !important;
+  border-color: rgba(95,209,193,.72) !important;
+  box-shadow: 0 0 0 1px rgba(95,209,193,.55), 0 0 45px rgba(95,209,193,.16), inset 0 2px 8px rgba(0,0,0,.58) !important;
 }
-.pp-shuffle-hover { --shuffle-color: #FECB6E; }
+.pp-shuffle-hover { --shuffle-color: #69DDC9; }
 .pp-shuffle-hover:hover {
   animation: ppHueGlow 1.8s steps(5, end) infinite;
-  border-color: var(--pp-hover, #FECB6E) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #FECB6E) 68%, transparent), 0 20px 70px color-mix(in srgb, var(--pp-hover, #FECB6E) 24%, transparent) !important;
+  border-color: var(--pp-hover, #69DDC9) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pp-hover, #69DDC9) 68%, transparent), 0 20px 70px color-mix(in srgb, var(--pp-hover, #69DDC9) 24%, transparent) !important;
 }
 
 button.absolute:hover,
@@ -372,5 +373,5 @@ input[type="date"] { color-scheme: dark !important; }
 input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 1 !important;
   cursor: pointer;
-  filter: invert(84%) sepia(52%) saturate(850%) hue-rotate(345deg) brightness(104%) contrast(97%) drop-shadow(0 0 4px rgba(254,203,110,.85)) !important;
+  filter: invert(84%) sepia(52%) saturate(850%) hue-rotate(345deg) brightness(104%) contrast(97%) drop-shadow(0 0 4px rgba(105,221,201,.85)) !important;
 }

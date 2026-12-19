@@ -142,12 +142,12 @@ export const Budgets: React.FC = () => {
       <div className="glass-card-3d rounded-3xl p-6 border border-white/10 text-white">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold flex items-center gap-2"><Target className="w-5 h-5 text-[#FECB6E]" /> Budgets</h1>
+            <h1 className="text-xl font-bold flex items-center gap-2"><Target className="w-5 h-5 text-[#69DDC9]" /> Budgets</h1>
             <p className="text-sm text-slate-400 mt-1">Track monthly spending per category and get warned before you overshoot.</p>
           </div>
           <button
             onClick={openCreate}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FECB6E] text-[#1A1C25] font-semibold text-sm hover:bg-[#fede95] transition shadow-[0_8px_20px_rgba(254,203,110,0.25)]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#69DDC9] text-[#1A1C25] font-semibold text-sm hover:bg-[#8AEADB] transition shadow-[0_8px_20px_rgba(105,221,201,0.25)]"
           >
             <Plus className="w-4 h-4" /> New Budget
           </button>
@@ -155,11 +155,11 @@ export const Budgets: React.FC = () => {
         <div className="grid gap-4 sm:grid-cols-3 mt-6">
           <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
             <p className="text-xs text-slate-400">Monthly limits</p>
-            <p className="text-lg font-bold mt-1 flex items-center gap-2"><WalletIcon className="w-4 h-4 text-[#FECB6E]" />{formatCurrency(totals.limit, currency)}</p>
+            <p className="text-lg font-bold mt-1 flex items-center gap-2"><WalletIcon className="w-4 h-4 text-[#69DDC9]" />{formatCurrency(totals.limit, currency)}</p>
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
             <p className="text-xs text-slate-400">Projected spend this month</p>
-            <p className="text-lg font-bold mt-1 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-sky-400" />{formatCurrency(totals.spent, currency)}</p>
+            <p className="text-lg font-bold mt-1 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-teal-400" />{formatCurrency(totals.spent, currency)}</p>
           </div>
           <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
             <p className="text-xs text-slate-400">Budgets over threshold</p>
@@ -175,7 +175,7 @@ export const Budgets: React.FC = () => {
           <Target className="w-10 h-10 mx-auto text-[#B8B8AC]" />
           <p className="mt-4 font-semibold">No budgets yet</p>
           <p className="text-sm text-slate-400 mt-1">Create your first category budget to get overspend alerts.</p>
-          <button onClick={openCreate} className="mt-5 px-5 py-2.5 rounded-xl bg-[#FECB6E] text-[#1A1C25] font-semibold text-sm hover:bg-[#fede95] transition">
+          <button onClick={openCreate} className="mt-5 px-5 py-2.5 rounded-xl bg-[#69DDC9] text-[#1A1C25] font-semibold text-sm hover:bg-[#8AEADB] transition">
             <Plus className="w-4 h-4 inline -mt-0.5 mr-1" /> New Budget
           </button>
         </div>
@@ -223,7 +223,7 @@ export const Budgets: React.FC = () => {
       {/* Create / edit modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/65 p-4">
-          <div className="glass-card-3d rounded-2xl max-w-md w-full p-6 text-white border border-[#FECB6E]/40 bg-gradient-to-b from-[#2A2D3E]/95 to-[#1A1D27]/98 shadow-[0_25px_50px_rgba(0,0,0,0.85)]">
+          <div className="glass-card-3d rounded-2xl max-w-md w-full p-6 text-white border border-[#69DDC9]/40 bg-gradient-to-b from-[#1E293B]/95 to-[#1A1D27]/98 shadow-[0_25px_50px_rgba(0,0,0,0.85)]">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold">{editing ? 'Edit Budget' : 'New Budget'}</h2>
               <button onClick={() => setModalOpen(false)} className="p-1.5 rounded-xl bg-[#1A1C25] text-slate-400 hover:text-white transition"><X className="w-4 h-4" /></button>
@@ -234,7 +234,7 @@ export const Budgets: React.FC = () => {
                 <select
                   value={form.category_id}
                   onChange={(e) => setForm((f) => ({ ...f, category_id: e.target.value === 'overall' ? 'overall' : Number(e.target.value) }))}
-                  className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/60 outline-none"
+                  className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/60 outline-none"
                 >
                   <option value="overall" className="bg-[#1A1C25]">Overall (all categories)</option>
                   {categories.map((c) => <option key={c.id} value={c.id} className="bg-[#1A1C25]">{c.name}</option>)}
@@ -246,7 +246,7 @@ export const Budgets: React.FC = () => {
                   <input
                     type="number" min={0} step="0.01" value={form.limit_amount} placeholder="5000"
                     onChange={(e) => setForm((f) => ({ ...f, limit_amount: e.target.value }))}
-                    className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/60 outline-none"
+                    className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/60 outline-none"
                   />
                 </div>
                 <div>
@@ -254,7 +254,7 @@ export const Budgets: React.FC = () => {
                   <select
                     value={form.period}
                     onChange={(e) => setForm((f) => ({ ...f, period: e.target.value as 'monthly' | 'yearly' }))}
-                    className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white focus:border-[#FECB6E]/60 outline-none"
+                    className="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white focus:border-[#69DDC9]/60 outline-none"
                   >
                     <option value="monthly" className="bg-[#1A1C25]">Monthly</option>
                     <option value="yearly" className="bg-[#1A1C25]">Yearly</option>
@@ -266,12 +266,12 @@ export const Budgets: React.FC = () => {
                 <input
                   type="range" min={50} max={100} step={5} value={form.alert_threshold_pct}
                   onChange={(e) => setForm((f) => ({ ...f, alert_threshold_pct: Number(e.target.value) }))}
-                  className="mt-2 w-full accent-[#FECB6E]"
+                  className="mt-2 w-full accent-[#69DDC9]"
                 />
               </div>
               <div className="flex gap-3 pt-1">
                 <button onClick={() => setModalOpen(false)} className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-slate-300 hover:bg-white/10 transition">Cancel</button>
-                <button onClick={save} disabled={saving} className="flex-1 px-4 py-2.5 rounded-xl bg-[#FECB6E] text-[#1A1C25] font-semibold text-sm hover:bg-[#fede95] transition disabled:opacity-60">
+                <button onClick={save} disabled={saving} className="flex-1 px-4 py-2.5 rounded-xl bg-[#69DDC9] text-[#1A1C25] font-semibold text-sm hover:bg-[#8AEADB] transition disabled:opacity-60">
                   {saving ? 'Saving…' : editing ? 'Save changes' : 'Create budget'}
                 </button>
               </div>

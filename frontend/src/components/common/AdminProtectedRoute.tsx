@@ -8,7 +8,7 @@ export const AdminProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ c
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#1A1D27] flex items-center justify-center text-[#FECB6E] font-bold text-xs tracking-wider">
+      <div className="min-h-screen bg-[#1A1D27] flex items-center justify-center text-[#69DDC9] font-bold text-xs tracking-wider">
         VERIFYING ADMINISTRATIVE CREDENTIALS...
       </div>
     );

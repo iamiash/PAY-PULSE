@@ -72,7 +72,7 @@ export const ForgotPassword: React.FC = () => {
   );
 
   return (
-    <AuthShell variant="centered" width="narrow">
+    <AuthShell variant="centered" width="narrow" tone="red">
       <section className="ppa-panel" aria-labelledby="forgot-title">
         <div className="ppa-panel__body">
           <div className="ppa-steps" aria-label={`Step ${step} of 2`}>

@@ -8,12 +8,17 @@ const SIGNATURE = 'Advanced Subscription Management Intelligence';
 
 type Width = 'login' | 'register' | 'narrow';
 
+/** Body-gradient tone: `red` renders the red variant used by register/reset flows. */
+type Tone = 'default' | 'red';
+
 type AuthShellProps = {
   /** `split` = brand panel + form (login/register). `centered` = compact card (reset flows). */
   variant?: 'split' | 'centered';
   width?: Width;
   /** Extra class for the inner scroll container of tall forms. */
   scroll?: boolean;
+  /** Gradient tone for the page background. */
+  tone?: Tone;
   children: React.ReactNode;
 };
 
@@ -139,10 +144,11 @@ const CenterBrand: React.FC = () => (
   </>
 );
 
-export const AuthShell: React.FC<AuthShellProps> = ({ variant = 'split', width = 'narrow', scroll, children }) => {
+export const AuthShell: React.FC<AuthShellProps> = ({ variant = 'split', width = 'narrow', scroll, tone = 'default', children }) => {
+  const pageClass = tone === 'red' ? 'ppa-page ppa-page--red' : 'ppa-page';
   if (variant === 'centered') {
     return (
-      <div className="ppa-page">
+      <div className={pageClass}>
         <div className="ppa-side">
           <div className={`ppa-side__inner${scroll ? ' ppa-side__inner--tall' : ''}`}>
             <div className={`ppa-col ${widthClass[width]} ppa-rise`}>
@@ -156,7 +162,7 @@ export const AuthShell: React.FC<AuthShellProps> = ({ variant = 'split', width =
   }
 
   return (
-    <div className="ppa-page">
+    <div className={pageClass}>
       <div className="ppa-shell">
         <BrandPanel />
         <main className="ppa-side">

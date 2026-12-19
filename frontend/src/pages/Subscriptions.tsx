@@ -186,9 +186,9 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
   return (
     <div className="space-y-6 text-white max-w-7xl mx-auto page-transition pb-10">
       
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#CBA378]/20 pb-4 relative z-10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#4FC1B7]/20 pb-4 relative z-10">
         <div>
-          <h1 className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#EFE6D6] tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#8AEADB] via-[#69DDC9] to-[#F1F5F9] tracking-tight">
             Subscriptions
           </h1>
           <p className="text-xs text-[#B8B8AC] font-medium mt-0.5">
@@ -198,13 +198,13 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
 
         <div className="flex flex-wrap items-center gap-2.5 relative z-20">
           <div className="relative flex-1 sm:w-48">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#CBA378]" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#4FC1B7]" />
             <input
               type="text"
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#171E25] border border-[#CBA378]/30 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-[#B8B8AC] focus:outline-none focus:border-[#FECB6E] transition"
+              className="w-full bg-[#171E25] border border-[#4FC1B7]/30 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-[#B8B8AC] focus:outline-none focus:border-[#69DDC9] transition"
             />
           </div>
 
@@ -212,7 +212,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[#171E25] border border-[#CBA378]/30 rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E] appearance-none cursor-pointer"
+              className="bg-[#171E25] border border-[#4FC1B7]/30 rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9] appearance-none cursor-pointer"
             >
               <option value="nearest_renewal">Sort: Nearest Renewal</option>
               <option value="newest">Sort: Newest First</option>
@@ -221,15 +221,15 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
               <option value="lowest_cost">Sort: Lowest Cost</option>
               <option value="alphabetical">Sort: Alphabetical (A-Z)</option>
             </select>
-            <ArrowUpDown className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#CBA378] pointer-events-none" />
+            <ArrowUpDown className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#4FC1B7] pointer-events-none" />
           </div>
 
-          <div className="bg-[#171E25] p-1 rounded-xl flex border border-[#CBA378]/30">
+          <div className="bg-[#171E25] p-1 rounded-xl flex border border-[#4FC1B7]/30">
             <button
               onClick={() => setViewMode('card')}
               className={`p-1.5 rounded-lg transition ${
                 viewMode === 'card'
-                  ? 'bg-[#FECB6E] text-[#171E25] font-bold shadow-md'
+                  ? 'bg-[#69DDC9] text-[#171E25] font-bold shadow-md'
                   : 'text-[#B8B8AC] hover:text-white'
               }`}
               title="Card View"
@@ -240,7 +240,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
               onClick={() => setViewMode('table')}
               className={`p-1.5 rounded-lg transition ${
                 viewMode === 'table'
-                  ? 'bg-[#FECB6E] text-[#171E25] font-bold shadow-md'
+                  ? 'bg-[#69DDC9] text-[#171E25] font-bold shadow-md'
                   : 'text-[#B8B8AC] hover:text-white'
               }`}
               title="Table View"
@@ -253,7 +253,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             onClick={() => setShowAddModal(true)}
             className="btn-modern-left-3d px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#38BDF8]" /> Add Subscription
+            <Plus className="w-4 h-4 text-[#5FD1C1]" /> Add Subscription
           </button>
         </div>
       </div>
@@ -300,33 +300,33 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <span className="text-[11px] font-bold uppercase tracking-wider">Monthly Cost</span>
             <DollarSign className="w-4 h-4 text-amber-400" />
           </div>
-          <div className="text-2xl font-black text-[#FECB6E]">{formatCurrency(totalMonthlyCost)}</div>
+          <div className="text-2xl font-black text-[#69DDC9]">{formatCurrency(totalMonthlyCost)}</div>
           <p className="text-[10px] text-amber-400 font-semibold mt-1">Click to view monthly breakdown →</p>
         </div>
 
         <div 
           onClick={() => setCostBreakdownModal('yearly')}
-          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#38BDF8] cursor-pointer hover:scale-[1.02] transition-all duration-200"
+          className="glass-card-lighter-zenta p-4 rounded-2xl border-l-4 border-l-[#5FD1C1] cursor-pointer hover:scale-[1.02] transition-all duration-200"
         >
           <div className="flex items-center justify-between text-[#B8B8AC] mb-1">
             <span className="text-[11px] font-bold uppercase tracking-wider">Yearly Cost</span>
-            <CalendarCheck className="w-4 h-4 text-[#38BDF8]" />
+            <CalendarCheck className="w-4 h-4 text-[#5FD1C1]" />
           </div>
-          <div className="text-2xl font-black text-[#38BDF8]">{formatCurrency(totalYearlyCost)}</div>
-          <p className="text-[10px] text-[#38BDF8] font-semibold mt-1">Click to view yearly breakdown →</p>
+          <div className="text-2xl font-black text-[#5FD1C1]">{formatCurrency(totalYearlyCost)}</div>
+          <p className="text-[10px] text-[#5FD1C1] font-semibold mt-1">Click to view yearly breakdown →</p>
         </div>
 
       </div>
 
-      <div className="bg-[#171E25]/90 border border-[#CBA378]/30 p-3.5 rounded-2xl shadow-xl space-y-2">
+      <div className="bg-[#171E25]/90 border border-[#4FC1B7]/30 p-3.5 rounded-2xl shadow-xl space-y-2">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-xs font-black text-[#FECB6E] uppercase tracking-wider">
-            <Filter className="w-3.5 h-3.5 text-[#CBA378]" />
+          <div className="flex items-center gap-1.5 text-xs font-black text-[#69DDC9] uppercase tracking-wider">
+            <Filter className="w-3.5 h-3.5 text-[#4FC1B7]" />
             <span>Subscription Filters</span>
           </div>
           <button
             onClick={resetAllFilters}
-            className="text-[11px] font-bold text-[#B8B8AC] hover:text-[#FECB6E] transition flex items-center gap-1"
+            className="text-[11px] font-bold text-[#B8B8AC] hover:text-[#69DDC9] transition flex items-center gap-1"
           >
             <RefreshCw className="w-3 h-3" /> Reset Filters
           </button>
@@ -338,7 +338,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full bg-[#1F2630] border border-[#CBA378]/30 rounded-xl px-2 py-1 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#1F2630] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="All">All Statuses</option>
               <option value="Active">Active</option>
@@ -354,7 +354,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full bg-[#1F2630] border border-[#CBA378]/30 rounded-xl px-2 py-1 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#1F2630] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="All">All Categories</option>
               <option value="Streaming">Streaming</option>
@@ -372,7 +372,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={billingCycleFilter}
               onChange={(e) => setBillingCycleFilter(e.target.value)}
-              className="w-full bg-[#1F2630] border border-[#CBA378]/30 rounded-xl px-2 py-1 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#1F2630] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="All">All Cycles</option>
               <option value="Weekly">Weekly</option>
@@ -389,7 +389,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={paymentSourceFilter}
               onChange={(e) => setPaymentSourceFilter(e.target.value)}
-              className="w-full bg-[#1F2630] border border-[#CBA378]/30 rounded-xl px-2 py-1 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#1F2630] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="All">All Sources</option>
               <option value="card">Cards</option>
@@ -403,7 +403,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={renewalDateFilter}
               onChange={(e) => setRenewalDateFilter(e.target.value)}
-              className="w-full bg-[#1F2630] border border-[#CBA378]/30 rounded-xl px-2 py-1 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#1F2630] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="All">All Renewal Dates</option>
               <option value="next_7">Next 7 Days</option>
@@ -418,7 +418,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={currencyFilter}
               onChange={(e) => setCurrencyFilter(e.target.value)}
-              className="w-full bg-[#1F2630] border border-[#CBA378]/30 rounded-xl px-2 py-1 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#1F2630] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="All">All Currencies</option>
               <option value="USD">USD ($)</option>
@@ -433,7 +433,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <select
               value={autoRenewalFilter}
               onChange={(e) => setAutoRenewalFilter(e.target.value)}
-              className="w-full bg-[#1F2630] border border-[#CBA378]/30 rounded-xl px-2 py-1 text-xs text-[#EFE6D6] focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#1F2630] border border-[#4FC1B7]/30 rounded-xl px-2 py-1 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="All">All Modes</option>
               <option value="auto">Auto Renewal On</option>
@@ -444,13 +444,13 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
       </div>
 
       {filteredSubscriptions.length === 0 ? (
-        <div className="p-12 text-center glass-card-lighter-zenta rounded-2xl border border-[#CBA378]/20 space-y-3">
-          <XCircle className="w-10 h-10 text-[#CBA378] mx-auto opacity-60" />
+        <div className="p-12 text-center glass-card-lighter-zenta rounded-2xl border border-[#4FC1B7]/20 space-y-3">
+          <XCircle className="w-10 h-10 text-[#4FC1B7] mx-auto opacity-60" />
           <p className="text-sm font-bold text-[#B8B8AC]">{subscriptions.length === 0 ? 'No subscriptions yet - use Add Subscription to create your first one.' : 'No subscriptions found matching the active criteria.'}</p>
           {subscriptions.length > 0 && (
           <button
             onClick={resetAllFilters}
-            className="px-4 py-1.5 rounded-xl bg-[#171E25] text-xs font-bold text-[#FECB6E] border border-[#CBA378]/30 hover:bg-[#222834] transition"
+            className="px-4 py-1.5 rounded-xl bg-[#171E25] text-xs font-bold text-[#69DDC9] border border-[#4FC1B7]/30 hover:bg-[#222834] transition"
           >
             Clear All Filters
           </button>
@@ -479,7 +479,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
 
       {costBreakdownModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
-          <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-2xl relative space-y-4 border border-[#CBA378]/40 bg-[#1A1D27]/98 text-white">
+          <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-2xl relative space-y-4 border border-[#4FC1B7]/40 bg-[#1A1D27]/98 text-white">
             <button 
               onClick={() => setCostBreakdownModal(null)} 
               className="absolute top-4 right-4 p-1 rounded-xl bg-[#171E25] text-[#B8B8AC] hover:text-white"
@@ -488,8 +488,8 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             </button>
 
             <div className="flex items-center gap-2">
-              <DollarSign className="w-5 h-5 text-[#FECB6E]" />
-              <h3 className="text-lg font-black text-[#FECB6E] capitalize">
+              <DollarSign className="w-5 h-5 text-[#69DDC9]" />
+              <h3 className="text-lg font-black text-[#69DDC9] capitalize">
                 Itemized {costBreakdownModal} Cost Breakdown
               </h3>
             </div>
@@ -501,7 +501,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
             <div className="max-h-72 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#CBA378]/20 text-[#B8B8AC] uppercase text-[9px] tracking-wider">
+                  <tr className="border-b border-[#4FC1B7]/20 text-[#B8B8AC] uppercase text-[9px] tracking-wider">
                     <th className="py-2 px-3">Subscription</th>
                     <th className="py-2 px-3">Billing Cycle</th>
                     <th className="py-2 px-3">Original Cost</th>
@@ -510,7 +510,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#CBA378]/10">
+                <tbody className="divide-y divide-[#4FC1B7]/10">
                   {activeSubs.map((sub) => {
                     const originalCost = Number(sub.cost) || 0;
                     const cycle = (sub.billing_cycle || 'Monthly').toLowerCase();
@@ -534,7 +534,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
                         <td className="py-2 px-3 font-bold text-white">{sub.name}</td>
                         <td className="py-2 px-3 text-[#B8B8AC] capitalize">{sub.billing_cycle || 'Monthly'}</td>
                         <td className="py-2 px-3 text-[#B8B8AC]">{sub.currency || 'USD'} {originalCost.toFixed(2)}</td>
-                        <td className="py-2 px-3 text-right font-mono font-bold text-[#FECB6E]">
+                        <td className="py-2 px-3 text-right font-mono font-bold text-[#69DDC9]">
                           {formatCurrency(normalized)}
                         </td>
                       </tr>
@@ -544,9 +544,9 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
               </table>
             </div>
 
-            <div className="pt-3 border-t border-[#CBA378]/20 flex justify-between items-center text-sm font-black">
+            <div className="pt-3 border-t border-[#4FC1B7]/20 flex justify-between items-center text-sm font-black">
               <span>Total Aggregate ({costBreakdownModal === 'monthly' ? 'Monthly' : 'Yearly'}):</span>
-              <span className="text-[#FECB6E] font-mono text-base">
+              <span className="text-[#69DDC9] font-mono text-base">
                 {formatCurrency(costBreakdownModal === 'monthly' ? totalMonthlyCost : totalYearlyCost)}
               </span>
             </div>

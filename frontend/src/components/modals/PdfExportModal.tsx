@@ -52,7 +52,7 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
-      <div className="glass-card-lighter-zenta border border-[#CBA378]/40 rounded-3xl p-6 w-full max-w-md relative text-white space-y-4">
+      <div className="glass-card-lighter-zenta border border-[#4FC1B7]/40 rounded-3xl p-6 w-full max-w-md relative text-white space-y-4">
 
         <button
           onClick={onClose}
@@ -61,8 +61,8 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
           <X className="w-5 h-5"/>
         </button>
 
-        <div className="flex items-center gap-2 border-b border-[#CBA378]/20 pb-3">
-          <FileText className="w-5 h-5 text-[#FECB6E]" />
+        <div className="flex items-center gap-2 border-b border-[#4FC1B7]/20 pb-3">
+          <FileText className="w-5 h-5 text-[#69DDC9]" />
           <h3 className="text-lg font-black text-white">Export Financial PDF</h3>
         </div>
 
@@ -72,7 +72,7 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
             <select
               value={reportType}
               onChange={(e) => setReportType(e.target.value)}
-              className="w-full bg-[#10141D] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#10141D] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="summary">1. Full Complete Summary PDF</option>
               <option value="transactions">2. Monthly Spending Audit PDF</option>
@@ -85,7 +85,7 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
             <select
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
-              className="w-full bg-[#10141D] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+              className="w-full bg-[#10141D] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
             >
               <option value="This Month">This Month</option>
               <option value="Last 3 Months">Last 3 Months</option>
@@ -99,7 +99,7 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(Number(e.target.value))}
-                className="w-full bg-[#10141D] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                className="w-full bg-[#10141D] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
               >
                 <option value={0}>All</option>
                 {categories.map((c) => (
@@ -113,7 +113,7 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full bg-[#10141D] border border-[#CBA378]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECB6E]"
+                className="w-full bg-[#10141D] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#69DDC9]"
               >
                 <option value="All">All</option>
                 <option value="Active">Active</option>
@@ -130,7 +130,7 @@ export const PdfExportModal: React.FC<{ isOpen: boolean; onClose: () => void }> 
             disabled={downloading}
             className="w-full py-3 rounded-xl btn-modern-left-3d text-xs font-black shadow-lg flex items-center justify-center gap-2 mt-4 disabled:opacity-60"
           >
-            {downloading ? <Loader2 className="w-4 h-4 animate-spin text-[#38BDF8]" /> : <Download className="w-4 h-4 text-[#38BDF8]" />} Download PDF Report
+            {downloading ? <Loader2 className="w-4 h-4 animate-spin text-[#5FD1C1]" /> : <Download className="w-4 h-4 text-[#5FD1C1]" />} Download PDF Report
           </button>
         </div>
 

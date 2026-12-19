@@ -5,7 +5,7 @@ export const Footer: React.FC = () => (
     <p className="text-[10px] font-semibold text-slate-500">
       © {new Date().getFullYear()}{' '}
       <span className="font-bold text-slate-400">
-        PAY-<span className="text-[#67E8F9]">PULSE</span>
+        PAY-<span className="text-[#7FE7D9]">PULSE</span>
       </span>{' '}
       <span className="whitespace-nowrap">· Advanced Subscription Management Intelligence</span>
     </p>

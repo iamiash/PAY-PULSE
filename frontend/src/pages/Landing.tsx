@@ -23,19 +23,19 @@ const features = [
     icon: CreditCard,
     title: 'Subscription Tracking',
     desc: 'Consolidate all recurring SaaS, streaming, and utility bills into one organized multi-category table.',
-    tone: 'text-[#67E8F9] bg-[#22D3EE]/10 border-[#22D3EE]/30',
+    tone: 'text-[#7FE7D9] bg-[#69DDC9]/10 border-[#69DDC9]/30',
   },
   {
     icon: BellRing,
     title: 'Renewal Management',
     desc: 'Get timely notification alerts before billing dates to avoid unexpected auto-renewal charges.',
-    tone: 'text-[#93C5FD] bg-[#3B82F6]/10 border-[#3B82F6]/30',
+    tone: 'text-[#A7EFE3] bg-[#3EB5A9]/10 border-[#3EB5A9]/30',
   },
   {
     icon: BarChart3,
     title: 'Spending Analytics',
     desc: 'Gain clarity with monthly projections, category distributions, and multi-currency cost trends.',
-    tone: 'text-[#A5B4FC] bg-[#6366F1]/10 border-[#6366F1]/30',
+    tone: 'text-[#A7EFE3] bg-[#3EB5A9]/10 border-[#3EB5A9]/30',
   },
   {
     icon: PiggyBank,
@@ -46,16 +46,16 @@ const features = [
 ] as const;
 
 const steps = [
-  { icon: PlusCircle, title: 'Add Subscriptions', desc: 'Enter subscription plans, costs, and cycle details.', tone: 'text-[#67E8F9]' },
-  { icon: Wallet, title: 'Connect Payment Sources', desc: 'Link cards, bank accounts, or mobile banking.', tone: 'text-[#93C5FD]' },
-  { icon: TrendingUp, title: 'Track Spending', desc: 'Monitor continuous outgoings and upcoming renewals.', tone: 'text-[#A5B4FC]' },
+  { icon: PlusCircle, title: 'Add Subscriptions', desc: 'Enter subscription plans, costs, and cycle details.', tone: 'text-[#7FE7D9]' },
+  { icon: Wallet, title: 'Connect Payment Sources', desc: 'Link cards, bank accounts, or mobile banking.', tone: 'text-[#A7EFE3]' },
+  { icon: TrendingUp, title: 'Track Spending', desc: 'Monitor continuous outgoings and upcoming renewals.', tone: 'text-[#A7EFE3]' },
   { icon: PiggyBank, title: 'Discover Savings', desc: 'Apply smart insights to trim unnecessary costs.', tone: 'text-[#6EE7B7]' },
 ] as const;
 
 const modalContent = {
   about: {
     title: 'About PAY-PULSE',
-    icon: <Sparkles className="w-4 h-4 text-[#67E8F9]" />,
+    icon: <Sparkles className="w-4 h-4 text-[#7FE7D9]" />,
     body: 'PAY-PULSE empowers individuals and organizations to regain control over recurring digital subscriptions. By consolidating billing cycles, tracking encrypted payment sources, and generating smart savings recommendations, PAY-PULSE turns subscription clutter into structured financial clarity.',
   },
   privacy: {
@@ -65,7 +65,7 @@ const modalContent = {
   },
   terms: {
     title: 'Terms of Service',
-    icon: <CheckCircle2 className="w-4 h-4 text-[#93C5FD]" />,
+    icon: <CheckCircle2 className="w-4 h-4 text-[#A7EFE3]" />,
     body: 'By using PAY-PULSE, you agree to maintain accurate account details. All tracking tools and analytics outputs are provided for informational subscription management purposes.',
   },
   contact: {
@@ -89,7 +89,7 @@ export const Landing: React.FC = () => {
   const modal = activeModal ? modalContent[activeModal] : null;
 
   return (
-    <div className="ppa-page flex flex-col selection:bg-[#22D3EE] selection:text-[#060A14]">
+    <div className="ppa-page flex flex-col selection:bg-[#69DDC9] selection:text-[#060A14]">
       {/* ------------------------------------------------------------ header */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
@@ -98,21 +98,21 @@ export const Landing: React.FC = () => {
               <PulseMark size={18} />
             </span>
             <span className="text-[17px] font-extrabold tracking-tight text-white">
-              PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+              PAY-<span className="bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] bg-clip-text text-transparent">PULSE</span>
             </span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-[12px] font-semibold text-slate-400 md:flex">
-            <button onClick={() => scrollToSection('features')} className="transition-colors hover:text-[#67E8F9]">
+            <button onClick={() => scrollToSection('features')} className="transition-colors hover:text-[#7FE7D9]">
               Features
             </button>
-            <button onClick={() => scrollToSection('how-it-works')} className="transition-colors hover:text-[#67E8F9]">
+            <button onClick={() => scrollToSection('how-it-works')} className="transition-colors hover:text-[#7FE7D9]">
               How It Works
             </button>
-            <button onClick={() => setActiveModal('about')} className="transition-colors hover:text-[#67E8F9]">
+            <button onClick={() => setActiveModal('about')} className="transition-colors hover:text-[#7FE7D9]">
               About
             </button>
-            <button onClick={() => setActiveModal('contact')} className="transition-colors hover:text-[#67E8F9]">
+            <button onClick={() => setActiveModal('contact')} className="transition-colors hover:text-[#7FE7D9]">
               Contact
             </button>
           </nav>
@@ -120,7 +120,7 @@ export const Landing: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <Link
               to="/login"
-              className="rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[12px] font-semibold text-slate-200 transition-all hover:border-[#22D3EE]/50 hover:text-white"
+              className="rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[12px] font-semibold text-slate-200 transition-all hover:border-[#69DDC9]/50 hover:text-white"
             >
               Sign In
             </Link>
@@ -136,24 +136,24 @@ export const Landing: React.FC = () => {
 
       {/* -------------------------------------------------------------- hero */}
       <section className="relative mx-auto flex w-full max-w-5xl flex-col items-center px-4 pb-20 pt-16 text-center sm:pt-20">
-        <div className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-[#2563EB]/12 blur-3xl" />
+        <div className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-[#0E9384]/12 blur-3xl" />
 
         <div className="relative flex flex-col items-center gap-2.5">
           <span className="ppa-mark ppa-mark--lg">
             <PulseMark size={24} />
           </span>
           <span className="text-lg font-extrabold tracking-[0.05em] text-white">
-            PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+            PAY-<span className="bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] bg-clip-text text-transparent">PULSE</span>
           </span>
           <p className="ppa-signature">{SIGNATURE}</p>
         </div>
 
-        <div className="relative mt-7 inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/8 px-3.5 py-1 text-[11px] font-semibold text-[#67E8F9]">
+        <div className="relative mt-7 inline-flex items-center gap-2 rounded-full border border-[#69DDC9]/30 bg-[#69DDC9]/8 px-3.5 py-1 text-[11px] font-semibold text-[#7FE7D9]">
           <Sparkles className="h-3.5 w-3.5" />
           <span>Next-Generation Subscription Management Platform</span>
         </div>
 
-        <h1 className="relative mt-5 max-w-3xl bg-gradient-to-r from-white via-[#DBEAFE] to-[#67E8F9] bg-clip-text text-3xl font-extrabold leading-[1.15] tracking-tight text-transparent sm:text-4xl md:text-[2.75rem]">
+        <h1 className="relative mt-5 max-w-3xl bg-gradient-to-r from-white via-[#D5F5EF] to-[#7FE7D9] bg-clip-text text-3xl font-extrabold leading-[1.15] tracking-tight text-transparent sm:text-4xl md:text-[2.75rem]">
           Take control of every subscription you pay for.
         </h1>
 
@@ -182,7 +182,7 @@ export const Landing: React.FC = () => {
       {/* ---------------------------------------------------------- features */}
       <section id="features" className="mx-auto w-full max-w-6xl px-4 py-14">
         <div className="mb-10 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#67E8F9]">Capabilities</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#7FE7D9]">Capabilities</p>
           <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
             Everything You Need To Master Subscriptions
           </h2>
@@ -207,7 +207,7 @@ export const Landing: React.FC = () => {
       {/* ------------------------------------------------------ how it works */}
       <section id="how-it-works" className="mx-auto w-full max-w-5xl px-4 py-14">
         <div className="mb-10 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#67E8F9]">Simple Workflow</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#7FE7D9]">Simple Workflow</p>
           <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
             How PAY-PULSE Works
           </h2>
@@ -216,7 +216,7 @@ export const Landing: React.FC = () => {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
           {steps.map(({ icon: Icon, title, desc, tone }, index) => (
             <div key={title} className="ppa-panel p-4 text-center">
-              <span className="mx-auto grid h-7 w-7 place-items-center rounded-full bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.4)]">
+              <span className="mx-auto grid h-7 w-7 place-items-center rounded-full bg-gradient-to-b from-[#0E9384] to-[#4FC1B7] text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(14,147,132,0.4)]">
                 {index + 1}
               </span>
               <Icon className={`mx-auto mt-3 h-5 w-5 ${tone}`} strokeWidth={2} />
@@ -236,7 +236,7 @@ export const Landing: React.FC = () => {
                 <PulseMark size={14} />
               </span>
               <span className="text-[13px] font-extrabold text-white">
-                PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+                PAY-<span className="bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] bg-clip-text text-transparent">PULSE</span>
               </span>
             </div>
             <p className="ppa-signature ppa-signature--compact ppa-mt-xs">{SIGNATURE}</p>
@@ -246,7 +246,7 @@ export const Landing: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#67E8F9]">Navigation</p>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7FE7D9]">Navigation</p>
             <ul className="space-y-1.5 text-slate-400">
               <li><button onClick={() => scrollToSection('features')} className="transition hover:text-white">Features</button></li>
               <li><button onClick={() => scrollToSection('how-it-works')} className="transition hover:text-white">How It Works</button></li>
@@ -255,7 +255,7 @@ export const Landing: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#67E8F9]">Legal &amp; Compliance</p>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7FE7D9]">Legal &amp; Compliance</p>
             <ul className="space-y-1.5 text-slate-400">
               <li><button onClick={() => setActiveModal('privacy')} className="transition hover:text-white">Privacy Policy</button></li>
               <li><button onClick={() => setActiveModal('terms')} className="transition hover:text-white">Terms of Service</button></li>
@@ -263,7 +263,7 @@ export const Landing: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#67E8F9]">Support</p>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7FE7D9]">Support</p>
             <ul className="space-y-1.5 text-slate-400">
               <li><button onClick={() => setActiveModal('contact')} className="transition hover:text-white">Contact Us</button></li>
               <li><Link to="/login" className="transition hover:text-white">Account Login</Link></li>

@@ -41,9 +41,9 @@ export const SubscriptionTable: React.FC<Props> = ({ subscriptions, onSelect, on
   };
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-[#CBA378]/30 bg-[#171E25]/90 backdrop-blur-md shadow-2xl">
-      <table className="w-full text-left text-xs text-[#EFE6D6]">
-        <thead className="bg-[#1F2630] text-[10px] uppercase font-extrabold text-[#FECB6E] border-b border-[#CBA378]/20 tracking-wider">
+    <div className="overflow-x-auto rounded-2xl border border-[#4FC1B7]/30 bg-[#171E25]/90 backdrop-blur-md shadow-2xl">
+      <table className="w-full text-left text-xs text-[#F1F5F9]">
+        <thead className="bg-[#1F2630] text-[10px] uppercase font-extrabold text-[#69DDC9] border-b border-[#4FC1B7]/20 tracking-wider">
           <tr>
             <th className="px-4 py-3.5">Service</th>
             <th className="px-4 py-3.5">Plan</th>
@@ -56,7 +56,7 @@ export const SubscriptionTable: React.FC<Props> = ({ subscriptions, onSelect, on
             <th className="px-4 py-3.5 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#CBA378]/10">
+        <tbody className="divide-y divide-[#4FC1B7]/10">
           {subscriptions.map((sub) => (
             <tr
               key={sub.id}
@@ -66,29 +66,29 @@ export const SubscriptionTable: React.FC<Props> = ({ subscriptions, onSelect, on
               <td className="px-4 py-3.5 font-bold text-white">
                 <div className="flex items-center gap-2">
                   {sub.logo_url ? (
-                    <img src={sub.logo_url} alt={sub.name} className="w-6 h-6 rounded-lg object-contain bg-[#171E25] p-0.5 border border-[#CBA378]/20" />
+                    <img src={sub.logo_url} alt={sub.name} className="w-6 h-6 rounded-lg object-contain bg-[#171E25] p-0.5 border border-[#4FC1B7]/20" />
                   ) : (
-                    <div className="w-6 h-6 rounded-lg bg-[#171E25] border border-[#CBA378]/20 flex items-center justify-center">
-                      <Layers className="w-3.5 h-3.5 text-[#FECB6E]" />
+                    <div className="w-6 h-6 rounded-lg bg-[#171E25] border border-[#4FC1B7]/20 flex items-center justify-center">
+                      <Layers className="w-3.5 h-3.5 text-[#69DDC9]" />
                     </div>
                   )}
                   <span>{sub.name}</span>
                 </div>
               </td>
-              <td className="px-4 py-3.5 text-[#FECB6E] font-bold">{sub.plan_type || 'Standard'}</td>
+              <td className="px-4 py-3.5 text-[#69DDC9] font-bold">{sub.plan_type || 'Standard'}</td>
               <td className="px-4 py-3.5 text-[#B8B8AC] font-semibold">{sub.category}</td>
               <td className="px-4 py-3.5 font-black text-white">
                 {sub.currency === 'BDT' ? '৳' : '$'}{sub.cost}
               </td>
               <td className="px-4 py-3.5 text-[#B8B8AC]">{sub.billing_cycle}</td>
-              <td className="px-4 py-3.5 font-semibold text-[#FECB6E]">{formatDate(sub.next_billing_date)}</td>
-              <td className="px-4 py-3.5 font-mono text-[11px] text-cyan-300">{getPaymentSourceText(sub)}</td>
+              <td className="px-4 py-3.5 font-semibold text-[#69DDC9]">{formatDate(sub.next_billing_date)}</td>
+              <td className="px-4 py-3.5 font-mono text-[11px] text-teal-300">{getPaymentSourceText(sub)}</td>
               <td className="px-4 py-3.5">{getStatusBadge(sub.status)}</td>
               <td className="px-4 py-3.5 text-right" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-center justify-end gap-1.5">
                   <button
                     onClick={() => onSelect(sub)}
-                    className="p-1.5 rounded-lg bg-[#222834] text-[#B8B8AC] hover:text-[#38BDF8] hover:bg-[#2A3342] transition border border-[#CBA378]/20"
+                    className="p-1.5 rounded-lg bg-[#222834] text-[#B8B8AC] hover:text-[#5FD1C1] hover:bg-[#2A3342] transition border border-[#4FC1B7]/20"
                     title="View Details"
                   >
                     <Eye className="w-3.5 h-3.5" />
@@ -96,7 +96,7 @@ export const SubscriptionTable: React.FC<Props> = ({ subscriptions, onSelect, on
                   {onEdit && (
                     <button
                       onClick={() => onEdit(sub)}
-                      className="p-1.5 rounded-lg bg-[#222834] text-[#B8B8AC] hover:text-[#FECB6E] hover:bg-[#2A3342] transition border border-[#CBA378]/20"
+                      className="p-1.5 rounded-lg bg-[#222834] text-[#B8B8AC] hover:text-[#69DDC9] hover:bg-[#2A3342] transition border border-[#4FC1B7]/20"
                       title="Edit Subscription"
                     >
                       <Edit3 className="w-3.5 h-3.5" />

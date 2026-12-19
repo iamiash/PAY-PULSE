@@ -231,13 +231,13 @@ export const AdminSubscriptions: React.FC = () => {
 
         <div>
 
-          <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FECB6E] to-[#E0A32E]">
+          <h1 className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-[#69DDC9] to-[#3EB5A9]">
 
             Global Subscription Monitor
 
           </h1>
 
-          <p className="text-xs font-bold text-[#FECB6E] mt-0.5">
+          <p className="text-xs font-bold text-[#69DDC9] mt-0.5">
 
             Cross-account recurring billing registry and platform transaction monitor
 
@@ -249,7 +249,7 @@ export const AdminSubscriptions: React.FC = () => {
           onClick={
             fetchGlobalSubscriptions
           }
-          className="px-4 py-2 rounded-xl bg-[#2A2D3E] border border-[#FECB6E]/40 text-[#FECB6E] text-xs font-bold flex items-center gap-2 hover:bg-[#32364a] transition self-start md:self-auto shadow-md cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#1E293B] border border-[#69DDC9]/40 text-[#69DDC9] text-xs font-bold flex items-center gap-2 hover:bg-[#32364a] transition self-start md:self-auto shadow-md cursor-pointer"
         >
 
           <RefreshCw
@@ -268,7 +268,7 @@ export const AdminSubscriptions: React.FC = () => {
 
       {/* FILTERS */}
 
-      <div className="glass-card-lighter-zenta p-4 rounded-3xl border border-[#CBA378]/30 space-y-3 shadow-xl">
+      <div className="glass-card-lighter-zenta p-4 rounded-3xl border border-[#4FC1B7]/30 space-y-3 shadow-xl">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
 
@@ -281,7 +281,7 @@ export const AdminSubscriptions: React.FC = () => {
                 e.target.value
               )
             }
-            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E]"
+            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#4FC1B7]/20 focus:outline-none focus:border-[#69DDC9]"
           />
 
           <input
@@ -293,7 +293,7 @@ export const AdminSubscriptions: React.FC = () => {
                 e.target.value
               )
             }
-            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E]"
+            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#4FC1B7]/20 focus:outline-none focus:border-[#69DDC9]"
           />
 
           <select
@@ -303,7 +303,7 @@ export const AdminSubscriptions: React.FC = () => {
                 e.target.value
               )
             }
-            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E]"
+            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#4FC1B7]/20 focus:outline-none focus:border-[#69DDC9]"
           >
 
             <option value="ALL">
@@ -335,7 +335,7 @@ export const AdminSubscriptions: React.FC = () => {
                 e.target.value
               )
             }
-            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E]"
+            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#4FC1B7]/20 focus:outline-none focus:border-[#69DDC9]"
           >
 
             <option value="ALL">
@@ -375,7 +375,7 @@ export const AdminSubscriptions: React.FC = () => {
                 e.target.value
               )
             }
-            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E]"
+            className="bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-2xl border border-[#4FC1B7]/20 focus:outline-none focus:border-[#69DDC9]"
           >
 
             <option value="ALL">
@@ -402,9 +402,9 @@ export const AdminSubscriptions: React.FC = () => {
 
       {/* SERVICE USAGE SUMMARY */}
 
-      <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#CBA378]/30 shadow-xl">
+      <div className="glass-card-lighter-zenta p-5 rounded-3xl border border-[#4FC1B7]/30 shadow-xl">
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#CBA378]/20 pb-3 mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#4FC1B7]/20 pb-3 mb-4">
 
           <div>
 
@@ -424,7 +424,7 @@ export const AdminSubscriptions: React.FC = () => {
 
           <div className="text-right">
 
-            <span className="text-[10px] font-black uppercase text-[#FECB6E]">
+            <span className="text-[10px] font-black uppercase text-[#69DDC9]">
 
               {subscriptions.length}
               {' '}
@@ -446,7 +446,7 @@ export const AdminSubscriptions: React.FC = () => {
 
         {loading ? (
 
-          <div className="py-8 text-center text-[#FECB6E] text-xs font-bold">
+          <div className="py-8 text-center text-[#69DDC9] text-xs font-bold">
 
             Calculating real subscription usage...
 
@@ -469,7 +469,7 @@ export const AdminSubscriptions: React.FC = () => {
 
                 <div
                   key={group.service}
-                  className="p-4 rounded-2xl bg-[#141620] border border-[#CBA378]/20 hover:border-[#FECB6E]/40 transition"
+                  className="p-4 rounded-2xl bg-[#141620] border border-[#4FC1B7]/20 hover:border-[#69DDC9]/40 transition"
                 >
 
                   <div className="flex items-start justify-between gap-3">
@@ -522,10 +522,10 @@ export const AdminSubscriptions: React.FC = () => {
 
                           <div
                             key={userId}
-                            className="px-2 py-1.5 rounded-lg bg-[#2A2D3E] border border-[#FECB6E]/10"
+                            className="px-2 py-1.5 rounded-lg bg-[#1E293B] border border-[#69DDC9]/10"
                           >
 
-                            <p className="text-[9px] font-mono font-bold text-[#FECB6E]">
+                            <p className="text-[9px] font-mono font-bold text-[#69DDC9]">
 
                               {userId}
 
@@ -579,9 +579,9 @@ export const AdminSubscriptions: React.FC = () => {
 
       {/* DETAILED REGISTRY */}
 
-      <div className="glass-card-lighter-zenta rounded-3xl border border-[#CBA378]/30 overflow-hidden shadow-xl">
+      <div className="glass-card-lighter-zenta rounded-3xl border border-[#4FC1B7]/30 overflow-hidden shadow-xl">
 
-        <div className="px-4 py-3 border-b border-[#CBA378]/20 flex items-center justify-between">
+        <div className="px-4 py-3 border-b border-[#4FC1B7]/20 flex items-center justify-between">
 
           <div>
 
@@ -599,7 +599,7 @@ export const AdminSubscriptions: React.FC = () => {
 
           </div>
 
-          <span className="text-[10px] font-mono font-bold text-[#FECB6E]">
+          <span className="text-[10px] font-mono font-bold text-[#69DDC9]">
 
             {subscriptions.length}
             {' '}
@@ -615,7 +615,7 @@ export const AdminSubscriptions: React.FC = () => {
 
             <thead>
 
-              <tr className="border-b border-[#CBA378]/20 bg-[#141620]/80 text-[10px] font-black text-[#FECB6E] uppercase tracking-wider">
+              <tr className="border-b border-[#4FC1B7]/20 bg-[#141620]/80 text-[10px] font-black text-[#69DDC9] uppercase tracking-wider">
 
                 <th className="py-3.5 px-4">
                   User ID
@@ -657,7 +657,7 @@ export const AdminSubscriptions: React.FC = () => {
 
             </thead>
 
-            <tbody className="divide-y divide-[#CBA378]/10 text-xs font-semibold text-slate-200">
+            <tbody className="divide-y divide-[#4FC1B7]/10 text-xs font-semibold text-slate-200">
 
               {loading ? (
 
@@ -665,7 +665,7 @@ export const AdminSubscriptions: React.FC = () => {
 
                   <td
                     colSpan={9}
-                    className="py-8 text-center text-[#FECB6E] font-bold"
+                    className="py-8 text-center text-[#69DDC9] font-bold"
                   >
 
                     Fetching Global Subscriptions...
@@ -696,10 +696,10 @@ export const AdminSubscriptions: React.FC = () => {
 
                     <tr
                       key={s.id}
-                      className="hover:bg-[#2A2D3E]/50 transition"
+                      className="hover:bg-[#1E293B]/50 transition"
                     >
 
-                      <td className="py-3 px-4 font-mono font-bold text-[#FECB6E] whitespace-nowrap">
+                      <td className="py-3 px-4 font-mono font-bold text-[#69DDC9] whitespace-nowrap">
 
                         {s.user_id}
 

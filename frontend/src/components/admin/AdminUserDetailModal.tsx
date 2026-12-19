@@ -147,15 +147,15 @@ export const AdminUserDetailModal: React.FC<
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
 
-      <div className="w-full max-w-4xl bg-[#1A1D27] border border-[#FECB6E]/40 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-4xl bg-[#1A1D27] border border-[#69DDC9]/40 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
 
         {/* HEADER */}
 
-        <div className="p-5 border-b border-[#FECB6E]/20 flex items-center justify-between bg-[#141620]">
+        <div className="p-5 border-b border-[#69DDC9]/20 flex items-center justify-between bg-[#141620]">
 
           <div className="flex items-center gap-3">
 
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FFD89B] to-[#FECB6E] flex items-center justify-center font-black text-[#1A1D27] text-lg shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#8AEADB] to-[#69DDC9] flex items-center justify-center font-black text-[#1A1D27] text-lg shadow-md">
 
               {data?.overview?.full_name?.[0] || 'U'}
 
@@ -170,7 +170,7 @@ export const AdminUserDetailModal: React.FC<
 
               </h2>
 
-              <p className="text-xs font-mono font-bold text-[#FECB6E]">
+              <p className="text-xs font-mono font-bold text-[#69DDC9]">
 
                 {data?.overview?.user_id || ''}
 
@@ -182,7 +182,7 @@ export const AdminUserDetailModal: React.FC<
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-[#2A2D3E] text-slate-400 hover:text-white transition cursor-pointer"
+            className="p-2 rounded-xl bg-[#1E293B] text-slate-400 hover:text-white transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -191,7 +191,7 @@ export const AdminUserDetailModal: React.FC<
 
         {/* TABS */}
 
-        <div className="flex items-center gap-1 p-2 bg-[#141620]/60 border-b border-[#FECB6E]/10 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1 p-2 bg-[#141620]/60 border-b border-[#69DDC9]/10 overflow-x-auto scrollbar-none">
 
           {tabs.map((tab) => {
 
@@ -205,8 +205,8 @@ export const AdminUserDetailModal: React.FC<
                 }
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === tab.key
-                    ? 'bg-gradient-to-r from-[#FFD89B] to-[#FECB6E] text-[#171E25] shadow-md'
-                    : 'text-[#B8B8AC] hover:text-white hover:bg-[#2A2D3E]'
+                    ? 'bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] shadow-md'
+                    : 'text-[#B8B8AC] hover:text-white hover:bg-[#1E293B]'
                 }`}
               >
 
@@ -227,7 +227,7 @@ export const AdminUserDetailModal: React.FC<
 
           {loading ? (
 
-            <div className="py-12 text-center text-[#FECB6E] font-bold">
+            <div className="py-12 text-center text-[#69DDC9] font-bold">
 
               Fetching real user profile from database...
 
@@ -245,7 +245,7 @@ export const AdminUserDetailModal: React.FC<
 
               <button
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl bg-[#2A2D3E] border border-[#FECB6E]/30 text-[#FECB6E] text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-[#1E293B] border border-[#69DDC9]/30 text-[#69DDC9] text-xs font-bold"
               >
                 Close
               </button>
@@ -267,7 +267,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         User ID
 
@@ -283,7 +283,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         Name
 
@@ -299,7 +299,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase flex items-center gap-1">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase flex items-center gap-1">
 
                         <Lock className="w-3 h-3 text-amber-400" />
 
@@ -317,7 +317,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase flex items-center gap-1">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase flex items-center gap-1">
 
                         <Lock className="w-3 h-3 text-amber-400" />
 
@@ -335,7 +335,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         Status
 
@@ -359,13 +359,13 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         Role
 
                       </span>
 
-                      <p className="text-sm font-bold text-indigo-400">
+                      <p className="text-sm font-bold text-teal-400">
 
                         {data.overview.role}
 
@@ -375,7 +375,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         Created date
 
@@ -391,7 +391,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         Last login
 
@@ -407,7 +407,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         Last active
 
@@ -423,7 +423,7 @@ export const AdminUserDetailModal: React.FC<
 
                     <div className="p-4 rounded-2xl bg-[#141620] border border-slate-700/50 space-y-1">
 
-                      <span className="text-[10px] font-extrabold text-[#FECB6E] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#69DDC9] uppercase">
 
                         Email verified
 
@@ -443,7 +443,7 @@ export const AdminUserDetailModal: React.FC<
 
                   {/* ADMIN ACTIONS */}
 
-                  <div className="p-4 rounded-2xl bg-[#2A2D3E] border border-[#FECB6E]/30 flex flex-wrap items-center justify-between gap-3">
+                  <div className="p-4 rounded-2xl bg-[#1E293B] border border-[#69DDC9]/30 flex flex-wrap items-center justify-between gap-3">
 
                     <span className="text-xs font-bold text-white">
 
@@ -492,7 +492,7 @@ export const AdminUserDetailModal: React.FC<
                             'FORCE_LOGOUT'
                           )
                         }
-                        className="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-500/40 text-xs font-bold hover:bg-sky-500/30 transition flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-teal-500/20 text-teal-400 border border-teal-500/40 text-xs font-bold hover:bg-teal-500/30 transition flex items-center gap-1.5 cursor-pointer"
                       >
 
                         <LogOut className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ export const AdminUserDetailModal: React.FC<
 
                 <div className="space-y-3">
 
-                  <h3 className="text-xs font-extrabold text-[#FECB6E] uppercase">
+                  <h3 className="text-xs font-extrabold text-[#69DDC9] uppercase">
 
                     Subscriptions
 
@@ -591,7 +591,7 @@ export const AdminUserDetailModal: React.FC<
 
                         </div>
 
-                        <span className="font-mono font-bold text-[#FECB6E] whitespace-nowrap">
+                        <span className="font-mono font-bold text-[#69DDC9] whitespace-nowrap">
 
                           {s.currency || 'USD'}
                           {' '}
@@ -617,7 +617,7 @@ export const AdminUserDetailModal: React.FC<
 
                 <div className="space-y-4">
 
-                  <h3 className="text-xs font-extrabold text-[#FECB6E] uppercase">
+                  <h3 className="text-xs font-extrabold text-[#69DDC9] uppercase">
 
                     Wallet Accounts
 
@@ -742,7 +742,7 @@ export const AdminUserDetailModal: React.FC<
 
                 <div className="space-y-3">
 
-                  <h3 className="text-xs font-extrabold text-[#FECB6E] uppercase">
+                  <h3 className="text-xs font-extrabold text-[#69DDC9] uppercase">
 
                     Activity Stream
 
@@ -814,7 +814,7 @@ export const AdminUserDetailModal: React.FC<
 
                 <div className="space-y-3">
 
-                  <h3 className="text-xs font-extrabold text-[#FECB6E] uppercase">
+                  <h3 className="text-xs font-extrabold text-[#69DDC9] uppercase">
 
                     Security Events
 
@@ -878,7 +878,7 @@ export const AdminUserDetailModal: React.FC<
 
                 <div className="space-y-3">
 
-                  <h3 className="text-xs font-extrabold text-[#FECB6E] uppercase">
+                  <h3 className="text-xs font-extrabold text-[#69DDC9] uppercase">
 
                     Audit Trail
 
@@ -905,7 +905,7 @@ export const AdminUserDetailModal: React.FC<
 
                           <div>
 
-                            <p className="font-bold text-indigo-400">
+                            <p className="font-bold text-teal-400">
 
                               {aud.action}
 
