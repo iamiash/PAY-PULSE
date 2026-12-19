@@ -1,74 +1,132 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  CreditCard, 
-  BellRing, 
-  BarChart3, 
-  PiggyBank, 
-  PlusCircle, 
-  Wallet, 
-  TrendingUp, 
-  Sparkles, 
-  ArrowRight, 
-  ShieldCheck, 
-  X,
+import {
+  ArrowRight,
+  BarChart3,
+  BellRing,
   CheckCircle2,
-  Lock
+  CreditCard,
+  Lock,
+  PiggyBank,
+  PlusCircle,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Wallet,
 } from 'lucide-react';
+import { PulseMark } from '../components/auth/PulseMark';
+
+const SIGNATURE = 'Advanced Subscription Management Intelligence';
+
+const features = [
+  {
+    icon: CreditCard,
+    title: 'Subscription Tracking',
+    desc: 'Consolidate all recurring SaaS, streaming, and utility bills into one organized multi-category table.',
+    tone: 'text-[#67E8F9] bg-[#22D3EE]/10 border-[#22D3EE]/30',
+  },
+  {
+    icon: BellRing,
+    title: 'Renewal Management',
+    desc: 'Get timely notification alerts before billing dates to avoid unexpected auto-renewal charges.',
+    tone: 'text-[#93C5FD] bg-[#3B82F6]/10 border-[#3B82F6]/30',
+  },
+  {
+    icon: BarChart3,
+    title: 'Spending Analytics',
+    desc: 'Gain clarity with monthly projections, category distributions, and multi-currency cost trends.',
+    tone: 'text-[#A5B4FC] bg-[#6366F1]/10 border-[#6366F1]/30',
+  },
+  {
+    icon: PiggyBank,
+    title: 'Smart Savings',
+    desc: 'Uncover duplicate services, idle subscriptions, and annual billing discount recommendations.',
+    tone: 'text-[#6EE7B7] bg-[#10B981]/10 border-[#10B981]/30',
+  },
+] as const;
+
+const steps = [
+  { icon: PlusCircle, title: 'Add Subscriptions', desc: 'Enter subscription plans, costs, and cycle details.', tone: 'text-[#67E8F9]' },
+  { icon: Wallet, title: 'Connect Payment Sources', desc: 'Link cards, bank accounts, or mobile banking.', tone: 'text-[#93C5FD]' },
+  { icon: TrendingUp, title: 'Track Spending', desc: 'Monitor continuous outgoings and upcoming renewals.', tone: 'text-[#A5B4FC]' },
+  { icon: PiggyBank, title: 'Discover Savings', desc: 'Apply smart insights to trim unnecessary costs.', tone: 'text-[#6EE7B7]' },
+] as const;
+
+const modalContent = {
+  about: {
+    title: 'About PAY-PULSE',
+    icon: <Sparkles className="w-4 h-4 text-[#67E8F9]" />,
+    body: 'PAY-PULSE empowers individuals and organizations to regain control over recurring digital subscriptions. By consolidating billing cycles, tracking encrypted payment sources, and generating smart savings recommendations, PAY-PULSE turns subscription clutter into structured financial clarity.',
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    icon: <Lock className="w-4 h-4 text-[#6EE7B7]" />,
+    body: 'Your privacy is paramount. PAY-PULSE encrypts sensitive payment account references using Fernet symmetric encryption and bcrypt password hashing. We do not sell or expose user financial data to third parties.',
+  },
+  terms: {
+    title: 'Terms of Service',
+    icon: <CheckCircle2 className="w-4 h-4 text-[#93C5FD]" />,
+    body: 'By using PAY-PULSE, you agree to maintain accurate account details. All tracking tools and analytics outputs are provided for informational subscription management purposes.',
+  },
+  contact: {
+    title: 'Contact Support',
+    icon: null,
+    body: 'Have questions or suggestions? Reach out to our team at:',
+  },
+} as const;
+
+type ModalKey = keyof typeof modalContent;
 
 export const Landing: React.FC = () => {
   const navigate = useNavigate();
-  const [activeModal, setActiveModal] = useState<'privacy' | 'terms' | 'about' | 'contact' | null>(null);
+  const [activeModal, setActiveModal] = useState<ModalKey | null>(null);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const modal = activeModal ? modalContent[activeModal] : null;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#2C2927] via-[#2E4C63] to-[#171E25] text-[#EFE6D6] flex flex-col selection:bg-[#FECB6E] selection:text-[#171E25] font-sans">
-      
-      {/* Header Navigation */}
-      <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#171E25]/80 border-b border-[#CBA378]/20 transition-all duration-300">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          
-          {/* Logo Branding */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FFD89B] via-[#FECB6E] to-[#19547B] flex items-center justify-center text-[#171E25] font-black text-lg shadow-lg shadow-[#FECB6E]/20 transition-transform duration-300 group-hover:scale-105">
-              P
-            </div>
-            <span className="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#EFE6D6]">
-              PayPulse
+    <div className="ppa-page flex flex-col selection:bg-[#22D3EE] selection:text-[#060A14]">
+      {/* ------------------------------------------------------------ header */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-950/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+          <Link to="/" className="group flex items-center gap-2.5">
+            <span className="ppa-mark h-9 w-9">
+              <PulseMark size={18} />
+            </span>
+            <span className="text-[17px] font-extrabold tracking-tight text-white">
+              PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
             </span>
           </Link>
 
-          {/* Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-[#B8B8AC]">
-            <button onClick={() => scrollToSection('features')} className="hover:text-[#FECB6E] transition-colors">
+          <nav className="hidden items-center gap-6 text-[12px] font-semibold text-slate-400 md:flex">
+            <button onClick={() => scrollToSection('features')} className="transition-colors hover:text-[#67E8F9]">
               Features
             </button>
-            <button onClick={() => scrollToSection('how-it-works')} className="hover:text-[#FECB6E] transition-colors">
+            <button onClick={() => scrollToSection('how-it-works')} className="transition-colors hover:text-[#67E8F9]">
               How It Works
             </button>
-            <button onClick={() => setActiveModal('about')} className="hover:text-[#FECB6E] transition-colors">
+            <button onClick={() => setActiveModal('about')} className="transition-colors hover:text-[#67E8F9]">
               About
             </button>
-            <button onClick={() => setActiveModal('contact')} className="hover:text-[#FECB6E] transition-colors">
+            <button onClick={() => setActiveModal('contact')} className="transition-colors hover:text-[#67E8F9]">
               Contact
             </button>
           </nav>
 
-          {/* Header Action Buttons */}
-          <div className="flex items-center gap-3">
-            <Link 
-              to="/login" 
-              className="px-3.5 py-1.5 rounded-lg border border-[#CBA378]/40 hover:border-[#FECB6E] text-xs font-bold text-[#EFE6D6] hover:text-[#FECB6E] transition-all duration-200"
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/login"
+              className="rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[12px] font-semibold text-slate-200 transition-all hover:border-[#22D3EE]/50 hover:text-white"
             >
               Sign In
             </Link>
-            <Link 
-              to="/register" 
-              className="px-4 py-1.5 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase tracking-wider transition-transform hover:scale-105"
+            <Link
+              to="/register"
+              className="ppa-btn ppa-btn--primary ppa-btn--sm"
             >
               Get Started
             </Link>
@@ -76,276 +134,189 @@ export const Landing: React.FC = () => {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative pt-16 pb-20 px-4 max-w-5xl mx-auto text-center flex flex-col items-center justify-center">
-        
-        {/* Glow Overlay */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#FECB6E]/10 rounded-full blur-3xl pointer-events-none" />
+      {/* -------------------------------------------------------------- hero */}
+      <section className="relative mx-auto flex w-full max-w-5xl flex-col items-center px-4 pb-20 pt-16 text-center sm:pt-20">
+        <div className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-[#2563EB]/12 blur-3xl" />
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1817]/80 border border-[#FECB6E]/30 text-[11px] font-semibold text-[#FECB6E] mb-6 shadow-inner">
-          <Sparkles className="w-3.5 h-3.5 text-[#FECB6E]" />
+        <div className="relative flex flex-col items-center gap-2.5">
+          <span className="ppa-mark ppa-mark--lg">
+            <PulseMark size={24} />
+          </span>
+          <span className="text-lg font-extrabold tracking-[0.05em] text-white">
+            PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+          </span>
+          <p className="ppa-signature">{SIGNATURE}</p>
+        </div>
+
+        <div className="relative mt-7 inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/8 px-3.5 py-1 text-[11px] font-semibold text-[#67E8F9]">
+          <Sparkles className="h-3.5 w-3.5" />
           <span>Next-Generation Subscription Management Platform</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#EFE6D6] to-[#CBA378] leading-tight max-w-3xl mb-4">
+        <h1 className="relative mt-5 max-w-3xl bg-gradient-to-r from-white via-[#DBEAFE] to-[#67E8F9] bg-clip-text text-3xl font-extrabold leading-[1.15] tracking-tight text-transparent sm:text-4xl md:text-[2.75rem]">
           Take control of every subscription you pay for.
         </h1>
 
-        <p className="text-sm sm:text-base text-[#B8B8AC] max-w-2xl font-normal leading-relaxed mb-8">
-          Track subscriptions, monitor renewal dates, manage payment sources, analyze spending, and discover potential savings—all in one high-precision workspace.
+        <p className="relative mt-4 max-w-2xl text-[13px] leading-relaxed text-slate-400 sm:text-sm">
+          Track subscriptions, monitor renewal dates, manage payment sources, analyze spending, and discover
+          potential savings — all in one high-precision workspace.
         </p>
 
-        {/* Hero CTA Action */}
-        <div className="flex flex-col sm:flex-row items-center gap-4">
-          <button 
+        <div className="relative mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+          <button
             onClick={() => navigate('/login')}
-            className="w-full sm:w-auto px-8 py-3 rounded-xl btn-modern-left-3d text-sm font-black flex items-center justify-center gap-2 group shadow-xl"
+            className="ppa-btn ppa-btn--primary w-full sm:w-auto"
           >
-            <span>Get Started Free</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            Get Started Free
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </button>
-          <button 
+          <button
             onClick={() => scrollToSection('features')}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1A1817]/80 border border-[#CBA378]/30 hover:border-[#FECB6E] text-xs font-bold text-[#EFE6D6] hover:text-[#FECB6E] transition-all"
+            className="ppa-btn ppa-btn--ghost w-full sm:w-auto"
           >
             Explore Features
           </button>
         </div>
       </section>
 
-      {/* Feature Section (4 Blocks) */}
-      <section id="features" className="py-16 px-4 max-w-6xl mx-auto w-full">
-        <div className="text-center space-y-1 mb-12">
-          <p className="text-[10px] font-bold text-[#FECB6E] uppercase tracking-widest">Capabilities</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#EFE6D6] via-[#CBA378] to-[#C86D39]">
+      {/* ---------------------------------------------------------- features */}
+      <section id="features" className="mx-auto w-full max-w-6xl px-4 py-14">
+        <div className="mb-10 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#67E8F9]">Capabilities</p>
+          <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
             Everything You Need To Master Subscriptions
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          
-          {/* Feature 1 */}
-          <div className="glass-card-lighter-zenta p-5 rounded-2xl border-t-2 border-t-[#38BDF8] space-y-3 transition-transform hover:-translate-y-1 duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/10 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8]">
-              <CreditCard className="w-5 h-5" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {features.map(({ icon: Icon, title, desc, tone }) => (
+            <div
+              key={title}
+              className="ppa-panel group p-5 transition-transform duration-200 hover:-translate-y-1"
+            >
+              <span className={`grid h-10 w-10 place-items-center rounded-xl border ${tone}`}>
+                <Icon className="h-5 w-5" strokeWidth={2} />
+              </span>
+              <h3 className="mt-3.5 text-[13.5px] font-bold text-white">{title}</h3>
+              <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-400">{desc}</p>
             </div>
-            <h3 className="text-base font-bold text-white">Subscription Tracking</h3>
-            <p className="text-xs text-[#B8B8AC] leading-relaxed">
-              Consolidate all recurring SaaS, streaming, and utility bills into one organized multi-category table.
-            </p>
-          </div>
-
-          {/* Feature 2 */}
-          <div className="glass-card-lighter-zenta p-5 rounded-2xl border-t-2 border-t-[#F59E0B] space-y-3 transition-transform hover:-translate-y-1 duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#F59E0B]/10 border border-[#F59E0B]/30 flex items-center justify-center text-[#F59E0B]">
-              <BellRing className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-white">Renewal Management</h3>
-            <p className="text-xs text-[#B8B8AC] leading-relaxed">
-              Get timely notification alerts before billing dates to avoid unexpected auto-renewal charges.
-            </p>
-          </div>
-
-          {/* Feature 3 */}
-          <div className="glass-card-lighter-zenta p-5 rounded-2xl border-t-2 border-t-[#A78BFA] space-y-3 transition-transform hover:-translate-y-1 duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#A78BFA]/10 border border-[#A78BFA]/30 flex items-center justify-center text-[#A78BFA]">
-              <BarChart3 className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-white">Spending Analytics</h3>
-            <p className="text-xs text-[#B8B8AC] leading-relaxed">
-              Gain clarity with monthly projections, category distributions, and multi-currency cost trends.
-            </p>
-          </div>
-
-          {/* Feature 4 */}
-          <div className="glass-card-lighter-zenta p-5 rounded-2xl border-t-2 border-t-[#10B981] space-y-3 transition-transform hover:-translate-y-1 duration-200">
-            <div className="w-10 h-10 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 flex items-center justify-center text-[#10B981]">
-              <PiggyBank className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-white">Smart Savings</h3>
-            <p className="text-xs text-[#B8B8AC] leading-relaxed">
-              Uncover duplicate services, idle subscriptions, and annual billing discount recommendations.
-            </p>
-          </div>
-
+          ))}
         </div>
       </section>
 
-      {/* How It Works Flow Chart Section */}
-      <section id="how-it-works" className="py-16 px-4 max-w-5xl mx-auto w-full">
-        <div className="text-center space-y-1 mb-12">
-          <p className="text-[10px] font-bold text-[#FECB6E] uppercase tracking-widest">Simple Workflow</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#EFE6D6]">How PayPulse Works</h2>
+      {/* ------------------------------------------------------ how it works */}
+      <section id="how-it-works" className="mx-auto w-full max-w-5xl px-4 py-14">
+        <div className="mb-10 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#67E8F9]">Simple Workflow</p>
+          <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            How PAY-PULSE Works
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 relative">
-          
-          {/* Step 1 */}
-          <div className="glass-card-lighter-zenta p-4 rounded-2xl text-center space-y-2 relative">
-            <div className="w-8 h-8 rounded-full bg-[#FECB6E] text-[#171E25] font-black text-xs flex items-center justify-center mx-auto shadow-md">
-              1
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+          {steps.map(({ icon: Icon, title, desc, tone }, index) => (
+            <div key={title} className="ppa-panel p-4 text-center">
+              <span className="mx-auto grid h-7 w-7 place-items-center rounded-full bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(37,99,235,0.4)]">
+                {index + 1}
+              </span>
+              <Icon className={`mx-auto mt-3 h-5 w-5 ${tone}`} strokeWidth={2} />
+              <h4 className="mt-2 text-[12.5px] font-bold text-white">{title}</h4>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{desc}</p>
             </div>
-            <PlusCircle className="w-6 h-6 text-[#38BDF8] mx-auto" />
-            <h4 className="text-xs font-bold text-white">Add Subscriptions</h4>
-            <p className="text-[11px] text-[#B8B8AC]">Enter subscription plans, costs, and cycle details.</p>
-          </div>
-
-          {/* Step 2 */}
-          <div className="glass-card-lighter-zenta p-4 rounded-2xl text-center space-y-2 relative">
-            <div className="w-8 h-8 rounded-full bg-[#FECB6E] text-[#171E25] font-black text-xs flex items-center justify-center mx-auto shadow-md">
-              2
-            </div>
-            <Wallet className="w-6 h-6 text-[#F59E0B] mx-auto" />
-            <h4 className="text-xs font-bold text-white">Connect Payment Sources</h4>
-            <p className="text-[11px] text-[#B8B8AC]">Link cards, bank accounts, or mobile banking.</p>
-          </div>
-
-          {/* Step 3 */}
-          <div className="glass-card-lighter-zenta p-4 rounded-2xl text-center space-y-2 relative">
-            <div className="w-8 h-8 rounded-full bg-[#FECB6E] text-[#171E25] font-black text-xs flex items-center justify-center mx-auto shadow-md">
-              3
-            </div>
-            <TrendingUp className="w-6 h-6 text-[#A78BFA] mx-auto" />
-            <h4 className="text-xs font-bold text-white">Track Spending</h4>
-            <p className="text-[11px] text-[#B8B8AC]">Monitor continuous outgoings and upcoming renewals.</p>
-          </div>
-
-          {/* Step 4 */}
-          <div className="glass-card-lighter-zenta p-4 rounded-2xl text-center space-y-2 relative">
-            <div className="w-8 h-8 rounded-full bg-[#FECB6E] text-[#171E25] font-black text-xs flex items-center justify-center mx-auto shadow-md">
-              4
-            </div>
-            <PiggyBank className="w-6 h-6 text-[#10B981] mx-auto" />
-            <h4 className="text-xs font-bold text-white">Discover Savings</h4>
-            <p className="text-[11px] text-[#B8B8AC]">Apply smart insights to trim unnecessary costs.</p>
-          </div>
-
+          ))}
         </div>
       </section>
 
-      {/* Footer Section */}
-      <footer className="mt-auto border-t border-[#CBA378]/20 bg-[#171E25]/90 py-10 px-4 text-xs">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-          
-          <div className="space-y-2 md:col-span-1">
+      {/* ------------------------------------------------------------ footer */}
+      <footer className="mt-auto border-t border-white/10 bg-ink-950/70 px-4 py-10 text-[11px]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-4">
+          <div className="md:col-span-1">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-[#FECB6E] text-[#171E25] font-black flex items-center justify-center text-xs">
-                P
-              </div>
-              <span className="font-bold text-sm text-[#FFD89B]">PayPulse</span>
+              <span className="ppa-mark h-7 w-7 rounded-lg">
+                <PulseMark size={14} />
+              </span>
+              <span className="text-[13px] font-extrabold text-white">
+                PAY-<span className="bg-gradient-to-r from-[#60A5FA] to-[#22D3EE] bg-clip-text text-transparent">PULSE</span>
+              </span>
             </div>
-            <p className="text-[11px] text-[#B8B8AC]">
-              Smart Subscription Tracker and Financial Outgoing Management Platform.
+            <p className="ppa-signature ppa-signature--compact ppa-mt-xs">{SIGNATURE}</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+              Smart subscription tracking and financial outgoing management platform.
             </p>
           </div>
 
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-bold text-[#FECB6E] uppercase tracking-wider">Navigation</p>
-            <ul className="space-y-1 text-[#B8B8AC]">
-              <li><button onClick={() => scrollToSection('features')} className="hover:text-white transition">Features</button></li>
-              <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-white transition">How It Works</button></li>
-              <li><button onClick={() => setActiveModal('about')} className="hover:text-white transition">About Us</button></li>
+          <div>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#67E8F9]">Navigation</p>
+            <ul className="space-y-1.5 text-slate-400">
+              <li><button onClick={() => scrollToSection('features')} className="transition hover:text-white">Features</button></li>
+              <li><button onClick={() => scrollToSection('how-it-works')} className="transition hover:text-white">How It Works</button></li>
+              <li><button onClick={() => setActiveModal('about')} className="transition hover:text-white">About Us</button></li>
             </ul>
           </div>
 
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-bold text-[#FECB6E] uppercase tracking-wider">Legal & Compliance</p>
-            <ul className="space-y-1 text-[#B8B8AC]">
-              <li><button onClick={() => setActiveModal('privacy')} className="hover:text-white transition">Privacy Policy</button></li>
-              <li><button onClick={() => setActiveModal('terms')} className="hover:text-white transition">Terms of Service</button></li>
+          <div>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#67E8F9]">Legal &amp; Compliance</p>
+            <ul className="space-y-1.5 text-slate-400">
+              <li><button onClick={() => setActiveModal('privacy')} className="transition hover:text-white">Privacy Policy</button></li>
+              <li><button onClick={() => setActiveModal('terms')} className="transition hover:text-white">Terms of Service</button></li>
             </ul>
           </div>
 
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-bold text-[#FECB6E] uppercase tracking-wider">Support</p>
-            <ul className="space-y-1 text-[#B8B8AC]">
-              <li><button onClick={() => setActiveModal('contact')} className="hover:text-white transition">Contact Us</button></li>
-              <li><Link to="/login" className="hover:text-white transition">Account Login</Link></li>
-              <li><Link to="/register" className="hover:text-white transition">Create Account</Link></li>
+          <div>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#67E8F9]">Support</p>
+            <ul className="space-y-1.5 text-slate-400">
+              <li><button onClick={() => setActiveModal('contact')} className="transition hover:text-white">Contact Us</button></li>
+              <li><Link to="/login" className="transition hover:text-white">Account Login</Link></li>
+              <li><Link to="/register" className="transition hover:text-white">Create Account</Link></li>
             </ul>
           </div>
-
         </div>
 
-        <div className="max-w-6xl mx-auto pt-8 mt-8 border-t border-[#CBA378]/10 text-center text-[11px] text-[#B8B8AC] flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>© {new Date().getFullYear()} PayPulse Inc. All rights reserved.</p>
-          <div className="flex items-center gap-2 text-[10px]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#10B981]" />
-            <span>Encrypted Data Storage</span>
+        <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/8 pt-6 text-center text-[10.5px] text-slate-500 sm:flex-row sm:text-left">
+          <p>© {new Date().getFullYear()} PAY-PULSE. All rights reserved.</p>
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#6EE7B7]" />
+            <span>Encrypted data storage</span>
           </div>
         </div>
       </footer>
 
-      {/* Info Modals */}
-      {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
-          <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-md relative space-y-3">
-            <button 
+      {/* ------------------------------------------------------- info modals */}
+      {activeModal && modal && (
+        <div className="ppa-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="landing-modal-title">
+          <div className="ppa-panel ppa-modal">
+            <button
               onClick={() => setActiveModal(null)}
-              className="absolute top-4 right-4 text-[#B8B8AC] hover:text-white"
+              className="ppa-icon-btn ppa-modal__close"
+              aria-label="Close dialog"
             >
-              <X className="w-5 h-5" />
+              ✕
             </button>
+            <div className="ppa-panel__body">
+              <h3 id="landing-modal-title" className="ppa-title ppa-title--sm flex items-center gap-2">
+                {modal.icon}
+                {modal.title}
+              </h3>
+              <p className="ppa-hint ppa-mt-sm">{modal.body}</p>
 
-            {activeModal === 'about' && (
-              <div className="space-y-2 text-left">
-                <h3 className="text-base font-bold text-[#FFD89B]">About PayPulse</h3>
-                <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                  PayPulse empowers individuals and organizations to regain control over recurring digital subscriptions. By consolidating billing cycles, tracking encrypted payment sources, and generating smart savings recommendations, PayPulse turns subscription clutter into structured financial clarity.
-                </p>
-              </div>
-            )}
-
-            {activeModal === 'privacy' && (
-              <div className="space-y-2 text-left">
-                <h3 className="text-base font-bold text-[#FFD89B] flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-[#10B981]" /> Privacy Policy
-                </h3>
-                <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                  Your privacy is paramount. PayPulse encrypts sensitive payment account references using Fernet symmetric encryption and bcrypt password hashing. We do not sell or expose user financial data to third parties.
-                </p>
-              </div>
-            )}
-
-            {activeModal === 'terms' && (
-              <div className="space-y-2 text-left">
-                <h3 className="text-base font-bold text-[#FFD89B] flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#38BDF8]" /> Terms of Service
-                </h3>
-                <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                  By using PayPulse, you agree to maintain accurate account details. All tracking tools and analytics outputs are provided for informational subscription management purposes.
-                </p>
-              </div>
-            )}
-
-            {activeModal === 'contact' && (
-              <div className="space-y-2 text-left">
-                <h3 className="text-base font-bold text-[#FFD89B]">Contact Support</h3>
-                <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                  Have questions or suggestions? Reach out to our team at:
-                </p>
-                <div className="p-3 rounded-lg bg-[#171E25] border border-[#CBA378]/30 text-xs font-mono text-[#FECB6E]">
-                  support@paypulse-app.com
+              {activeModal === 'contact' && (
+                <div className="ppa-userid-box ppa-mt-sm ppa-text-left">
+                  <div className="ppa-userid-box__value ppa-userid-box__value--sm">support@paypulse-app.com</div>
                 </div>
-              </div>
-            )}
-            
-            <button 
-              onClick={() => setActiveModal(null)}
-              className="w-full py-2 rounded-lg btn-modern-left-3d text-xs font-bold mt-2"
-            >
-              Close
-            </button>
+              )}
+
+              <button
+                onClick={() => setActiveModal(null)}
+                className="ppa-btn ppa-btn--ghost ppa-btn--block ppa-mt-sm"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
-
     </div>
   );
 };
-// V4 enterprise preservation extension 1: old feature contract retained; backend v2 compatibility/premium runtime behaviour remains additive.
-// V4 enterprise preservation extension 2: old feature contract retained; backend v2 compatibility/premium runtime behaviour remains additive.
-// V4 no-loss enterprise expansion 1: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 2: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 3: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 4: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
+
+export default Landing;

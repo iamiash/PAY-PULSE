@@ -1,13 +1,14 @@
 /* ============================================================================
-   PAY-PULSE — Auth module design system
+   PAY-PULSE — shared design system
    ----------------------------------------------------------------------------
-   Glass-finish design system for /login, /register, /forgot-password,
-   /reset-password and /verify-email.
+   Glass-finish design language used by the auth module (/login, /register,
+   /forgot-password, /reset-password, /verify-email) and reused by public
+   pages such as the landing page.
 
-   Naming: every class in this file is prefixed `ppa-` (PayPulse Auth) so it
-   can never collide with the legacy app styles in index.css. This file is the
-   single source of truth for the auth visual language; pages consume it via
-   shared components in src/components/auth/.
+   Naming: every class in this file is prefixed `ppa-` so it can never
+   collide with the legacy styles in index.css. This file is the single
+   source of truth for the visual language; pages consume it directly or
+   via the shared components in src/components/auth/.
 
    Palette: deep ink surfaces (#060A14 → #0E1628) with a blue → cyan brand
    gradient, hairline slate borders, and frosted glass panels.
@@ -438,6 +439,12 @@
 .ppa-mobile-brand .ppa-signature {
   font-size: 0.5625rem;
   letter-spacing: 0.13em;
+}
+
+/* Footer/column contexts: same line, tighter metrics. */
+.ppa-signature--compact {
+  font-size: 0.53rem;
+  letter-spacing: 0.1em;
 }
 
 /* -------------------------------------------------------------- header ---- */
@@ -1207,6 +1214,11 @@
   letter-spacing: 0.12em;
   color: #f8fafc;
   word-break: break-all;
+}
+
+.ppa-userid-box__value--sm {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 /* ------------------------------------------------------------ animations --- */

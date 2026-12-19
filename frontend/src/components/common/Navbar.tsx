@@ -1,15 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { 
-  Search, Bell, CheckCircle, X, Sparkles, SearchX, Layout, 
+import {
+  Search, Bell, CheckCircle, X, Sparkles, SearchX,
   CreditCard as SubIcon, Wallet as WalletIcon, FileText, CheckCheck,
-  RefreshCw, ShieldCheck, UserCheck, AlertCircle, Cpu
+  RefreshCw, ShieldCheck, UserCheck, Cpu
 } from 'lucide-react';
 import { subscriptionApi } from '../../api/subscriptionApi';
 import { walletApi } from '../../api/walletApi';
 import { useNotifications } from '../../context/NotificationContext';
 import { useAuth } from '../../context/AuthContext';
-import { Subscription, AppSearchResult, NotificationCategory } from '../../types';
+import { Subscription, AppSearchResult } from '../../types';
 
 const STATIC_REPORTS = [
   { name: 'Monthly Tax & Expense Report', path: '/reports', subtext: 'PDF & CSV Export' },
@@ -218,24 +218,24 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
   };
 
   return (
-    <header className="h-12 bg-[#2A2D3E] border-b border-[#FECB6E]/30 px-5 flex items-center justify-between sticky top-0 z-30 shadow-[0_6px_20px_rgba(0,0,0,0.5)]">
+    <header className="h-12 bg-ink-950/85 backdrop-blur-xl border-b border-white/10 px-5 flex items-center justify-between sticky top-0 z-30 shadow-[0_6px_20px_rgba(0,0,0,0.35)]">
       {/* Universal Search */}
       <div className="relative w-full max-w-md mx-auto" ref={searchRef}>
         <div className="relative flex items-center gap-2">
           <div className="relative flex-1 flex items-center">
-            <Search className="absolute left-3 w-3.5 h-3.5 text-[#FECB6E]" />
+            <Search className="absolute left-3 w-3.5 h-3.5 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={handleSearchChange}
               onKeyDown={(e) => e.key === 'Enter' && handleSearchSubmit()}
               placeholder="Search Subscriptions, Payment sources, Reports..."
-              className="w-full bg-[#1A1D27] border border-[#FECB6E]/40 rounded-xl pl-8 pr-7 py-1 text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FECB6E] transition shadow-inner"
+              className="w-full bg-ink-900/90 border border-white/12 rounded-xl pl-8 pr-7 py-1 text-xs font-medium text-white placeholder-slate-500 focus:outline-none focus:border-[#22D3EE]/60 focus:ring-2 focus:ring-[#22D3EE]/25 transition shadow-inner"
             />
             {searchQuery.length > 0 && (
               <button
                 onClick={handleClearSearch}
-                className="absolute right-2 p-0.5 rounded-full text-slate-400 hover:text-[#FECB6E] hover:bg-[#2A2D3E] transition"
+                className="absolute right-2 p-0.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -244,7 +244,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
 
           <button
             onClick={handleSearchSubmit}
-            className="px-3.5 py-1 bg-gradient-to-b from-[#FFE093] to-[#D9A45B] text-[#17130C] font-bold text-xs rounded-xl border border-[#FECB6E] shadow-[0_2px_0_#A87B3C,0_4px_10px_rgba(254,203,110,0.35)] hover:shadow-[0_0_18px_rgba(254,203,110,0.75)] hover:scale-105 active:translate-y-[1px] transition-all shrink-0"
+            className="px-3.5 py-1 bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white font-bold text-xs rounded-xl border border-[#60A5FA]/50 shadow-[0_4px_12px_rgba(37,99,235,0.35)] hover:shadow-[0_0_18px_rgba(34,211,238,0.35)] hover:scale-105 active:translate-y-[1px] transition-all shrink-0"
           >
             Search
           </button>
@@ -252,17 +252,17 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
 
         {/* Dropdown Suggestions */}
         {suggestions.length > 0 && (
-          <div className="absolute left-0 right-0 mt-2 bg-[#1A1D27] border border-[#FECB6E]/40 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] overflow-hidden z-50 max-h-72 overflow-y-auto divide-y divide-[#FECB6E]/10 animate-in fade-in duration-150">
+          <div className="absolute left-0 right-0 mt-2 bg-ink-950/97 border border-white/12 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] overflow-hidden z-50 max-h-72 overflow-y-auto divide-y divide-white/8 animate-in fade-in duration-150">
             {suggestions.map((result) => (
               <div
                 key={result.id}
                 onClick={() => handleSelectResult(result)}
-                className="px-4 py-2 hover:bg-[#2A2D3E] cursor-pointer flex justify-between items-center transition bg-[#1A1D27]"
+                className="px-4 py-2 hover:bg-white/[0.06] cursor-pointer flex justify-between items-center transition bg-transparent"
               >
                 <div className="flex items-center gap-3">
                   <div className={`p-1.5 rounded-xl border ${
                     result.type === 'subscription' 
-                      ? 'bg-[#FECB6E]/10 border-[#FECB6E]/30 text-[#FECB6E]' 
+                      ? 'bg-[#22D3EE]/10 border-[#22D3EE]/30 text-[#67E8F9]' 
                       : result.type === 'payment_method'
                       ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                       : 'bg-purple-500/10 border-purple-500/30 text-purple-400'
@@ -276,7 +276,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                     <p className="text-[10px] text-slate-400 font-medium">{result.subtext}</p>
                   </div>
                 </div>
-                <span className="text-[9px] px-2 py-0.5 rounded-full border border-[#FECB6E]/40 bg-[#FECB6E]/20 text-[#FECB6E] font-semibold">
+                <span className="text-[9px] px-2 py-0.5 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/15 text-[#67E8F9] font-semibold">
                   {result.category}
                 </span>
               </div>
@@ -285,7 +285,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
         )}
 
         {searchQuery.trim().length >= 1 && suggestions.length === 0 && hasSearched && (
-          <div className="absolute left-0 right-0 mt-2 bg-[#1A1D27] border border-rose-500/40 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] p-4 text-center z-50">
+          <div className="absolute left-0 right-0 mt-2 bg-ink-950/97 border border-rose-500/40 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] p-4 text-center z-50">
             <SearchX className="w-6 h-6 text-rose-400 mx-auto mb-1 animate-bounce" />
             <p className="text-xs font-bold text-white">No matching result found</p>
           </div>
@@ -297,7 +297,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
         <div className="relative" ref={bellRef}>
           <button
             onClick={handleBellToggle}
-            className="relative p-1.5 rounded-xl bg-[#1A1D27] border border-[#FECB6E]/40 text-[#FECB6E] hover:shadow-[0_0_18px_rgba(254,203,110,0.8)] hover:scale-105 active:translate-y-[1px] transition-all"
+            className="relative p-1.5 rounded-xl bg-ink-900/90 border border-white/12 text-slate-300 hover:border-[#22D3EE]/50 hover:text-[#67E8F9] hover:shadow-[0_0_16px_rgba(34,211,238,0.25)] hover:scale-105 active:translate-y-[1px] transition-all"
           >
             <Bell className="w-3.5 h-3.5" />
             {unreadCount > 0 && (
@@ -308,24 +308,24 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
           </button>
 
           {showBellPopover && (
-            <div className="absolute right-0 mt-3 w-88 bg-[#1A1D27] border border-[#FECB6E]/40 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="absolute right-0 mt-3 w-[22rem] bg-ink-950/97 border border-white/12 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
               
               {/* Header */}
-              <div className="flex justify-between items-center pb-2 border-b border-[#FECB6E]/20 mb-3">
+              <div className="flex justify-between items-center pb-2 border-b border-white/10 mb-3">
                 <span className="flex items-center gap-1.5 text-xs font-bold text-white">
-                  <Sparkles className="w-3.5 h-3.5 text-[#FECB6E]" /> Notifications
+                  <Sparkles className="w-3.5 h-3.5 text-[#67E8F9]" /> Notifications
                 </span>
                 <div className="flex items-center gap-2">
                   {unreadCount > 0 && (
                     <button 
                       onClick={markAllAsRead} 
-                      className="text-[10px] text-[#FECB6E] hover:underline flex items-center gap-1 font-semibold"
+                      className="text-[10px] text-[#67E8F9] hover:underline flex items-center gap-1 font-semibold"
                       title="Mark all as read"
                     >
                       <CheckCheck className="w-3 h-3" /> Mark Read
                     </button>
                   )}
-                  <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[#FECB6E]/20 text-[#FECB6E] border border-[#FECB6E]/40">
+                  <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[#22D3EE]/15 text-[#67E8F9] border border-[#22D3EE]/35">
                     {unreadCount} Unread
                   </span>
                 </div>
@@ -342,8 +342,8 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                       onClick={() => handleCategorySelect(cat.id)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 transition flex items-center gap-1 ${
                         isActive
-                          ? 'bg-[#FECB6E] text-[#1A1D27] shadow-sm'
-                          : 'bg-[#2A2D3E] text-slate-300 hover:text-white hover:bg-[#32364a]'
+                          ? 'bg-gradient-to-b from-[#2563EB] to-[#0891B2] text-white shadow-[0_4px_12px_rgba(37,99,235,0.35)]'
+                          : 'bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/10'
                       }`}
                     >
                       <CatIcon className="w-3 h-3" />
@@ -364,13 +364,13 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                       onClick={() => handleNotificationClick(n.id, n.subscription_id)}
                       className={`p-2.5 rounded-xl text-xs border cursor-pointer transition hover:scale-[1.01] ${
                         n.is_read 
-                          ? 'bg-[#2A2D3E]/40 border-slate-700/60 text-slate-400' 
-                          : 'bg-[#2A2D3E] border-[#FECB6E]/40 text-white shadow-md hover:border-[#FECB6E]'
+                          ? 'bg-white/[0.03] border-white/8 text-slate-400' 
+                          : 'bg-white/[0.07] border-[#22D3EE]/40 text-white shadow-md hover:border-[#22D3EE]/70'
                       }`}
                     >
                       <div className="flex justify-between items-start gap-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-md font-bold uppercase bg-[#FECB6E]/20 text-[#FECB6E] border border-[#FECB6E]/30">
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-md font-bold uppercase bg-[#22D3EE]/15 text-[#67E8F9] border border-[#22D3EE]/30">
                             {n.category || 'Renewal'}
                           </span>
                           <p className="font-bold text-white text-xs">{n.title}</p>
@@ -400,10 +400,10 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
             <img
               src={user.avatar_url}
               alt="Avatar"
-              className="w-7 h-7 rounded-full object-cover border border-[#FECB6E] shadow-md group-hover:scale-105 transition-transform"
+              className="w-7 h-7 rounded-full object-cover border border-white/25 shadow-md group-hover:scale-105 transition-transform"
             />
           ) : (
-            <div className="w-7 h-7 rounded-full bg-gradient-to-b from-[#FFD89B] to-[#FECB6E] text-[#1A1D27] flex items-center justify-center font-black text-xs shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-b from-[#3B82F6] to-[#0891B2] text-white flex items-center justify-center font-bold text-xs shadow-[0_4px_12px_rgba(37,99,235,0.4)] group-hover:scale-105 transition-transform">
               {user?.full_name?.charAt(0) || 'U'}
             </div>
           )}
@@ -412,9 +412,3 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
     </header>
   );
 };
-// V4 enterprise preservation extension 1: old feature contract retained; backend v2 compatibility/premium runtime behaviour remains additive.
-// V4 enterprise preservation extension 2: old feature contract retained; backend v2 compatibility/premium runtime behaviour remains additive.
-// V4 no-loss enterprise expansion 1: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 2: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 3: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 4: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.

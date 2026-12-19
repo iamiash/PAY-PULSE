@@ -97,18 +97,18 @@ export const App: React.FC = () => {
                 path="/admin/*"
                 element={
                   <AdminProtectedRoute>
-                    <div className="min-h-screen bg-[#1A1D27] flex text-[#FECB6E] font-sans antialiased overflow-x-hidden relative">
+                    <div className="min-h-screen bg-ink-900 flex text-slate-200 font-sans antialiased overflow-x-hidden relative">
                       <AdminSidebar
                         isExpanded={isAdminSidebarExpanded}
                         onToggleExpand={() => setIsAdminSidebarExpanded(!isAdminSidebarExpanded)}
                       />
                       <div
                         className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${
-                          isAdminSidebarExpanded ? 'ml-48' : 'ml-12'
+                          isAdminSidebarExpanded ? 'ml-52' : 'ml-12'
                         }`}
                       >
                         <Navbar />
-                        <main className="flex-1 p-4 md:p-6 overflow-x-hidden text-white">
+                        <main className="flex-1 p-4 md:p-6 overflow-x-hidden">
                           <Routes>
                             <Route index element={<AdminDashboard />} />
                             <Route path="dashboard" element={<AdminDashboard />} />
@@ -138,7 +138,7 @@ export const App: React.FC = () => {
                 path="/*"
                 element={
                   <ProtectedRoute>
-                    <div className="min-h-screen bg-[#1A1D27] flex text-white font-sans antialiased overflow-x-hidden relative">
+                    <div className="min-h-screen bg-ink-900 flex text-slate-200 font-sans antialiased overflow-x-hidden relative">
                       <Sidebar
                         isExpanded={isSidebarExpanded}
                         onToggleExpand={() => setIsSidebarExpanded(!isSidebarExpanded)}
@@ -146,7 +146,7 @@ export const App: React.FC = () => {
                       />
                       <div
                         className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${
-                          isSidebarExpanded ? 'ml-48' : 'ml-12'
+                          isSidebarExpanded ? 'ml-52' : 'ml-12'
                         }`}
                       >
                         <Navbar onSelectSubscription={(sub) => setSelectedSearchSub(sub)} />
