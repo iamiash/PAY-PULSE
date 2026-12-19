@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  input[type='checkbox'] {
+    accent-color: #4fc1b7;
+  }
+
   body {
     /* Reference finish: slate-to-teal glossy gradient, viewport-anchored. */
     background: linear-gradient(180deg, rgba(34, 46, 64, 1) 0%, rgba(81, 195, 184, 1) 100%);

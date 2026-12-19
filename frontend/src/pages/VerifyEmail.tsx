@@ -100,7 +100,7 @@ export const VerifyEmail: React.FC = () => {
   } as const;
 
   return (
-    <AuthShell variant="centered" width="narrow">
+    <AuthShell width="narrow">
       <section className="ppa-panel" aria-labelledby="verify-title">
         <div className="ppa-panel__body">
           <header className="ppa-panel__header ppa-state-head">

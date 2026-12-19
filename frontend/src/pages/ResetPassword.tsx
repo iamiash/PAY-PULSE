@@ -160,7 +160,7 @@ export const ResetPassword: React.FC = () => {
 
   // ------------------------------------------------------------------ render
   return (
-    <AuthShell variant="centered" width="narrow" scroll tone="red">
+    <AuthShell width="narrow" tone="red">
       <section className="ppa-panel" aria-labelledby="reset-title">
         <div className="ppa-panel__body">
           <h1 id="reset-title" className="ppa-title ppa-title--sm ppa-title--center ppa-block-head">

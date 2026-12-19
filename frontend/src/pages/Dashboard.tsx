@@ -248,7 +248,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-[#D5F5EF] to-[#7FE7D9]">
             {getGreeting()}
           </h1>
-          <p className="text-xs text-slate-400 font-medium mt-1">
+          <p className="text-xs text-slate-300 font-medium mt-1">
             Here's your live, dynamic subscription overview.
           </p>
         </div>

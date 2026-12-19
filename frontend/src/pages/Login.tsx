@@ -76,7 +76,7 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <AuthShell variant="split" width="login">
+    <AuthShell width="login">
       <section className="ppa-panel" aria-labelledby="login-title">
         <div className="ppa-panel__body">
           <header className="ppa-panel__header">

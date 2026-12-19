@@ -102,7 +102,7 @@ export const Landing: React.FC = () => {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-[12px] font-semibold text-slate-400 md:flex">
+          <nav className="hidden items-center gap-6 text-[12px] font-semibold text-slate-300 md:flex">
             <button onClick={() => scrollToSection('features')} className="transition-colors hover:text-[#7FE7D9]">
               Features
             </button>
@@ -157,7 +157,7 @@ export const Landing: React.FC = () => {
           Take control of every subscription you pay for.
         </h1>
 
-        <p className="relative mt-4 max-w-2xl text-[13px] leading-relaxed text-slate-400 sm:text-sm">
+        <p className="relative mt-4 max-w-2xl text-[13px] leading-relaxed text-slate-300 sm:text-sm">
           Track subscriptions, monitor renewal dates, manage payment sources, analyze spending, and discover
           potential savings — all in one high-precision workspace.
         </p>
@@ -183,7 +183,7 @@ export const Landing: React.FC = () => {
       <section id="features" className="mx-auto w-full max-w-6xl px-4 py-14">
         <div className="mb-10 text-center">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#7FE7D9]">Capabilities</p>
-          <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+          <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(2,6,16,0.5)] sm:text-2xl">
             Everything You Need To Master Subscriptions
           </h2>
         </div>
@@ -198,7 +198,7 @@ export const Landing: React.FC = () => {
                 <Icon className="h-5 w-5" strokeWidth={2} />
               </span>
               <h3 className="mt-3.5 text-[13.5px] font-bold text-white">{title}</h3>
-              <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-400">{desc}</p>
+              <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-300">{desc}</p>
             </div>
           ))}
         </div>
@@ -208,7 +208,7 @@ export const Landing: React.FC = () => {
       <section id="how-it-works" className="mx-auto w-full max-w-5xl px-4 py-14">
         <div className="mb-10 text-center">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#7FE7D9]">Simple Workflow</p>
-          <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+          <h2 className="mt-1.5 text-xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(2,6,16,0.5)] sm:text-2xl">
             How PAY-PULSE Works
           </h2>
         </div>
@@ -221,7 +221,7 @@ export const Landing: React.FC = () => {
               </span>
               <Icon className={`mx-auto mt-3 h-5 w-5 ${tone}`} strokeWidth={2} />
               <h4 className="mt-2 text-[12.5px] font-bold text-white">{title}</h4>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{desc}</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-300">{desc}</p>
             </div>
           ))}
         </div>
@@ -240,14 +240,14 @@ export const Landing: React.FC = () => {
               </span>
             </div>
             <p className="ppa-signature ppa-signature--compact ppa-mt-xs">{SIGNATURE}</p>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
               Smart subscription tracking and financial outgoing management platform.
             </p>
           </div>
 
           <div>
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7FE7D9]">Navigation</p>
-            <ul className="space-y-1.5 text-slate-400">
+            <ul className="space-y-1.5 text-slate-300">
               <li><button onClick={() => scrollToSection('features')} className="transition hover:text-white">Features</button></li>
               <li><button onClick={() => scrollToSection('how-it-works')} className="transition hover:text-white">How It Works</button></li>
               <li><button onClick={() => setActiveModal('about')} className="transition hover:text-white">About Us</button></li>
@@ -256,7 +256,7 @@ export const Landing: React.FC = () => {
 
           <div>
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7FE7D9]">Legal &amp; Compliance</p>
-            <ul className="space-y-1.5 text-slate-400">
+            <ul className="space-y-1.5 text-slate-300">
               <li><button onClick={() => setActiveModal('privacy')} className="transition hover:text-white">Privacy Policy</button></li>
               <li><button onClick={() => setActiveModal('terms')} className="transition hover:text-white">Terms of Service</button></li>
             </ul>
@@ -264,7 +264,7 @@ export const Landing: React.FC = () => {
 
           <div>
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#7FE7D9]">Support</p>
-            <ul className="space-y-1.5 text-slate-400">
+            <ul className="space-y-1.5 text-slate-300">
               <li><button onClick={() => setActiveModal('contact')} className="transition hover:text-white">Contact Us</button></li>
               <li><Link to="/login" className="transition hover:text-white">Account Login</Link></li>
               <li><Link to="/register" className="transition hover:text-white">Create Account</Link></li>
@@ -272,7 +272,7 @@ export const Landing: React.FC = () => {
           </div>
         </div>
 
-        <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/8 pt-6 text-center text-[10.5px] text-slate-500 sm:flex-row sm:text-left">
+        <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-white/8 pt-6 text-center text-[10.5px] text-slate-400 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} PAY-PULSE. All rights reserved.</p>
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-[#6EE7B7]" />
