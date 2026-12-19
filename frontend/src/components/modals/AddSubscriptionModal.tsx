@@ -297,7 +297,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
           </button>
         </div>
 
-        <div className="p-5 overflow-y-auto space-y-5 grow custom-scrollbar max-h-[calc(85vh-120px)]">
+        <div className="min-h-0 grow overflow-y-auto space-y-5 p-5 custom-scrollbar">
           
           {errorMessage && (
             <div className="p-3 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-start gap-2 shadow-md">

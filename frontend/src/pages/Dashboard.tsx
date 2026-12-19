@@ -255,7 +255,7 @@ export const Dashboard: React.FC<{ selectedSearchSub?: Subscription | null }> = 
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="ppa-btn ppa-btn--primary px-4 shrink-0 cursor-pointer"
+          className="ppa-btn ppa-btn--primary ppa-btn--tab px-4 shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" strokeWidth={2.4} /> Add Subscription
         </button>
