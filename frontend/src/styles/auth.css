@@ -596,7 +596,7 @@
   inset: 0;
   z-index: -1;
   background: var(--face);
-  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
 }
 
 /* Outer light — a 2px accent frame that sits behind the face. */
@@ -607,7 +607,7 @@
   z-index: -2;
   background: transparent;
   clip-path: polygon(
-    16px 2px,
+    20px 2px,
     calc(100% - 2px) 2px,
     calc(100% - 2px) calc(100% - 2px),
     2px calc(100% - 2px)
@@ -675,12 +675,12 @@
 
 /* White icon tab — the reference two-piece look. */
 .ppa-btn--tab {
-  padding-left: 3.5rem;
+  padding-left: 3.9rem;
 }
 
 .ppa-btn--tab::before {
   background:
-    linear-gradient(102deg, #ffffff 0 44px, rgba(255, 255, 255, 0) 44.5px),
+    linear-gradient(102deg, #ffffff 0 48px, rgba(255, 255, 255, 0) 48.5px),
     var(--face);
 }
 
@@ -704,7 +704,7 @@
 
 .ppa-btn--sm.ppa-btn--tab::before {
   background:
-    linear-gradient(102deg, #ffffff 0 38px, rgba(255, 255, 255, 0) 38.5px),
+    linear-gradient(102deg, #ffffff 0 42px, rgba(255, 255, 255, 0) 42.5px),
     var(--face);
 }
 
@@ -779,8 +779,18 @@
 
 /* One-off Tailwind buttons: add .btn-slant (+ colour mod) to slant them. */
 .btn-slant {
-  clip-path: polygon(13px 0, 100% 0, 100% 100%, 0 100%);
+  /* Reference silhouette: a clean slash — no border stroke to be sliced
+     off along the cut (that is what read as "cropped"). */
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%);
+  border-color: transparent;
   transition: filter 0.25s var(--ppa-ease), transform 0.2s var(--ppa-ease);
+}
+
+.btn-slant:focus,
+.btn-slant:focus-visible {
+  /* Focus light lives inside the shape so the clip can never cut it. */
+  outline: 2px solid rgba(105, 221, 201, 0.85);
+  outline-offset: -3px;
 }
 
 .btn-slant:hover {
@@ -1441,4 +1451,42 @@
     color-mix(in srgb, var(--page-accent-light, #69ddc9) 55%, var(--page-accent, #4fc1b7)) 100%
   );
   color: #0c1920;
+}
+
+
+/* ---------------------------------------------------------------- rail ----
+   The left panel is the app's signature surface: deep vertical gradient,
+   a teal hairline where it meets the content, and a soft top sheen. */
+.rail-premium {
+  background: linear-gradient(180deg, #0c1421 0%, #0a1019 45%, #070c13 100%);
+  box-shadow:
+    8px 0 32px rgba(0, 0, 0, 0.6),
+    inset -1px 0 0 rgba(105, 221, 201, 0.16);
+}
+
+/* ------------------------------------------------- underline entry fields --
+   Every data-entry control wears the login field's language: transparent
+   face, single bottom rule, teal on focus. Auth rules win by source order. */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+select,
+textarea {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #5a6374 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):hover,
+select:hover,
+textarea:hover {
+  border-bottom-color: rgba(95, 209, 193, 0.55) !important;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):focus,
+select:focus,
+textarea:focus {
+  border-bottom-color: #4fc1b7 !important;
+  box-shadow: 0 1px 0 0 rgba(79, 193, 183, 0.9) !important;
+  outline: none !important;
 }

@@ -161,13 +161,13 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
   return (
     <>
       <aside
-        className={`fixed bottom-0 left-0 top-0 z-40 flex flex-col justify-between overflow-hidden border-r border-white/10 bg-ink-950/95 shadow-[4px_0_28px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-300 ${
+        className={`fixed bottom-0 left-0 top-0 z-40 flex flex-col justify-between overflow-hidden border-r border-white/10 rail-premium shadow-[4px_0_28px_rgba(0,0,0,0.55)] backdrop-blur-2xl transition-all duration-300 ${
           isExpanded ? 'w-52' : 'w-12'
         }`}
         aria-label="PAY-PULSE admin navigation"
       >
         {/* Brand header */}
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 bg-ink-950/95 px-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#4FC1B7]/15 bg-ink-950/95 px-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
           <div className="flex min-w-0 items-center gap-2 overflow-hidden">
             <span style={{ clipPath: 'polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%)' }} className="grid h-8 w-8 shrink-0 place-items-center bg-white text-[#0E9384] shadow-[0_4px_14px_rgba(105,221,201,0.35)]">
               <PulseMark size={16} />
@@ -209,6 +209,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isExpanded, onToggle
                 <p className="mb-2 flex items-center gap-1.5 px-2 text-[9px] font-semibold uppercase tracking-[0.155em] text-slate-400">
                   <span className={`h-[2px] w-2.5 rounded-full ${section.accent === 'teal' ? 'bg-[#4FC1B7]' : section.accent === 'violet' ? 'bg-[#A78BFA]' : 'bg-[#FBBF24]'}`} />
                   {section.label}
+                  <span className="ml-1 h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
                 </p>
               )}
               <div className="space-y-1">{section.items.map((item) => renderItem(item))}</div>
