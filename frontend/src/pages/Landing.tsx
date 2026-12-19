@@ -23,25 +23,25 @@ const features = [
     icon: CreditCard,
     title: 'Subscription Tracking',
     desc: 'Consolidate all recurring SaaS, streaming, and utility bills into one organized multi-category table.',
-    tone: 'text-[#7FE7D9] bg-[#69DDC9]/10 border-[#69DDC9]/30',
+    tone: 'text-[#7FE7D9] bg-[#69DDC9]/10 border-[#69DDC9]/30', glow: 'glow-teal',
   },
   {
     icon: BellRing,
     title: 'Renewal Management',
     desc: 'Get timely notification alerts before billing dates to avoid unexpected auto-renewal charges.',
-    tone: 'text-[#A7EFE3] bg-[#3EB5A9]/10 border-[#3EB5A9]/30',
+    tone: 'text-[#C4B5FD] bg-[#A78BFA]/10 border-[#A78BFA]/30', glow: 'glow-violet',
   },
   {
     icon: BarChart3,
     title: 'Spending Analytics',
     desc: 'Gain clarity with monthly projections, category distributions, and multi-currency cost trends.',
-    tone: 'text-[#A7EFE3] bg-[#3EB5A9]/10 border-[#3EB5A9]/30',
+    tone: 'text-[#93C5FD] bg-[#60A5FA]/10 border-[#60A5FA]/30', glow: 'glow-blue',
   },
   {
     icon: PiggyBank,
     title: 'Smart Savings',
     desc: 'Uncover duplicate services, idle subscriptions, and annual billing discount recommendations.',
-    tone: 'text-[#6EE7B7] bg-[#10B981]/10 border-[#10B981]/30',
+    tone: 'text-[#6EE7B7] bg-[#10B981]/10 border-[#10B981]/30', glow: 'glow-emerald',
   },
 ] as const;
 
@@ -189,10 +189,10 @@ export const Landing: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {features.map(({ icon: Icon, title, desc, tone }) => (
+          {features.map(({ icon: Icon, title, desc, tone, glow }) => (
             <div
               key={title}
-              className="ppa-panel group p-5 transition-transform duration-200 hover:-translate-y-1"
+              className={`ppa-panel group p-5 transition-transform duration-200 hover:-translate-y-1 ${glow}`}
             >
               <span className={`grid h-10 w-10 place-items-center rounded-xl border ${tone}`}>
                 <Icon className="h-5 w-5" strokeWidth={2} />

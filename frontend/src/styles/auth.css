@@ -602,11 +602,11 @@
 
 .ppa-btn--primary:not(:disabled):hover {
   transform: translateY(-1px);
-  filter: brightness(1.05);
+  /* Slim outer light only — the edge glows, not the whole face. */
   box-shadow:
-    0 0 44px -8px rgba(0, 0, 0, 0.8),
-    0 0 24px rgba(105, 221, 201, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    0 0 0 1.5px rgba(105, 221, 201, 0.9),
+    0 0 16px -5px rgba(105, 221, 201, 0.95),
+    0 10px 24px -12px rgba(0, 0, 0, 0.7);
 }
 
 .ppa-btn--primary:not(:disabled):active {
@@ -621,8 +621,11 @@
 
 .ppa-btn--ghost:not(:disabled):hover {
   color: #f8fafc;
-  background: rgba(148, 163, 184, 0.12);
-  border-color: rgba(148, 163, 184, 0.34);
+  background: rgba(167, 139, 250, 0.08);
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow:
+    0 0 0 1.5px rgba(167, 139, 250, 0.4),
+    0 0 16px -5px rgba(167, 139, 250, 0.85);
 }
 
 .ppa-btn--block {
@@ -935,15 +938,16 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(3, 6, 14, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  /* Flat dim — no blur between the dialog and the page behind it. */
+  background: rgba(3, 6, 14, 0.72);
 }
 
 .ppa-modal {
   position: relative;
   width: 100%;
   max-width: 23.5rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   animation: ppaRise 0.32s var(--ppa-ease) both;
 }
 
@@ -1177,4 +1181,43 @@
   .ppa-scroll {
     max-height: calc(100vh - 5.5rem);
   }
+}
+
+
+/* ---------------------------------------------------- card hover lights ----
+   Each card kind lights a different colour on hover — slim outer ring
+   plus a soft halo, never a full-face glow. */
+.glow-teal:hover {
+  box-shadow:
+    0 0 0 1.5px rgba(105, 221, 201, 0.5),
+    0 0 26px -10px rgba(105, 221, 201, 0.9),
+    0 26px 64px rgba(2, 6, 16, 0.55);
+}
+
+.glow-violet:hover {
+  box-shadow:
+    0 0 0 1.5px rgba(167, 139, 250, 0.5),
+    0 0 26px -10px rgba(167, 139, 250, 0.9),
+    0 26px 64px rgba(2, 6, 16, 0.55);
+}
+
+.glow-blue:hover {
+  box-shadow:
+    0 0 0 1.5px rgba(96, 165, 250, 0.5),
+    0 0 26px -10px rgba(96, 165, 250, 0.9),
+    0 26px 64px rgba(2, 6, 16, 0.55);
+}
+
+.glow-emerald:hover {
+  box-shadow:
+    0 0 0 1.5px rgba(52, 211, 153, 0.5),
+    0 0 26px -10px rgba(52, 211, 153, 0.9),
+    0 26px 64px rgba(2, 6, 16, 0.55);
+}
+
+.glow-amber:hover {
+  box-shadow:
+    0 0 0 1.5px rgba(251, 191, 36, 0.5),
+    0 0 26px -10px rgba(251, 191, 36, 0.9),
+    0 26px 64px rgba(2, 6, 16, 0.55);
 }
