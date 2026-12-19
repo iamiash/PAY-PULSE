@@ -1,15 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Search, Bell, CheckCircle, X, Sparkles, SearchX,
   CreditCard as SubIcon, Wallet as WalletIcon, FileText, CheckCheck,
-  RefreshCw, ShieldCheck, UserCheck, Cpu
+  RefreshCw, ShieldCheck, UserCheck, Cpu, User, LogOut
 } from 'lucide-react';
 import { subscriptionApi } from '../../api/subscriptionApi';
 import { walletApi } from '../../api/walletApi';
 import { useNotifications } from '../../context/NotificationContext';
 import { useAuth } from '../../context/AuthContext';
+import { ConfirmModal } from '../common/ConfirmModal';
 import { Subscription, AppSearchResult } from '../../types';
 
 const STATIC_REPORTS = [
@@ -32,9 +33,11 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
   const [hasSearched, setHasSearched] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [showBellPopover, setShowBellPopover] = useState(false);
+  const [showAvatarMenu, setShowAvatarMenu] = useState(false);
+  const [showSignoutConfirm, setShowSignoutConfirm] = useState(false);
   const [bellPos, setBellPos] = useState<{ top: number; right: number } | null>(null);
   
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const { 
     notifications, 
     unreadCount, 
@@ -49,6 +52,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
   const searchRef = useRef<HTMLDivElement>(null);
   const bellRef = useRef<HTMLDivElement>(null);
   const bellPopRef = useRef<HTMLDivElement>(null);
+  const avatarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -61,10 +65,12 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
       }
       const inBell = bellRef.current?.contains(target) || bellPopRef.current?.contains(target);
       if (!inBell) setShowBellPopover(false);
+      if (!avatarRef.current?.contains(target)) setShowAvatarMenu(false);
     };
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       setShowBellPopover(false);
+      setShowAvatarMenu(false);
       setSearchOpen(false);
       setSuggestions([]);
     };
@@ -251,7 +257,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Open search"
-            className="flex h-9 items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-4 text-xs font-semibold text-slate-400 transition-all hover:border-[#69DDC9]/45 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_0_16px_rgba(105,221,201,0.18)]"
+            className="btn-slant flex h-8 items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-3 text-[11px] font-semibold text-slate-400 transition-all hover:border-[#69DDC9]/45 hover:bg-white/[0.08] hover:text-white hover:shadow-[0_0_16px_rgba(105,221,201,0.18)]"
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Search…</span>
@@ -274,7 +280,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                     }
                   }}
                   placeholder="Search subscriptions, payments, reports…"
-                  className="w-full rounded-full border border-white/12 bg-ink-950/90 py-2 pl-9 pr-8 text-xs font-medium text-white placeholder-slate-400 shadow-inner transition focus:border-[#69DDC9]/60 focus:outline-none focus:ring-2 focus:ring-[#69DDC9]/25"
+                  className="btn-slant w-full border border-white/12 bg-ink-950/90 py-2 pl-9 pr-8 text-xs font-medium text-white placeholder-slate-400 shadow-inner transition focus:border-[#69DDC9]/60 focus:outline-none focus:ring-2 focus:ring-[#69DDC9]/25"
                 />
                 {searchQuery.length > 0 && (
                   <button
@@ -289,7 +295,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
 
               <button
                 onClick={handleSearchSubmit}
-                className="h-9 shrink-0 rounded-full border border-white/25 bg-gradient-to-b from-[#69DDC9] to-[#4FC1B7] px-4 text-xs font-bold text-white shadow-[0_0_37px_-9px_rgba(0,0,0,0.75)] transition hover:brightness-105 active:translate-y-px"
+                className="btn-slant h-8 shrink-0 border border-white/25 bg-gradient-to-b from-[#69DDC9] to-[#4FC1B7] px-4 text-xs font-bold text-white shadow-[0_0_37px_-9px_rgba(0,0,0,0.75)] transition hover:brightness-105 active:translate-y-px"
               >
                 Search
               </button>
@@ -359,7 +365,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
               <div
                 ref={bellPopRef}
                 style={{ top: bellPos.top, right: bellPos.right }}
-                className="fixed z-[100] w-[22rem] max-w-[calc(100vw-1.5rem)] bg-ink-950/97 border border-white/12 rounded-2xl shadow-[0_30px_70px_rgba(0,0,0,0.6)] p-4 backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200"
+                className="fixed z-[100] w-[22rem] max-w-[calc(100vw-1.5rem)] bg-[#0A1017] border border-white/12 rounded-2xl shadow-[0_30px_70px_rgba(0,0,0,0.6)] p-4 animate-in fade-in slide-in-from-top-2 duration-200"
               >
               
               {/* Header */}
@@ -371,7 +377,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                   {unreadCount > 0 && (
                     <button 
                       onClick={markAllAsRead} 
-                      className="text-[10px] text-[#7FE7D9] hover:underline flex items-center gap-1 font-semibold"
+                      className="btn-slant flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold text-[#7FE7D9] transition hover:text-white"
                       title="Mark all as read"
                     >
                       <CheckCheck className="w-3 h-3" /> Mark Read
@@ -392,7 +398,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                     <button
                       key={cat.id}
                       onClick={() => handleCategorySelect(cat.id)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 transition flex items-center gap-1 ${
+                      className={`btn-slant px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 transition flex items-center gap-1 ${
                         isActive
                           ? 'bg-gradient-to-b from-[#0E9384] to-[#4FC1B7] text-white shadow-[0_4px_12px_rgba(14,147,132,0.35)]'
                           : 'bg-white/[0.06] text-slate-300 hover:text-white hover:bg-white/10'
@@ -448,20 +454,87 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
             )}
         </div>
 
-        <Link to="/settings" className="flex items-center gap-2 group">
-          {user?.avatar_url ? (
-            <img
-              src={user.avatar_url}
-              alt="Avatar"
-              className="w-7 h-7 rounded-full object-cover border border-white/25 shadow-md group-hover:scale-105 transition-transform"
-            />
-          ) : (
-            <div className="w-7 h-7 rounded-full bg-gradient-to-b from-[#3EB5A9] to-[#4FC1B7] text-white flex items-center justify-center font-bold text-xs shadow-[0_4px_12px_rgba(14,147,132,0.4)] group-hover:scale-105 transition-transform">
-              {user?.full_name?.charAt(0) || 'U'}
+        <div className="relative" ref={avatarRef}>
+          <button
+            type="button"
+            onClick={() => setShowAvatarMenu((v) => !v)}
+            aria-label="Account menu"
+            aria-expanded={showAvatarMenu}
+            data-avatar-trigger
+            className="flex items-center rounded-full p-0.5 ring-1 ring-white/15 transition hover:ring-[#69DDC9]/60 hover:shadow-[0_0_16px_rgba(105,221,201,0.3)]"
+          >
+            {user?.avatar_url ? (
+              <img
+                src={user.avatar_url}
+                alt="Avatar"
+                className="h-7 w-7 rounded-full object-cover shadow-md"
+              />
+            ) : (
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-[#0E9384] shadow-[0_4px_12px_rgba(105,221,201,0.45)]">
+                {user?.full_name?.charAt(0) || 'U'}
+              </div>
+            )}
+          </button>
+
+          {showAvatarMenu && (
+            <div
+              data-avatar-popup
+              className="absolute right-0 top-full mt-2 w-52 rounded-2xl border border-white/12 bg-[#0A1017] p-2 text-white shadow-[0_24px_70px_rgba(0,0,0,0.7)] animate-in fade-in zoom-in-95 duration-150"
+            >
+              <div className="mb-1 rounded-xl border border-white/10 bg-white/[0.04] p-2">
+                <p className="truncate text-[11px] font-semibold text-white">{user?.full_name || 'Account'}</p>
+                <p className="truncate text-[9px] font-medium text-slate-400">{user?.email}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAvatarMenu(false);
+                  navigate('/profile');
+                }}
+                className="slant-row mt-1"
+                style={{ '--slant': '#0E9384', '--slant-body': 'linear-gradient(90deg, #0E9384 0%, #4FC1B7 100%)' } as React.CSSProperties}
+              >
+                <span className="slant-row__ico">
+                  <User />
+                </span>
+                <span className="slant-row__body">View Profile</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAvatarMenu(false);
+                  setShowSignoutConfirm(true);
+                }}
+                className="slant-row mt-1"
+                style={{
+                  '--slant': '#E11D48',
+                  '--slant-body': 'linear-gradient(90deg, #F03040 0%, #E11D48 100%)',
+                  '--halo': 'rgba(240, 48, 64, 0.5)',
+                } as React.CSSProperties}
+              >
+                <span className="slant-row__ico">
+                  <LogOut />
+                </span>
+                <span className="slant-row__body">Sign Out</span>
+              </button>
             </div>
           )}
-        </Link>
+        </div>
       </div>
+
+      <ConfirmModal
+        isOpen={showSignoutConfirm}
+        title="Sign Out of PAY-PULSE?"
+        message="Are you sure you want to end this secure session and return to the sign in page? Any unsaved changes on the current page may be lost."
+        confirmText="Yes, Sign Out"
+        cancelText="Stay Logged In"
+        onConfirm={() => {
+          setShowSignoutConfirm(false);
+          logout();
+          navigate('/login', { replace: true });
+        }}
+        onCancel={() => setShowSignoutConfirm(false)}
+      />
     </header>
   );
 };
