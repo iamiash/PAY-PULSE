@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AlertTriangle, CheckCircle2, Loader2, MailCheck, RefreshCw, XCircle } from 'lucide-react';
 import { authApi } from '../api/authApi';
 import { getApiErrorMessage } from '../api/errors';
 import { useToast } from '../context/ToastContext';
+import { AuthShell } from '../components/auth/AuthShell';
 
 type VerifyStatus = 'loading' | 'code-form' | 'success' | 'expired' | 'invalid';
 
@@ -28,7 +30,7 @@ export const VerifyEmail: React.FC = () => {
         .verifyEmail(token, newEmail || undefined)
         .then((res) => {
           setStatus('success');
-          setMessage(res.data.message || 'Your PayPulse account is now verified.');
+          setMessage(res.data.message || 'Your PAY-PULSE account is now verified.');
         })
         .catch((err) => {
           const detail = getApiErrorMessage(err, '');
@@ -58,7 +60,7 @@ export const VerifyEmail: React.FC = () => {
     try {
       const res = await authApi.verifyEmailByCode(email.trim().toLowerCase(), code.trim());
       setStatus('success');
-      setMessage(res.data.message || 'Your PayPulse account is now verified.');
+      setMessage(res.data.message || 'Your PAY-PULSE account is now verified.');
     } catch (err) {
       setStatus('invalid');
       setMessage(getApiErrorMessage(err, 'This verification code is invalid or has expired.'));
@@ -81,119 +83,110 @@ export const VerifyEmail: React.FC = () => {
     }
   };
 
+  const statusIcon = {
+    loading: null,
+    success: <span className="ppa-status-icon ppa-status-icon--ok"><CheckCircle2 size={22} strokeWidth={2} /></span>,
+    expired: <span className="ppa-status-icon ppa-status-icon--warn"><AlertTriangle size={22} strokeWidth={2} /></span>,
+    invalid: <span className="ppa-status-icon ppa-status-icon--err"><XCircle size={22} strokeWidth={2} /></span>,
+    'code-form': <span className="ppa-status-icon ppa-status-icon--info"><MailCheck size={22} strokeWidth={2} /></span>,
+  } as const;
+
+  const statusTitle = {
+    loading: 'Verifying',
+    success: 'Email Verified',
+    expired: 'Verification Expired',
+    invalid: 'Invalid Code or Link',
+    'code-form': 'Check Your Email',
+  } as const;
+
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 auth-bg-wrapper">
-      <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-[360px] text-center space-y-4 relative overflow-hidden">
-
-        <div>
-          <Link to="/">
-            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#19547B]">
-              PAYPULSE
+    <AuthShell variant="centered" width="narrow">
+      <section className="ppa-panel" aria-labelledby="verify-title">
+        <div className="ppa-panel__body">
+          <header className="ppa-panel__header ppa-state-head">
+            <h1 id="verify-title" className="ppa-title ppa-title--sm">
+              Email Verification
             </h1>
-          </Link>
-          <p className="text-[10px] text-[#FFD89B]">Email Verification Portal</p>
-        </div>
+            <p className="ppa-subtitle">Confirm your email address to activate your account.</p>
+          </header>
 
-        <div className="py-4 space-y-3">
-          {status === 'loading' && (
-            <div className="space-y-3">
-              <div className="w-10 h-10 border-2 border-[#FECB6E] border-t-transparent rounded-full animate-spin mx-auto" />
-              <p className="text-xs text-white/80">Verifying your email...</p>
-            </div>
-          )}
+          <div className="ppa-state-block ppa-form">
+            {status === 'loading' && (
+              <>
+                <div className="ppa-spinner" />
+                <p className="ppa-hint">{message}</p>
+              </>
+            )}
 
-          {status === 'code-form' && (
-            <form onSubmit={submitCode} className="space-y-3">
-              <p className="text-[11px] text-[#B8B8AC] leading-relaxed">
-                Enter the 6-digit code we e-mailed to
-                <span className="text-[#FECB6E] font-bold block break-all">{email}</span>
-              </p>
-              <input
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]{6}"
-                maxLength={6}
-                value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-                placeholder="000000"
-                autoFocus
-                aria-label="6-digit verification code"
-                className="w-full text-center font-mono text-2xl tracking-[0.5em] font-black py-3 rounded-xl bg-[#141620]/90 border border-white/10 text-white placeholder:text-white/20 focus:border-[#FECB6E] outline-none"
-              />
-              <button
-                type="submit"
-                disabled={submitting || code.length !== 6}
-                className="w-full py-2.5 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-amber disabled:opacity-50"
-              >
-                {submitting ? 'Verifying...' : 'Verify Code'}
-              </button>
-              <button
-                type="button"
-                onClick={resend}
-                disabled={submitting}
-                className="w-full py-2 text-[11px] font-bold text-[#B8B8AC] hover:text-[#FECB6E] transition disabled:opacity-50"
-              >
-                {resent ? 'Code re-sent - check your inbox' : 'Resend code'}
-              </button>
-            </form>
-          )}
+            {status === 'code-form' && (
+              <form onSubmit={submitCode} className="ppa-form">
+                <div className="ppa-state-head">
+                  {statusIcon['code-form']}
+                  <p className="ppa-hint ppa-mt-sm">
+                    Enter the 6-digit code we e-mailed to
+                    <span className="ppa-link ppa-mt-xs ppa-break">{email}</span>
+                  </p>
+                </div>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                  placeholder="000000"
+                  autoFocus
+                  aria-label="6-digit verification code"
+                  className="ppa-otp"
+                />
+                <button type="submit" disabled={submitting || code.length !== 6} className="ppa-btn ppa-btn--primary ppa-btn--block">
+                  {submitting ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" /> Verifying…
+                    </>
+                  ) : (
+                    'Verify Code'
+                  )}
+                </button>
+                <button type="button" onClick={resend} disabled={submitting} className="ppa-btn ppa-btn--ghost ppa-btn--block">
+                  <RefreshCw size={14} strokeWidth={2.2} />
+                  {resent ? 'Code re-sent — check your inbox' : 'Resend code'}
+                </button>
+              </form>
+            )}
 
-          {status === 'success' && (
-            <div className="space-y-3">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
-                ✓
+            {status !== 'loading' && status !== 'code-form' && (
+              <div className="ppa-form">
+                <div className="ppa-state-head">
+                  {statusIcon[status]}
+                  <h2
+                    className={`ppa-title ppa-title--sm ppa-mt-sm ${
+                      status === 'success' ? '' : status === 'expired' ? 'ppa-title--warn' : 'ppa-title--err'
+                    }`}
+                  >
+                    {statusTitle[status]}
+                  </h2>
+                  <p className="ppa-hint ppa-mt-xs">{message}</p>
+                </div>
+                {status === 'expired' && (
+                  <button onClick={() => navigate('/login')} className="ppa-btn ppa-btn--primary ppa-btn--block">
+                    Send New Verification Email
+                  </button>
+                )}
               </div>
-              <h2 className="text-base font-bold text-white">✓ Email Verified</h2>
-              <p className="text-xs text-[#B8B8AC]">{message}</p>
-            </div>
-          )}
+            )}
+          </div>
 
-          {status === 'expired' && (
-            <div className="space-y-3">
-              <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
-                ⚠
-              </div>
-              <h2 className="text-base font-bold text-amber-300">Verification Expired</h2>
-              <p className="text-xs text-[#B8B8AC]">{message}</p>
-            </div>
-          )}
-
-          {status === 'invalid' && (
-            <div className="space-y-3">
-              <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center mx-auto text-rose-400">
-                ✕
-              </div>
-              <h2 className="text-base font-bold text-rose-300">Invalid Code or Link</h2>
-              <p className="text-xs text-[#B8B8AC]">{message}</p>
-            </div>
-          )}
+          <button
+            onClick={() => navigate('/login')}
+            className="ppa-btn ppa-btn--ghost ppa-btn--block"
+          >
+            {status === 'code-form' ? 'Back to Login' : 'Continue to Login'}
+          </button>
         </div>
-
-        <div className="pt-2">
-          {status === 'code-form' ? (
-            <button
-              onClick={() => navigate('/login')}
-              className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-cyan"
-            >
-              Back to Login
-            </button>
-          ) : status === 'expired' ? (
-            <button
-              onClick={() => navigate('/login')}
-              className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-amber"
-            >
-              Send New Verification Email
-            </button>
-          ) : (
-            <button
-              onClick={() => navigate('/login')}
-              className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-cyan"
-            >
-              Continue to Login
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
+      </section>
+    </AuthShell>
   );
 };
+
+export default VerifyEmail;

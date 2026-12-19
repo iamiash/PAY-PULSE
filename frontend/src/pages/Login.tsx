@@ -1,78 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Fingerprint, Loader2, LockKeyhole, Mail, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, Fingerprint, Loader2, LogIn, Mail, ShieldCheck } from 'lucide-react';
 import { authApi } from '../api/authApi';
 import { getApiErrorMessage } from '../api/errors';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-
-type FloatingInputProps = {
-  id: string;
-  label: string;
-  type?: string;
-  value: string;
-  onChange: (value: string) => void;
-  autoComplete?: string;
-  required?: boolean;
-  accent: 'amber';
-  icon: React.ReactNode;
-  rightSlot?: React.ReactNode;
-  onFocus?: () => void;
-  onBlur?: () => void;
-};
-
-const accentMap = {
-  amber: 'focus-within:border-[#FECB6E] focus-within:shadow-[0_0_0_1px_rgba(254,203,110,.55),0_0_28px_rgba(254,203,110,.16),inset_0_2px_8px_rgba(0,0,0,.5)]',
-};
-
-const FloatingInput: React.FC<FloatingInputProps> = ({
-  id,
-  label,
-  type = 'text',
-  value,
-  onChange,
-  autoComplete,
-  required,
-  accent,
-  icon,
-  rightSlot,
-  onFocus,
-  onBlur,
-}) => {
-  return (
-    <div className={`relative h-11 rounded-2xl border border-white/12 bg-[#070B14]/90 ${accentMap[accent]} transition-all duration-300`}>
-      <div className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#FECB6E]">
-        {icon}
-      </div>
-      <input
-        id={id}
-        type={type}
-        value={value}
-        required={required}
-        autoComplete={autoComplete}
-        placeholder=" "
-        onFocus={onFocus}
-        onBlur={onBlur}
-        onChange={(e) => onChange(e.target.value)}
-        className="peer h-full w-full rounded-2xl border-0 bg-transparent px-11 pr-12 text-[13px] font-bold text-white outline-none ring-0 placeholder-transparent shadow-none [appearance:textfield] focus:bg-transparent focus:outline-none focus:ring-0"
-      />
-      <label
-        htmlFor={id}
-        className="pointer-events-none absolute left-10 top-1/2 z-20 -translate-y-1/2 rounded-lg px-1.5 text-[13px] font-bold text-slate-400 transition-all duration-300 ease-out peer-focus:left-3 peer-focus:top-0 peer-focus:bg-[#141A27] peer-focus:text-[11px] peer-focus:text-[#FECB6E] peer-focus:shadow-[0_0_12px_rgba(254,203,110,.12)] peer-[:not(:placeholder-shown)]:left-3 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:bg-[#141A27] peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:text-[#FECB6E]"
-      >
-        {label}
-      </label>
-      {rightSlot}
-    </div>
-  );
-};
+import { AuthShell } from '../components/auth/AuthShell';
+import { AuthField } from '../components/auth/AuthField';
 
 export const Login: React.FC = () => {
   const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
   const [rememberDevice, setRememberDevice] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showForgotUserIdModal, setShowForgotUserIdModal] = useState(false);
   const [recoveryEmail, setRecoveryEmail] = useState('');
@@ -136,36 +76,28 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className={`relative min-h-screen overflow-hidden auth-bg-wrapper pp-auth-nextgen ${isFocused ? 'is-focused' : ''}`}>
-      <div className="pointer-events-none absolute inset-0 pp-auth-orb-grid" />
-      <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-6">
-        <section className="pp-auth-card mx-auto w-full max-w-[410px] rounded-[1.75rem] p-6 shadow-2xl">
-          <div className="mb-5 text-center">
-            <Link to="/" className="mx-auto mb-4 inline-flex items-center gap-2 rounded-2xl border border-[#FECB6E]/25 bg-white/[.035] px-3 py-2 text-xs font-black text-[#FECB6E] hover:text-white">
-              PAYPULSE
-            </Link>
-            <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-[#FECB6E]/35 bg-[#FECB6E]/10 text-[#FECB6E]">
-              <LockKeyhole className="h-6 w-6" />
-            </div>
-            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#CBA378]">Welcome back</h1>
-            <p className="mt-1 text-[11px] font-semibold text-slate-400">Secure access to your PayPulse workspace</p>
-          </div>
+    <AuthShell variant="split" width="login">
+      <section className="ppa-panel" aria-labelledby="login-title">
+        <div className="ppa-panel__body">
+          <header className="ppa-panel__header">
+            <h1 id="login-title" className="ppa-title">
+              Welcome back
+            </h1>
+            <p className="ppa-subtitle">Sign in to continue to your PAY-PULSE workspace.</p>
+          </header>
 
-          <form onSubmit={handleSubmit} className="space-y-3.5">
-            <FloatingInput
+          <form onSubmit={handleSubmit} className="ppa-form">
+            <AuthField
               id="login-identifier"
               label="User ID or Email"
               value={userId}
               onChange={setUserId}
               autoComplete="username"
               required
-              accent="amber"
-              icon={<Mail className="h-4 w-4" />}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
+              icon={<Mail size={15} strokeWidth={2} />}
             />
 
-            <FloatingInput
+            <AuthField
               id="login-password"
               label="Password"
               type={showPassword ? 'text' : 'password'}
@@ -173,56 +105,106 @@ export const Login: React.FC = () => {
               onChange={setPassword}
               autoComplete="current-password"
               required
-              accent="amber"
-              icon={<Fingerprint className="h-4 w-4" />}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
+              icon={<Fingerprint size={15} strokeWidth={2} />}
               rightSlot={
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-2 top-1/2 z-30 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-xl border border-white/10 bg-white/[.045] text-slate-300 hover:text-white hover:shadow-none"
+                  className="ppa-icon-btn"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff size={15} strokeWidth={2} /> : <Eye size={15} strokeWidth={2} />}
                 </button>
               }
             />
 
-            <div className="flex items-center justify-between gap-3 text-[11px] text-slate-400">
-              <label className="flex cursor-pointer items-center gap-2">
-                <input type="checkbox" checked={rememberDevice} onChange={(e) => setRememberDevice(e.target.checked)} className="h-4 w-4 rounded border-[#CBA378] accent-[#FECB6E]" />
+            <div className="ppa-row">
+              <label className="ppa-check">
+                <input
+                  type="checkbox"
+                  checked={rememberDevice}
+                  onChange={(e) => setRememberDevice(e.target.checked)}
+                />
                 <span>Remember device</span>
               </label>
-              <Link to="/forgot-password" className="font-bold text-[#FECB6E] hover:text-white">Forgot password?</Link>
+              <Link to="/forgot-password" className="ppa-link">
+                Forgot password?
+              </Link>
             </div>
 
-            <button type="submit" disabled={isSubmitting} className="pp-premium-submit pp-shuffle-hover w-full !min-h-[2.65rem] !rounded-2xl !text-[12px]">
-              {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing in...</> : <><ShieldCheck className="h-4 w-4" /> Sign In</>}
+            <button type="submit" disabled={isSubmitting} className="ppa-btn ppa-btn--primary ppa-btn--block">
+              {isSubmitting ? (
+                <>
+                  <Loader2 size={15} className="animate-spin" /> Signing in…
+                </>
+              ) : (
+                <>
+                  <LogIn size={15} strokeWidth={2.2} /> Sign In
+                </>
+              )}
             </button>
-          </form>
 
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <button type="button" onClick={() => setShowForgotUserIdModal(true)} className="pp-secondary-action pp-shuffle-hover !min-h-[2.4rem] !rounded-2xl text-center">Forgot User ID?</button>
-            <Link to="/register" className="pp-secondary-action pp-shuffle-hover !min-h-[2.4rem] !rounded-2xl text-center">Create Account</Link>
-          </div>
-        </section>
-      </div>
+            <div className="ppa-divider">New to PAY-PULSE?</div>
+
+            <div className="ppa-grid ppa-grid--2">
+              <button type="button" onClick={() => setShowForgotUserIdModal(true)} className="ppa-btn ppa-btn--ghost">
+                Recover User ID
+              </button>
+              <Link to="/register" className="ppa-btn ppa-btn--ghost">
+                Create Account
+              </Link>
+            </div>
+          </form>
+        </div>
+      </section>
 
       {showForgotUserIdModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="pp-auth-card relative w-full max-w-[360px] p-5">
-            <button type="button" onClick={() => setShowForgotUserIdModal(false)} className="absolute right-4 top-4 text-slate-400 hover:text-white">×</button>
-            <h3 className="text-center text-lg font-black text-[#FECB6E]">Recover User ID</h3>
-            <p className="mt-1 text-center text-xs text-slate-400">Enter your registered email. If an account exists, your User ID will be sent by backend email/outbox.</p>
-            <form onSubmit={handleRecoverUserId} className="mt-4 space-y-3">
-              <FloatingInput id="recover-email" label="Registered email" type="email" value={recoveryEmail} onChange={setRecoveryEmail} required accent="amber" icon={<Mail className="h-4 w-4" />} />
-              <div className="grid grid-cols-2 gap-2"><button type="button" onClick={() => setShowForgotUserIdModal(false)} className="pp-secondary-action">Cancel</button><button type="submit" disabled={isRecovering} className="pp-premium-submit text-xs">{isRecovering ? 'Sending...' : 'Send ID'}</button></div>
-            </form>
+        <div className="ppa-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="recover-title">
+          <div className="ppa-panel ppa-modal">
+            <button
+              type="button"
+              onClick={() => setShowForgotUserIdModal(false)}
+              className="ppa-icon-btn ppa-modal__close"
+              aria-label="Close dialog"
+            >
+              ✕
+            </button>
+            <div className="ppa-panel__body">
+              <h3 id="recover-title" className="ppa-title ppa-title--sm">
+                Recover User ID
+              </h3>
+              <p className="ppa-hint ppa-mt-xs">
+                Enter your registered email. If an account exists, your User ID will be sent to you.
+              </p>
+
+              <form onSubmit={handleRecoverUserId} className="ppa-form ppa-form--follow">
+                <AuthField
+                  id="recover-email"
+                  label="Registered email"
+                  type="email"
+                  value={recoveryEmail}
+                  onChange={setRecoveryEmail}
+                  required
+                  icon={<Mail size={15} strokeWidth={2} />}
+                />
+                <div className="ppa-grid ppa-grid--2">
+                  <button type="button" onClick={() => setShowForgotUserIdModal(false)} className="ppa-btn ppa-btn--ghost">
+                    Cancel
+                  </button>
+                  <button type="submit" disabled={isRecovering} className="ppa-btn ppa-btn--primary">
+                    {isRecovering ? 'Sending…' : 'Send ID'}
+                  </button>
+                </div>
+              </form>
+
+              <p className="ppa-note ppa-note--row ppa-mt-sm">
+                <ShieldCheck size={13} strokeWidth={2} /> We never confirm whether an email is registered.
+              </p>
+            </div>
           </div>
         </div>
       )}
-    </div>
+    </AuthShell>
   );
 };
 
