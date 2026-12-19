@@ -6,12 +6,14 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 3000,
+    // Allow the sandboxed dev-preview hostnames (development only).
+    allowedHosts: true,
     proxy: {
       '/api': { target: process.env.VITE_PROXY_TARGET || 'http://localhost:8000', changeOrigin: true },
       '/static': { target: process.env.VITE_PROXY_TARGET || 'http://localhost:8000', changeOrigin: true },
     },
   },
-  preview: { host: '0.0.0.0', port: 3000 },
+  preview: { host: '0.0.0.0', port: 3000, allowedHosts: true },
   build: {
     chunkSizeWarningLimit: 650,
     rollupOptions: {
