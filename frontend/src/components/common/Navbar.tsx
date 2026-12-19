@@ -274,7 +274,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
                     }
                   }}
                   placeholder="Search subscriptions, payments, reports…"
-                  className="w-full rounded-full border border-white/12 bg-ink-950/90 py-2 pl-9 pr-8 text-xs font-medium text-white placeholder-slate-500 shadow-inner transition focus:border-[#69DDC9]/60 focus:outline-none focus:ring-2 focus:ring-[#69DDC9]/25"
+                  className="w-full rounded-full border border-white/12 bg-ink-950/90 py-2 pl-9 pr-8 text-xs font-medium text-white placeholder-slate-400 shadow-inner transition focus:border-[#69DDC9]/60 focus:outline-none focus:ring-2 focus:ring-[#69DDC9]/25"
                 />
                 {searchQuery.length > 0 && (
                   <button

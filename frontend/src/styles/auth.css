@@ -31,8 +31,8 @@
   --ppa-teal-bright: #69DDC9;
 
   --ppa-text: #e2e8f0;
-  --ppa-text-dim: #94a3b8;
-  --ppa-text-faint: #64748b;
+  --ppa-text-dim: #cbd5e1;
+  --ppa-text-faint: #94a3b8;
 
   --ppa-line: rgba(148, 163, 184, 0.16);
   --ppa-line-soft: rgba(148, 163, 184, 0.1);
@@ -87,205 +87,39 @@
 
 /* --------------------------------------------------------------- shell ---- */
 
-.ppa-shell {
+/* Centered auth layout: brand header on top, card centered in the window. */
+.ppa-auth {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
-@media (min-width: 1024px) {
-  .ppa-shell {
-    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  }
-}
-
-/* Brand panel (desktop only — mobile gets the compact header instead). */
-.ppa-brand {
-  display: none;
-  position: relative;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
-  padding: 3rem 3.25rem;
-  overflow: hidden;
-  border-right: 1px solid var(--ppa-line-soft);
-}
-
-@media (min-width: 1024px) {
-  .ppa-brand {
-    display: flex;
-  }
-}
-
-/* Glossy vertical seam between panels. */
-.ppa-brand::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(105, 221, 201, 0.35) 45%,
-    rgba(62, 181, 169, 0.3) 60%,
-    transparent 100%
-  );
-}
-
-/* Oversized pulse watermark anchored bottom-left of the brand panel. */
-.ppa-brand__watermark {
-  position: absolute;
-  left: -4%;
-  bottom: -6%;
-  width: 115%;
-  opacity: 0.05;
-  pointer-events: none;
-  color: var(--ppa-teal-bright);
-}
-
-.ppa-brand__top,
-.ppa-brand__mid,
-.ppa-brand__foot {
-  position: relative;
-  z-index: 1;
-}
-
-.ppa-brand__mid {
-  max-width: 30rem;
-}
-
-.ppa-headline {
-  font-size: clamp(1.5rem, 1.9vw, 1.875rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-  color: #f8fafc;
-}
-
-.ppa-headline em {
-  font-style: normal;
-  background: linear-gradient(100deg, #8AEADB 0%, #69DDC9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.ppa-subcopy {
-  margin-top: 0.85rem;
-  font-size: 0.8125rem;
-  line-height: 1.65;
-  color: var(--ppa-text-dim);
-  max-width: 26rem;
-}
-
-.ppa-features {
-  margin-top: 1.75rem;
-  display: grid;
-  gap: 0.85rem;
-}
-
-.ppa-feature {
+.ppa-auth__body {
   display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem 1.25rem 3rem;
 }
 
-.ppa-feature__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  color: #8AEADB;
-  background: rgba(105, 221, 201, 0.08);
-  border: 1px solid rgba(105, 221, 201, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.ppa-feature__title {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: #e2e8f0;
-}
-
-.ppa-feature__desc {
-  margin-top: 0.15rem;
-  font-size: 0.72rem;
-  line-height: 1.5;
-  color: var(--ppa-text-faint);
-}
-
-.ppa-brand__foot {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.6875rem;
-  color: var(--ppa-text-faint);
-}
-
-.ppa-brand__foot svg {
-  color: #34d399;
-}
-
-/* Compact brand header for centered (single-card) layouts. */
+/* Brand header — centered at the top of every auth page. */
 .ppa-center-brand {
-  margin-bottom: 1.1rem;
-}
-
-.ppa-center-brand--stacked {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
+  padding: 2.25rem 1rem 0.25rem;
   text-align: center;
-}
-
-.ppa-center-brand--inline {
-  display: none;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-@media (min-width: 1024px) {
-  .ppa-center-brand--stacked {
-    display: none;
-  }
-
-  .ppa-center-brand--inline {
-    display: flex;
-  }
 }
 
 /* ---------------------------------------------------------- form side ---- */
 
-.ppa-side {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.ppa-side__inner {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  padding: 2.5rem 1.25rem 3rem;
-}
-
-.ppa-side__inner--tall {
-  align-items: flex-start;
-  padding-top: 2rem;
-}
-
 .ppa-col {
   width: 100%;
+  /* auto margins center the card and never clip tall forms */
+  margin: auto;
 }
 
 .ppa-col--login {
@@ -298,22 +132,6 @@
 
 .ppa-col--narrow {
   max-width: 24.5rem;
-}
-
-/* Compact brand header shown on small screens (replaces the brand panel). */
-.ppa-mobile-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 1.75rem 1rem 0.25rem;
-  text-align: center;
-}
-
-@media (min-width: 1024px) {
-  .ppa-mobile-brand {
-    display: none;
-  }
 }
 
 /* --------------------------------------------------------------- glass ---- */
@@ -352,6 +170,7 @@
 
 .ppa-panel__header {
   margin-bottom: 1.25rem;
+  text-align: center;
 }
 
 .ppa-panel__body {
@@ -386,19 +205,6 @@
 }
 
 /* --------------------------------------------------------------- brand ---- */
-
-.ppa-logo-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.ppa-logo-row--left {
-  flex-direction: row;
-  align-items: center;
-  gap: 0.75rem;
-}
 
 .ppa-mark {
   display: grid;
@@ -446,11 +252,6 @@
   color: rgba(167, 239, 227, 0.78);
 }
 
-.ppa-mobile-brand .ppa-signature {
-  font-size: 0.5625rem;
-  letter-spacing: 0.13em;
-}
-
 /* Footer/column contexts: same line, tighter metrics. */
 .ppa-signature--compact {
   font-size: 0.53rem;
@@ -464,6 +265,7 @@
   font-weight: 800;
   letter-spacing: -0.015em;
   color: #f8fafc;
+  text-align: center;
 }
 
 .ppa-subtitle {
@@ -471,6 +273,7 @@
   font-size: 0.75rem;
   line-height: 1.55;
   color: var(--ppa-text-dim);
+  text-align: center;
 }
 
 .ppa-section-label {
@@ -763,7 +566,7 @@
   gap: 0.5rem;
   height: 40px;
   padding: 0 1.1rem;
-  border-radius: 999px;
+  border-radius: 14px;
   font-family: var(--ppa-font);
   font-size: 0.78rem;
   font-weight: 700;
@@ -830,7 +633,7 @@
   height: 34px;
   padding: 0 0.9rem;
   font-size: 0.72rem;
-  border-radius: 999px;
+  border-radius: 12px;
 }
 
 /* ---------------------------------------------------------------- misc ---- */
@@ -1367,16 +1170,10 @@
   }
 }
 
+
+
+/* Short viewports: keep tall scroll panels within the window. */
 @media (max-height: 740px) and (min-width: 1024px) {
-  .ppa-side__inner {
-    padding-top: 1.25rem;
-    padding-bottom: 1.25rem;
-  }
-
-  .ppa-panel__body {
-    padding: 1.25rem 1.5rem 1.2rem;
-  }
-
   .ppa-scroll {
     max-height: calc(100vh - 5.5rem);
   }
