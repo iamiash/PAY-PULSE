@@ -1,27 +1,20 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
-import { KeyRound, Eye, EyeOff, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AlertTriangle, ArrowLeft, CheckCircle2, Eye, EyeOff, KeyRound, Loader2, ShieldCheck, XCircle } from 'lucide-react';
 import { authApi } from '../api/authApi';
 import { getApiErrorMessage } from '../api/errors';
 import { useToast } from '../context/ToastContext';
+import { AuthShell } from '../components/auth/AuthShell';
+import { AuthField } from '../components/auth/AuthField';
 
 /**
  * ResetPassword
  *
- * FIX (audit 1.6): `email_service.py` builds reset links at
- * `{FRONTEND_URL}/reset-password?token=...` but no such route existed, so every
- * "Forgot password" email dead-ended on the NotFound page. Users had to copy the
- * token by hand into the manual field on the ForgotPassword page.
- *
- * This page:
- *   1. Reads `?token=` from the link.
- *   2. Validates it against `GET /auth/reset-password/validate` before showing
- *      the form (that endpoint existed but was never called).
- *   3. Shows a strength-checked password form (uses `POST /auth/password-strength`).
- *   4. Submits to `POST /auth/reset-password` and redirects to /login.
- *
- * If someone lands here with no token they are offered the manual-token entry
- * path, so the old ForgotPassword workflow keeps working.
+ * Reads `?token=` from the reset link, validates it against
+ * `GET /auth/reset-password/validate`, then submits a new password to
+ * `POST /auth/reset-password`. When no token is present (or the link is
+ * expired/invalid) a manual token entry path is offered, preserving the
+ * classic forgot-password workflow.
  */
 export const ResetPassword: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -47,39 +40,39 @@ export const ResetPassword: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
 
   // Live password strength (backend is the source of truth for the policy).
-  const [strength, setStrength] = useState<{ score: number; valid: boolean; message: string; suggestions: string[] } | null>(
-    null
-  );
+  const [strength, setStrength] = useState<{
+    score: number;
+    valid: boolean;
+    message: string;
+    suggestions: string[];
+  } | null>(null);
 
   // ---------------------------------------------------------------- validate
-  const validateToken = useCallback(
-    async (candidate: string) => {
-      if (!candidate || candidate.length < 16) {
+  const validateToken = useCallback(async (candidate: string) => {
+    if (!candidate || candidate.length < 16) {
+      setStatus('invalid');
+      setStatusMessage('This reset link is incomplete. Paste the full link from your email, or request a new one.');
+      return;
+    }
+    setStatus('validating');
+    setStatusMessage('Checking your reset link...');
+    try {
+      const res = await authApi.validateResetToken(candidate);
+      setToken(candidate);
+      setStatus('ready');
+      setStatusMessage(res.data?.message || 'Reset link is valid. Choose a new password.');
+    } catch (err: unknown) {
+      const detail: string = getApiErrorMessage(err, 'This reset link is invalid or has expired.');
+      const code: string = (err as { response?: { data?: { error?: { code?: string } } } })?.response?.data?.error?.code || '';
+      if (code === 'token_expired' || /expired/i.test(detail)) {
+        setStatus('expired');
+        setStatusMessage('This reset link has expired. Request a new one to continue.');
+      } else {
         setStatus('invalid');
-        setStatusMessage('This reset link is incomplete. Paste the full link from your email, or request a new one.');
-        return;
+        setStatusMessage(detail);
       }
-      setStatus('validating');
-      setStatusMessage('Checking your reset link...');
-      try {
-        const res = await authApi.validateResetToken(candidate);
-        setToken(candidate);
-        setStatus('ready');
-        setStatusMessage(res.data?.message || 'Reset link is valid. Choose a new password.');
-      } catch (err: any) {
-        const detail: string = getApiErrorMessage(err, 'This reset link is invalid or has expired.');
-        const code: string = err?.response?.data?.error?.code || '';
-        if (code === 'token_expired' || /expired/i.test(detail)) {
-          setStatus('expired');
-          setStatusMessage('This reset link has expired. Request a new one to continue.');
-        } else {
-          setStatus('invalid');
-          setStatusMessage(detail);
-        }
-      }
-    },
-    []
-  );
+    }
+  }, []);
 
   useEffect(() => {
     if (urlToken) {
@@ -144,11 +137,10 @@ export const ResetPassword: React.FC = () => {
       setStatusMessage('Password updated. You can now sign in with your new password.');
       showToast('Password reset successful. Please sign in.', 'success');
       window.setTimeout(() => navigate('/login'), 1800);
-    } catch (err: any) {
+    } catch (err: unknown) {
       const message = getApiErrorMessage(err, 'Could not reset your password. Please try again.');
       setFormError(message);
-      // A reused/consumed token means the link is spent - surface that state.
-      const code: string = err?.response?.data?.error?.code || '';
+      const code: string = (err as { response?: { data?: { error?: { code?: string } } } })?.response?.data?.error?.code || '';
       if (code === 'token_expired' || /expired|invalid/i.test(message)) {
         setStatus('expired');
         setStatusMessage(message);
@@ -158,218 +150,181 @@ export const ResetPassword: React.FC = () => {
     }
   };
 
-  const strengthColor = (score: number) => {
-    if (score >= 4) return 'bg-emerald-400';
-    if (score === 3) return 'bg-[#FECB6E]';
-    if (score === 2) return 'bg-amber-500';
-    return 'bg-rose-500';
-  };
+  const strengthTone = strength ? Math.min(Math.max(strength.score, 1), 4) : 0;
+
+  const passwordToggle = (shown: boolean, onToggle: () => void, label: string) => (
+    <button type="button" onClick={onToggle} className="ppa-icon-btn" aria-label={label}>
+      {shown ? <EyeOff size={15} strokeWidth={2} /> : <Eye size={15} strokeWidth={2} />}
+    </button>
+  );
 
   // ------------------------------------------------------------------ render
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 auth-bg-wrapper">
-      <div className="glass-card-lighter-zenta p-6 rounded-2xl w-full max-w-[400px] text-center space-y-4 relative overflow-hidden">
-        <div>
-          <Link to="/">
-            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#19547B]">
-              PAYPULSE
-            </h1>
-          </Link>
-          <p className="text-[10px] text-[#FFD89B]">Password Reset Portal</p>
-        </div>
+    <AuthShell variant="centered" width="narrow" scroll>
+      <section className="ppa-panel" aria-labelledby="reset-title">
+        <div className="ppa-panel__body">
+          <h1 id="reset-title" className="ppa-title ppa-title--sm ppa-title--center ppa-block-head">
+            Password Reset
+          </h1>
 
-        {/* ------------------------------------------------ validating */}
-        {status === 'validating' && (
-          <div className="py-4 space-y-3">
-            <div className="w-10 h-10 border-2 border-[#FECB6E] border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs text-white/80">{statusMessage}</p>
-          </div>
-        )}
-
-        {/* ----------------------------------------------------- done */}
-        {status === 'done' && (
-          <div className="py-4 space-y-3">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center mx-auto text-emerald-400">
-              <ShieldCheck className="w-6 h-6" />
+          {/* ---------------------------------------------------- validating */}
+          {status === 'validating' && (
+            <div className="ppa-state-block ppa-form">
+              <div className="ppa-spinner" />
+              <p className="ppa-hint">{statusMessage}</p>
             </div>
-            <h2 className="text-base font-bold text-white">Password Updated</h2>
-            <p className="text-xs text-[#B8B8AC]">{statusMessage}</p>
-            <button
-              onClick={() => navigate('/login')}
-              className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-cyan"
-            >
-              Continue to Login
-            </button>
-          </div>
-        )}
+          )}
 
-        {/* --------------------------------------------- invalid / expired */}
-        {(status === 'invalid' || status === 'expired') && (
-          <div className="py-4 space-y-3">
-            <div
-              className={`w-12 h-12 rounded-full border flex items-center justify-center mx-auto ${
-                status === 'expired'
-                  ? 'bg-amber-500/10 border-amber-500/40 text-amber-400'
-                  : 'bg-rose-500/10 border-rose-500/40 text-rose-400'
-              }`}
-            >
-              {status === 'expired' ? '⚠' : '✕'}
-            </div>
-            <h2 className={`text-base font-bold ${status === 'expired' ? 'text-amber-300' : 'text-rose-300'}`}>
-              {status === 'expired' ? 'Reset Link Expired' : 'Invalid Reset Link'}
-            </h2>
-            <p className="text-xs text-[#B8B8AC]">{statusMessage}</p>
-
-            {/* Manual token fallback - preserves the old ForgotPassword step-2 flow */}
-            <div className="space-y-2 pt-1 text-left">
-              <label className="text-[10px] font-bold uppercase tracking-wide text-[#B8B8AC]">
-                Have a reset token? Paste it here
-              </label>
-              <input
-                type="text"
-                value={manualToken}
-                onChange={(e) => setManualToken(e.target.value.trim())}
-                placeholder="Paste token from your email"
-                className="w-full bg-[#141620] text-xs font-semibold text-white px-3 py-2 rounded-lg border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E] transition"
-              />
-              <button
-                type="button"
-                disabled={!manualToken}
-                onClick={() => void validateToken(manualToken)}
-                className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-amber disabled:opacity-40"
-              >
-                Use This Token
+          {/* ---------------------------------------------------------- done */}
+          {status === 'done' && (
+            <div className="ppa-state-block ppa-form">
+              <span className="ppa-status-icon ppa-status-icon--ok">
+                <ShieldCheck size={22} strokeWidth={2} />
+              </span>
+              <h2 className="ppa-title ppa-title--sm">Password Updated</h2>
+              <p className="ppa-hint">{statusMessage}</p>
+              <button onClick={() => navigate('/login')} className="ppa-btn ppa-btn--primary ppa-btn--block">
+                Continue to Login
               </button>
             </div>
+          )}
 
-            <div className="flex gap-2 pt-1">
-              <button
-                onClick={() => navigate('/forgot-password')}
-                className="flex-1 py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-amber"
-              >
-                Request New Link
-              </button>
-              <button
-                onClick={() => navigate('/login')}
-                className="flex-1 py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-cyan"
-              >
-                Back to Login
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ------------------------------------------------------ ready */}
-        {status === 'ready' && (
-          <form onSubmit={handleSubmit} className="py-2 space-y-3 text-left">
-            <div className="text-center space-y-1">
-              <div className="w-12 h-12 rounded-full bg-[#FECB6E]/10 border border-[#FECB6E]/40 flex items-center justify-center mx-auto text-[#FECB6E]">
-                <KeyRound className="w-6 h-6" />
-              </div>
-              <h2 className="text-base font-bold text-white">Choose a New Password</h2>
-              <p className="text-[10px] text-[#B8B8AC]">{statusMessage}</p>
-            </div>
-
-            {/* new password */}
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase tracking-wide text-[#B8B8AC]">New Password</label>
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  autoComplete="new-password"
-                  placeholder="Minimum 8 characters"
-                  className="w-full bg-[#141620] text-xs font-semibold text-white px-3 py-2.5 rounded-lg border border-[#CBA378]/20 focus:outline-none focus:border-[#FECB6E] transition pr-10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#B8B8AC] hover:text-[#FECB6E] transition"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+          {/* ------------------------------------------ invalid / expired */}
+          {(status === 'invalid' || status === 'expired') && (
+            <div className="ppa-form">
+              <div className="ppa-state-head">
+                <span
+                  className={`ppa-status-icon ${status === 'expired' ? 'ppa-status-icon--warn' : 'ppa-status-icon--err'}`}
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {status === 'expired' ? <AlertTriangle size={22} strokeWidth={2} /> : <XCircle size={22} strokeWidth={2} />}
+                </span>
+                <h2 className={`ppa-title ppa-title--sm ppa-mt-sm ${status === 'expired' ? 'ppa-title--warn' : 'ppa-title--err'}`}>
+                  {status === 'expired' ? 'Reset Link Expired' : 'Invalid Reset Link'}
+                </h2>
+                <p className="ppa-hint ppa-mt-xs">{statusMessage}</p>
+              </div>
+
+              {/* Manual token fallback — preserves the classic step-2 flow */}
+              <div className="ppa-group">
+                <h3 className="ppa-section-label">Have a reset token?</h3>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void validateToken(manualToken);
+                  }}
+                  className="ppa-form ppa-group__grid"
+                >
+                  <AuthField
+                    id="manual-token"
+                    label="Paste token from your email"
+                    value={manualToken}
+                    onChange={(v) => setManualToken(v.trim())}
+                    mono
+                    icon={<KeyRound size={15} strokeWidth={2} />}
+                  />
+                  <button
+                    type="submit"
+                    disabled={!manualToken}
+                    className="ppa-btn ppa-btn--primary ppa-btn--block"
+                  >
+                    Use This Token
+                  </button>
+                </form>
+              </div>
+
+              <div className="ppa-grid ppa-grid--2">
+                <button onClick={() => navigate('/forgot-password')} className="ppa-btn ppa-btn--ghost">
+                  Request New Link
+                </button>
+                <button onClick={() => navigate('/login')} className="ppa-btn ppa-btn--ghost">
+                  Back to Login
                 </button>
               </div>
+            </div>
+          )}
 
-              {/* strength meter */}
+          {/* --------------------------------------------------------- ready */}
+          {status === 'ready' && (
+            <form onSubmit={handleSubmit} className="ppa-form">
+              <div className="ppa-state-head">
+                <span className="ppa-status-icon ppa-status-icon--info">
+                  <KeyRound size={22} strokeWidth={2} />
+                </span>
+                <h2 className="ppa-title ppa-title--sm ppa-mt-sm">Choose a New Password</h2>
+                <p className="ppa-hint ppa-mt-xs">{statusMessage}</p>
+              </div>
+
+              <AuthField
+                id="reset-new-password"
+                label="New password"
+                type={showPassword ? 'text' : 'password'}
+                value={newPassword}
+                onChange={setNewPassword}
+                autoComplete="new-password"
+                icon={<KeyRound size={15} strokeWidth={2} />}
+                rightSlot={passwordToggle(showPassword, () => setShowPassword((v) => !v), 'Show password')}
+              />
+
               {strength && (
-                <div className="space-y-1 pt-1">
-                  <div className="flex gap-1">
+                <div className="ppa-strength-block">
+                  <div className="ppa-strength" role="meter" aria-label="Password strength" aria-valuenow={strength.score} aria-valuemin={0} aria-valuemax={4}>
                     {[1, 2, 3, 4].map((i) => (
-                      <span
-                        key={i}
-                        className={`h-1 flex-1 rounded-full ${
-                          strength.score >= i ? strengthColor(strength.score) : 'bg-white/10'
-                        }`}
-                      />
+                      <span key={i} className={`ppa-strength__seg${strength.score >= i ? ` is-on-${strengthTone}` : ''}`} />
                     ))}
                   </div>
-                  <p className={`text-[10px] ${strength.valid ? 'text-emerald-400' : 'text-amber-400'}`}>
+                  <p className={`ppa-note ${strength.valid ? 'ppa-note--ok' : 'ppa-note--warn'}`}>
                     {strength.message}
                   </p>
                   {strength.suggestions.length > 0 && (
-                    <ul className="text-[10px] text-[#B8B8AC] list-disc list-inside space-y-0.5">
+                    <ul className="ppa-suggestions">
                       {strength.suggestions.slice(0, 3).map((s) => (
-                        <li key={s}>{s}</li>
+                        <li key={s} className="ppa-rule">
+                          {s}
+                        </li>
                       ))}
                     </ul>
                   )}
                 </div>
               )}
-            </div>
 
-            {/* confirm */}
-            <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase tracking-wide text-[#B8B8AC]">Confirm Password</label>
-              <div className="relative">
-                <input
-                  type={showConfirm ? 'text' : 'password'}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  autoComplete="new-password"
-                  placeholder="Re-enter your new password"
-                  className={`w-full bg-[#141620] text-xs font-semibold text-white px-3 py-2.5 rounded-lg border transition pr-10 focus:outline-none ${
-                    mismatch ? 'border-rose-500/60 focus:border-rose-500' : 'border-[#CBA378]/20 focus:border-[#FECB6E]'
-                  }`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirm((v) => !v)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#B8B8AC] hover:text-[#FECB6E] transition"
-                  aria-label={showConfirm ? 'Hide password' : 'Show password'}
-                >
-                  {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-              {mismatch && <p className="text-[10px] text-rose-400">Passwords do not match.</p>}
-            </div>
+              <AuthField
+                id="reset-confirm-password"
+                label="Confirm password"
+                type={showConfirm ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={setConfirmPassword}
+                autoComplete="new-password"
+                icon={<ShieldCheck size={15} strokeWidth={2} />}
+                rightSlot={passwordToggle(showConfirm, () => setShowConfirm((v) => !v), 'Show confirm password')}
+              />
 
-            {formError && (
-              <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2">
-                <p className="text-[11px] text-rose-300">{formError}</p>
-              </div>
-            )}
+              {mismatch && <p className="ppa-error-box">Passwords do not match.</p>}
+              {formError && <div className="ppa-error-box">{formError}</div>}
 
-            <button
-              type="submit"
-              disabled={!canSubmit}
-              className="w-full py-2.5 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase btn-outline-cyan disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              {submitting ? 'Updating Password...' : 'Update Password'}
-            </button>
+              <button type="submit" disabled={!canSubmit} className="ppa-btn ppa-btn--primary ppa-btn--block">
+                {submitting ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" /> Updating…
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 size={15} strokeWidth={2.2} /> Update Password
+                  </>
+                )}
+              </button>
 
-            <button
-              type="button"
-              onClick={() => navigate('/login')}
-              className="w-full flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase text-[#B8B8AC] hover:text-[#FECB6E] transition"
-            >
-              <ArrowLeft className="w-3 h-3" /> Back to Login
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+              <button
+                type="button"
+                onClick={() => navigate('/login')}
+                className="ppa-btn ppa-btn--ghost ppa-btn--block"
+              >
+                <ArrowLeft size={14} strokeWidth={2.2} /> Back to Login
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+    </AuthShell>
   );
 };
 

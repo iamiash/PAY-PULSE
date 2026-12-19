@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, KeyRound, Loader2, Mail, Send } from 'lucide-react';
 import { authApi } from '../api/authApi';
 import { getApiErrorMessage } from '../api/errors';
 import { useToast } from '../context/ToastContext';
+import { AuthShell } from '../components/auth/AuthShell';
+import { AuthField } from '../components/auth/AuthField';
 
 export const ForgotPassword: React.FC = () => {
   const [step, setStep] = useState<1 | 2>(1);
@@ -11,7 +14,6 @@ export const ForgotPassword: React.FC = () => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { showToast } = useToast();
@@ -27,7 +29,6 @@ export const ForgotPassword: React.FC = () => {
       showToast(res.data.message, 'info');
       setStep(2);
     } catch (err: unknown) {
-      // Accurate notify: the backend states exactly whether the address exists.
       showToast(getApiErrorMessage(err, 'Unable to send the reset link.'), 'error');
     } finally {
       setIsSubmitting(false);
@@ -59,117 +60,120 @@ export const ForgotPassword: React.FC = () => {
     }
   };
 
+  const passwordToggle = (
+    <button
+      type="button"
+      onClick={() => setShowPassword((prev) => !prev)}
+      className="ppa-icon-btn"
+      aria-label={showPassword ? 'Hide password' : 'Show password'}
+    >
+      {showPassword ? <EyeOff size={15} strokeWidth={2} /> : <Eye size={15} strokeWidth={2} />}
+    </button>
+  );
+
   return (
-    <div className={`min-h-screen flex items-center justify-center p-4 auth-bg-wrapper ${isFocused ? 'is-focused' : ''}`}>
-      <div className="glass-card-lighter-zenta p-5 sm:p-6 rounded-2xl w-full max-w-[340px] space-y-4 relative overflow-hidden">
-        
-        <div className="text-center space-y-1">
-          <Link to="/">
-            <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FFD89B] via-[#FECB6E] to-[#19547B]">
-              PAYPULSE
+    <AuthShell variant="centered" width="narrow">
+      <section className="ppa-panel" aria-labelledby="forgot-title">
+        <div className="ppa-panel__body">
+          <div className="ppa-steps" aria-label={`Step ${step} of 2`}>
+            <span className={`ppa-steps__item${step === 1 ? ' is-active' : ' is-done'}`}>
+              <span className="ppa-steps__dot">{step === 2 ? '✓' : '1'}</span> Email
+            </span>
+            <span className="ppa-steps__bar" />
+            <span className={`ppa-steps__item${step === 2 ? ' is-active' : ''}`}>
+              <span className="ppa-steps__dot">2</span> New password
+            </span>
+          </div>
+
+          <header className="ppa-panel__header">
+            <h1 id="forgot-title" className="ppa-title ppa-title--sm ppa-title--center">
+              Reset your password
             </h1>
-          </Link>
-          <p className="text-[10px] text-[#FFD89B]">Account Password Reset</p>
-        </div>
-
-        {step === 1 ? (
-          <form onSubmit={handleForgot} className="space-y-3">
-            <p className="text-[11px] text-[#B8B8AC] text-center">
-              Step 1: Enter your registered email to receive reset instructions.
+            <p className="ppa-subtitle ppa-hint--center">
+              {step === 1
+                ? 'Enter your registered email and we will send you a reset token.'
+                : 'Enter the token from your email (valid for 3 minutes) and choose a new password.'}
             </p>
+          </header>
 
-            <div className="floating-input-group">
-              <input
+          {step === 1 ? (
+            <form onSubmit={handleForgot} className="ppa-form">
+              <AuthField
+                id="forgot-email"
+                label="Registered email"
                 type="email"
-                required
-                placeholder=" "
                 value={email}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                onChange={(e) => setEmail(e.target.value)}
-                className="floating-input-sm glow-amber"
-              />
-              <label className="floating-label-sm">Registered Email</label>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase transition-all btn-outline-amber disabled:opacity-50"
-            >
-              {isSubmitting ? 'Sending Link...' : 'Send Reset Link'}
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={handleReset} className="space-y-3">
-            <p className="text-[11px] text-emerald-400 text-center font-semibold">
-              Step 2: Enter the reset token from your email (valid 3 minutes) and set a new password.
-            </p>
-
-            <div className="floating-input-group">
-              <input
-                type="text"
+                onChange={setEmail}
                 required
-                placeholder=" "
+                autoComplete="email"
+                icon={<Mail size={15} strokeWidth={2} />}
+              />
+              <button type="submit" disabled={isSubmitting} className="ppa-btn ppa-btn--primary ppa-btn--block">
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" /> Sending link…
+                  </>
+                ) : (
+                  <>
+                    <Send size={15} strokeWidth={2.2} /> Send Reset Link
+                  </>
+                )}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleReset} className="ppa-form">
+              <AuthField
+                id="forgot-token"
+                label="Reset token"
                 value={resetToken}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                onChange={(e) => setResetToken(e.target.value)}
-                className="floating-input-sm glow-cyan text-center font-mono tracking-wider"
-              />
-              <label className="floating-label-sm">Reset Token</label>
-            </div>
-
-            <div className="floating-input-group">
-              <input
-                type={showPassword ? 'text' : 'password'}
+                onChange={setResetToken}
                 required
-                placeholder=" "
+                mono
+                autoComplete="one-time-code"
+                icon={<KeyRound size={15} strokeWidth={2} />}
+              />
+              <AuthField
+                id="forgot-new-password"
+                label="New password"
+                type={showPassword ? 'text' : 'password'}
                 value={newPassword}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="floating-input-sm glow-rose"
-              />
-              <label className="floating-label-sm">New Password</label>
-            </div>
-
-            <div className="floating-input-group">
-              <input
-                type={showPassword ? 'text' : 'password'}
+                onChange={setNewPassword}
                 required
-                placeholder=" "
-                value={confirmPassword}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="floating-input-sm glow-rose"
+                autoComplete="new-password"
+                icon={<KeyRound size={15} strokeWidth={2} />}
+                rightSlot={passwordToggle}
               />
-              <label className="floating-label-sm">Confirm Password</label>
-            </div>
+              <AuthField
+                id="forgot-confirm-password"
+                label="Confirm password"
+                type={showPassword ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={setConfirmPassword}
+                required
+                autoComplete="new-password"
+                icon={<KeyRound size={15} strokeWidth={2} />}
+              />
+              <button type="submit" disabled={isSubmitting} className="ppa-btn ppa-btn--primary ppa-btn--block">
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" /> Updating password…
+                  </>
+                ) : (
+                  'Reset Password'
+                )}
+              </button>
+            </form>
+          )}
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-2 rounded-lg btn-3d-jupiter-sm text-xs font-bold uppercase transition-all btn-outline-cyan disabled:opacity-50"
-            >
-              {isSubmitting ? 'Updating Password...' : 'Reset Password'}
-            </button>
-          </form>
-        )}
-
-        <div className="pt-1 text-center">
-          <Link to="/login" className="text-[10px] text-[#B8B8AC] hover:text-[#FECB6E] transition">
-            ← Remember your password? Back to Login
-          </Link>
+          <p className="ppa-hint ppa-hint--center ppa-mt-sm">
+            <Link to="/login" className="ppa-link">
+              ← Back to Login
+            </Link>
+          </p>
         </div>
-      </div>
-    </div>
+      </section>
+    </AuthShell>
   );
 };
-// V4 enterprise preservation extension 1: old feature contract retained; backend v2 compatibility/premium runtime behaviour remains additive.
-// V4 enterprise preservation extension 2: old feature contract retained; backend v2 compatibility/premium runtime behaviour remains additive.
-// V4 no-loss enterprise expansion 1: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 2: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 3: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
-// V4 no-loss enterprise expansion 4: preserved legacy UI/feature behaviour and synchronized backend contract remain additive.
+
+export default ForgotPassword;
