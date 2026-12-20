@@ -33,7 +33,6 @@ from app.db.schemas import (
     Message,
     PasswordStrengthOut,
     PasswordStrengthReq,
-    RefreshRequest,
     RegistrationResponse,
     ResendUserIdReq,
     ResendVerificationReq,
@@ -64,10 +63,16 @@ def _clear_refresh_cookie(response: Response) -> None:
     response.delete_cookie(settings.REFRESH_COOKIE_NAME, path=settings.API_V1_STR)
 
 
+def _validate_cookie_request_origin(request: Request) -> None:
+    origin = request.headers.get("origin")
+    if origin and origin not in settings.cors_origins:
+        raise ForbiddenError("Request origin is not allowed.", code="origin_not_allowed")
+
+
 def _token_pair(access: str, refresh: str, sess: RefreshSession, user: User, response: Response) -> TokenPair:
     _set_refresh_cookie(response, refresh)
     return TokenPair(
-        access_token=access, expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60, refresh_token=refresh,
+        access_token=access, expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         session_id=sess.session_id, user=UserOut.model_validate(user),
     )
 
@@ -224,8 +229,9 @@ def oauth_token(request: Request, response: Response, form: OAuth2PasswordReques
 
 # ----------------------------------------------------------------- refresh
 @router.post("/refresh", response_model=TokenPair)
-def refresh(request: Request, response: Response, body: RefreshRequest | None = None, db: Session = Depends(get_db)):
-    raw = (body.refresh_token if body and body.refresh_token else None) or request.cookies.get(settings.REFRESH_COOKIE_NAME)
+def refresh(request: Request, response: Response, db: Session = Depends(get_db)):
+    _validate_cookie_request_origin(request)
+    raw = request.cookies.get(settings.REFRESH_COOKIE_NAME)
     if not raw:
         raise UnauthorizedError("No refresh token.", code="refresh_missing")
     access, new_raw, user, sess = auth_service.rotate_refresh(db, raw, request)

@@ -41,8 +41,6 @@ export const authApi = {
     if (res.data?.access_token) {
       tokenStorage.setAuth({
         accessToken: res.data.access_token,
-        refreshToken: res.data.refresh_token,
-        sessionId: res.data.session_id,
         user: res.data.user as any,
       });
     }
@@ -52,12 +50,14 @@ export const authApi = {
   adminLogin: async (data: LoginPayload) => {
     const res = await client.post<LoginResponse>('/auth/admin/login', normalizeLoginPayload(data));
     if (res.data?.access_token) {
-      tokenStorage.setAuth({ accessToken: res.data.access_token, refreshToken: res.data.refresh_token, sessionId: res.data.session_id, user: res.data.user as any });
+      tokenStorage.setAuth({ accessToken: res.data.access_token, user: res.data.user as any });
     }
     return res;
   },
 
-  logout: () => client.post<{ message: string }>('/auth/logout', { refresh_token: tokenStorage.getRefreshToken() }).finally(() => tokenStorage.clear()),
+  refresh: () => client.post<LoginResponse>('/auth/refresh', {}),
+
+  logout: () => client.post<{ message: string }>('/auth/logout', {}).finally(() => tokenStorage.clear()),
 
   verifyEmail: (token: string, newEmail?: string) =>
     client.get<{ success: boolean; message: string }>('/auth/verify-email', {

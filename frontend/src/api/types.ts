@@ -87,7 +87,6 @@ export interface TokenPair {
   access_token: string;
   token_type: 'bearer' | string;
   expires_in: number;
-  refresh_token: string;
   session_id: string;
   user: UserOut;
   mfa_required?: boolean;

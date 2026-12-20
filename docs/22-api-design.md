@@ -9,7 +9,8 @@ Base path: `/api/v1`. Interactive OpenAPI documentation is served at `/docs`
   rules and the 72-byte bcrypt cap; a 6-digit e-mail verification code is
   issued when `auth.require_email_verification` is on (the platform default).
 * `POST /login` — accepts `identifier` (public user id or e-mail) + password;
-  returns `200` with `access_token`, `refresh_token`, and user payload.
+  returns `200` with a short-lived `access_token` and user payload; the
+  rotating refresh token is set only as an HttpOnly cookie.
   Unverified addresses are refused with `403 email_unverified`; unknown
   credentials return `401` without revealing which field failed.
 * `POST /refresh` — exchanges a valid refresh token for a new access token;

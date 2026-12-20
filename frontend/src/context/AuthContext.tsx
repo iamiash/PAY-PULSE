@@ -7,7 +7,7 @@ import { authApi } from '../api/authApi';
 interface AuthContextType {
   user: User | null;
   token: string | null;
-  login: (token: string, user: User, refreshToken?: string, sessionId?: string) => void;
+  login: (token: string, user: User) => void;
   logout: () => void;
   updateUser: (user: User) => void;
   loading: boolean;
@@ -58,12 +58,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         .catch(() => logout())
         .finally(() => setLoading(false));
     } else {
-      setLoading(false);
+      let active = true;
+      tokenStorage.clear();
+      authApi.refresh()
+        .then((res) => {
+          if (!active || !res.data.access_token) return;
+          tokenStorage.setAuth({ accessToken: res.data.access_token, user: res.data.user as any });
+          setUser(res.data.user);
+          setToken(res.data.access_token);
+        })
+        .catch(() => tokenStorage.clear())
+        .finally(() => { if (active) setLoading(false); });
+      return () => { active = false; };
     }
   }, [token]);
 
-  const login = (newToken: string, newUser: User, refreshToken?: string, sessionId?: string) => {
-    tokenStorage.setAuth({ accessToken: newToken, refreshToken, sessionId, user: newUser as any });
+  const login = (newToken: string, newUser: User) => {
+    tokenStorage.setAuth({ accessToken: newToken, user: newUser as any });
     setToken(newToken);
     setUser(newUser);
   };

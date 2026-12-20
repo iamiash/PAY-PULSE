@@ -67,8 +67,9 @@ The controls below are enforced in code and covered by the test suite:
   `ensure_status_allows_login` and blocks every protected route in the token
   loader; unverified users cannot obtain usable access. Administrators are
   exempt so operations are never locked out.
-- **Sessions are server-side.** Access tokens are JWTs, but every request is
-  checked against a refresh-session row that can be revoked; logout revokes
+- **Sessions are server-side.** Access tokens are short-lived JWTs held in
+  browser memory; refresh tokens are set only in an HttpOnly cookie. Protected
+  requests are checked against a revocable refresh-session row; logout revokes
   the session on the server, and admin actions can force-revoke all of a
   user's sessions.
 - **Role-based access with peer protection.** Roles are `USER`, `ADMIN`,

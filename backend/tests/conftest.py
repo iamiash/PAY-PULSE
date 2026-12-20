@@ -22,6 +22,16 @@ from app.main import app  # noqa: E402
 USER_PW = "Str0ng!Pass2026"
 
 
+def refresh_cookie_value(client):
+    from app.core.config import settings
+
+    return next(
+        cookie.value
+        for cookie in client.cookies.jar
+        if cookie.name == settings.REFRESH_COOKIE_NAME and cookie.path == settings.API_V1_STR
+    )
+
+
 @pytest.fixture(scope="session")
 def client():
     with TestClient(app) as c:
@@ -51,7 +61,8 @@ def user(client):
     r = client.post("/api/v1/auth/login", json={"identifier": data["user_id"], "password": USER_PW})
     assert r.status_code == 200, r.text
     tok = r.json()
-    return {"user_id": data["user_id"], "email": "user@example.com", "headers": {"Authorization": f"Bearer {tok['access_token']}"}, "refresh": tok.get("refresh_token"), "tokens": tok}
+    refresh_cookie = refresh_cookie_value(client)
+    return {"user_id": data["user_id"], "email": "user@example.com", "headers": {"Authorization": f"Bearer {tok['access_token']}"}, "refresh": refresh_cookie, "tokens": tok}
 
 
 @pytest.fixture(scope="session")

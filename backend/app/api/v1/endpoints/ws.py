@@ -58,6 +58,10 @@ def _resolve(refresh_token: str | None):
 
 @router.websocket("/ws")
 async def websocket_endpoint(ws: WebSocket):
+    origin = ws.headers.get("origin")
+    if origin and origin not in settings.cors_origins:
+        await ws.close(code=4403)
+        return
     refresh_token = ws.cookies.get(settings.REFRESH_COOKIE_NAME)
     resolved = await asyncio.to_thread(_resolve, refresh_token)
     if not resolved:
