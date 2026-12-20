@@ -74,6 +74,39 @@ def test_me_requires_token(client):
     assert client.get("/api/v1/auth/me").status_code == 401
 
 
+def test_websocket_requires_refresh_cookie_and_rejects_query_token(client, user):
+    import pytest
+    from fastapi import WebSocketDisconnect
+
+    from app.core.config import settings
+
+    client.cookies.clear()
+    with pytest.raises(WebSocketDisconnect) as exc:
+        with client.websocket_connect("/api/v1/ws?token=ignored"):
+            pass
+    assert exc.value.code == 4401
+
+    client.cookies.set(settings.REFRESH_COOKIE_NAME, user["refresh"], path=settings.API_V1_STR)
+    from app.api.v1.endpoints.ws import _resolve
+    assert _resolve(user["refresh"]) is not None
+
+    from app.db.database import SessionLocal
+    from app.db.models import User as UserModel
+
+    db = SessionLocal()
+    try:
+        db.query(UserModel).filter(UserModel.email == user["email"]).update({"email_verified": False})
+        db.commit()
+        assert _resolve(user["refresh"]) is None
+        db.query(UserModel).filter(UserModel.email == user["email"]).update({"email_verified": True})
+        db.commit()
+    finally:
+        db.close()
+
+    with client.websocket_connect("/api/v1/ws") as websocket:
+        assert '"event":"connected"' in websocket.receive_text()
+
+
 def test_sessions_list_and_logout(client, user):
     r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": USER_PW})
     h = {"Authorization": f"Bearer {r.json()['access_token']}"}

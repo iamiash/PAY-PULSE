@@ -1,7 +1,7 @@
 # 22. REST API Design Specification
 
 Base path: `/api/v1`. Interactive OpenAPI documentation is served at `/docs`
-(Swagger UI) and `/redoc`. The API exposes **179 route handlers** in total.
+(Swagger UI) and `/redoc`. The generated schema currently exposes **150 HTTP operations across 126 paths**; this excludes schema-hidden helpers, health/root routes, and WebSocket connections. Regenerate the count with `python scripts/count_api_operations.py` when routes change.
 
 ## 1. Authentication (`/api/v1/auth`)
 

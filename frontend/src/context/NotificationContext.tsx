@@ -63,7 +63,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     const base = (import.meta.env.VITE_WS_BASE_URL || '').replace(/\/$/, '');
     let ws: WebSocket | undefined;
     if (base) {
-      ws = new WebSocket(`${base}/ws?token=${encodeURIComponent(token)}`);
+      ws = new WebSocket(`${base}/ws`);
       ws.onmessage = (event) => {
         try {
           const payload = JSON.parse(event.data);

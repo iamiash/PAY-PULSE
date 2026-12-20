@@ -12,7 +12,7 @@
 Access tokens are short-lived JWTs carrying the session id (`sid`); refresh tokens rotate on `/auth/refresh`. Every protected request resolves the token to a live `RefreshSession` row — revoked, expired, or force-logged-out sessions fail immediately regardless of JWT validity. Account status (banned/suspended/deactivated), failed-login lockout, maintenance mode, and the `auth.require_email_verification` gate are all enforced in the same dependency. Roles are `USER` / `ADMIN` / `SUPER_ADMIN`; admin endpoints additionally guard the actor/target pair on reads and writes.
 
 ### Realtime
-Mutations publish domain events (`subscription.*`, `notification.*`, `settings.changed`, …) over a WebSocket channel; the React client debounces them into table/chart refreshes through `useRealtimeRefresh`.
+Mutations publish domain events (`subscription.*`, `notification.*`, `settings.changed`, …) over `/api/v1/ws`; the React client refreshes affected views and retains a polling fallback for notifications. The WebSocket authenticates with the HttpOnly refresh-session cookie and never accepts a bearer token in the URL. The cookie path covers the versioned API so it is sent on the socket handshake. Pending/unverified, revoked, expired, and disabled accounts are rejected.
 
 ### Persistence
 SQLAlchemy ORM with Alembic migrations. SQLite by default for development and the required CI job; PostgreSQL 16 (compose service `db`, plus a dedicated CI service container) for production and the advisory second pytest run.

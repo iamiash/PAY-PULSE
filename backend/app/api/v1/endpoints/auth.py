@@ -56,12 +56,12 @@ router = APIRouter()
 def _set_refresh_cookie(response: Response, token: str) -> None:
     response.set_cookie(
         key=settings.REFRESH_COOKIE_NAME, value=token, httponly=True, secure=settings.COOKIE_SECURE,
-        samesite=settings.COOKIE_SAMESITE, max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400, path=f"{settings.API_V1_STR}/auth",
+        samesite=settings.COOKIE_SAMESITE, max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400, path=settings.API_V1_STR,
     )
 
 
 def _clear_refresh_cookie(response: Response) -> None:
-    response.delete_cookie(settings.REFRESH_COOKIE_NAME, path=f"{settings.API_V1_STR}/auth")
+    response.delete_cookie(settings.REFRESH_COOKIE_NAME, path=settings.API_V1_STR)
 
 
 def _token_pair(access: str, refresh: str, sess: RefreshSession, user: User, response: Response) -> TokenPair:

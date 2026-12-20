@@ -143,8 +143,14 @@ class Settings(BaseSettings):
                 missing.append("SECRET_KEY (>=32 chars)")
             if not self.ENCRYPTION_KEY:
                 missing.append("ENCRYPTION_KEY")
-            if not self.SUPER_ADMIN_PASSWORD or len(self.SUPER_ADMIN_PASSWORD) < 10:
-                missing.append("SUPER_ADMIN_PASSWORD (>=10 chars)")
+            if not self.SUPER_ADMIN_PASSWORD or len(self.SUPER_ADMIN_PASSWORD) < 10 or self.SUPER_ADMIN_PASSWORD == "ChangeMe!Admin2026":
+                missing.append("SUPER_ADMIN_PASSWORD (unique value, >=10 chars)")
+            if not self.COOKIE_SECURE:
+                missing.append("COOKIE_SECURE=True")
+            if self.DEBUG:
+                missing.append("DEBUG=False")
+            if any("localhost" in origin or "127.0.0.1" in origin for origin in self.cors_origins):
+                missing.append("CORS_ORIGINS without local development origins")
             if missing:
                 raise RuntimeError(
                     f"Refusing to start in {env} — missing/weak settings: {', '.join(missing)}. "

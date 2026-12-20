@@ -99,8 +99,11 @@ The controls below are enforced in code and covered by the test suite:
 
 ## REST API
 
-All application routes are served under `/api/v1` — **179 endpoints** in
-total. Interactive OpenAPI docs are at `/docs` (Swagger) and `/redoc`.
+Application HTTP operations are served under `/api/v1`. The current generated
+OpenAPI schema contains **150 HTTP operations across 126 paths**; this count
+excludes the realtime WebSocket channel and schema-hidden helpers. Generate the
+count from the running app with `python scripts/count_api_operations.py`.
+Interactive OpenAPI docs are at `/docs` (Swagger) and `/redoc`.
 
 | Group | Prefix | Highlights |
 | --- | --- | --- |
