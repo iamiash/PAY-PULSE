@@ -68,15 +68,24 @@ def test_forgot_password_identical_response_for_unknown_address(client):
     assert known.json() == unknown.json()
 
 
-def test_outbox_capture_never_stores_message_body(client):
-    r = client.post("/api/v1/auth/forgot-password", json={"email": "user@example.com"})
+def test_outbox_capture_never_stores_message_body(client, user, monkeypatch):
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "SMTP_HOST", "")
+    monkeypatch.setattr(settings, "SMTP_USERNAME", "")
+    monkeypatch.setattr(settings, "SMTP_PASSWORD", "")
+    existing_files = {path.name for path in email_service.outbox.glob("*.html")}
+
+    r = client.post("/api/v1/auth/forgot-password", json={"email": user["email"]})
     assert r.status_code == 200, r.text
-    files = sorted(email_service.outbox.glob("*.html"), key=lambda p: p.stat().st_mtime)
-    assert files, "forgot-password should capture an outbox entry"
-    content = files[-1].read_text(encoding="utf-8")
+    created_files = {path.name for path in email_service.outbox.glob("*.html")} - existing_files
+    assert len(created_files) == 1, "forgot-password should capture exactly one new outbox entry"
+
+    filename = created_files.pop()
+    content = (email_service.outbox / filename).read_text(encoding="utf-8")
     assert "withheld" in content
-    assert "http" not in content  # no reset link may exist on disk
-    meta = (email_service.outbox / (files[-1].name + ".json")).read_text(encoding="utf-8")
+    assert "http" not in content
+    meta = (email_service.outbox / (filename + ".json")).read_text(encoding="utf-8")
     assert '"template": "redacted"' in meta
 
 
