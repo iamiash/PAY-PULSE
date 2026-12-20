@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
-from typing import Any, List
+from typing import Annotated, Any, List
 
-from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, EmailStr, Field, field_validator, model_validator
 
 from app.core.security import validate_password_strength
-from app.db.schemas.common import ORMModel
+from app.db.schemas.common import ORMModel, bcrypt_byte_limit
 
 _PHONE_RX = re.compile(r"^\+?[0-9 ()-]{7,20}$")
 
@@ -15,7 +15,7 @@ _PHONE_RX = re.compile(r"^\+?[0-9 ()-]{7,20}$")
 class UserRegister(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=120)
     email: EmailStr
-    password: str = Field(..., min_length=8, max_length=128)
+    password: Annotated[str, AfterValidator(bcrypt_byte_limit)] = Field(..., min_length=8, max_length=128)
     confirm_password: str | None = None
     dob: date | None = None
     contact_no: str | None = Field(None, max_length=32)
@@ -119,7 +119,9 @@ class UserOut(ORMModel):
     id: int
     user_id: str = Field(alias="public_id")
     full_name: str
-    email: EmailStr
+    # str, not EmailStr: deleted accounts carry an erased address that no
+    # longer parses, and serialization must not crash on it.
+    email: str
     role: str
     account_status: str
     status_reason: str | None = None
@@ -191,7 +193,7 @@ class ResendUserIdReq(BaseModel):
 
 class ResetPasswordReq(BaseModel):
     token: str = Field(..., min_length=16)
-    new_password: str = Field(..., min_length=8, max_length=128)
+    new_password: Annotated[str, AfterValidator(bcrypt_byte_limit)] = Field(..., min_length=8, max_length=128)
     confirm_password: str | None = None
 
     @field_validator("new_password")

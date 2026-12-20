@@ -75,7 +75,13 @@ def record_security_event(
     return ev
 
 
-def ensure_status_allows_login(user: User) -> None:
+def ensure_status_allows_login(db: Session, user: User) -> None:
+    if (
+        not user.is_admin
+        and not user.email_verified
+        and bool(settings_service.get(db, "auth.require_email_verification"))
+    ):
+        raise ForbiddenError("Please verify your e-mail address to continue.", code="email_unverified")
     if user.account_status in STATUS_MESSAGES:
         raise ForbiddenError(STATUS_MESSAGES[user.account_status], code=f"account_{user.account_status.value.lower()}")
     if user.is_locked:
@@ -108,7 +114,7 @@ def authenticate(db: Session, identifier: str, password: str, request: Request |
             )
         db.commit()
         raise UnauthorizedError("Invalid User ID / e-mail or password.", code="invalid_credentials")
-    ensure_status_allows_login(user)
+    ensure_status_allows_login(db, user)
     return user
 
 
@@ -171,7 +177,7 @@ def rotate_refresh(db: Session, raw_refresh: str, request: Request | None) -> Tu
         db.commit()
         raise UnauthorizedError("Session invalidated for security reasons. Please sign in again.", code="session_revoked")
     user = sess.user
-    ensure_status_allows_login(user)
+    ensure_status_allows_login(db, user)
     new_raw, expires = create_refresh_token(user.id, sess.session_id)
     sess.token_hash = hash_token(new_raw)
     sess.expires_at = expires

@@ -53,50 +53,28 @@ export const Analytics: React.FC = () => {
   }, [period, customStart, customEnd]);
   useRealtimeRefresh(() => { fetchAnalytics(); fetchSubscriptions(); }, /subscription|analytics|wallet/i);
 
-  // Fallback defaults if data is loading
-  const metrics = analyticsData?.metrics || {
-    total_spending: 12450,
-    average_monthly_spending: 12450,
-    highest_subscription: { name: 'AWS Cloud', cost: 5400, category: 'Cloud' },
-    active_subscriptions_count: 12,
-    potential_savings: 6000
-  };
+  // Neutral placeholders while data loads — never fabricated figures.
+  const metrics = analyticsData?.metrics || ({
+    total_spending: 0,
+    average_monthly_spending: 0,
+    highest_subscription: null,
+    active_subscriptions_count: 0,
+    potential_savings: 0
+  } as any);
 
-  const charts = analyticsData?.charts || {
-    spending_over_time: [
-      { month: 'Mar', amount: 9800 },
-      { month: 'Apr', amount: 10500 },
-      { month: 'May', amount: 11200 },
-      { month: 'Jun', amount: 11800 },
-      { month: 'Jul', amount: 12100 },
-      { month: 'Aug', amount: 12450 },
-    ],
-    spending_by_category: [
-      { category: 'AI', amount: 3360, percentage: 27 },
-      { category: 'Entertainment', amount: 3110, percentage: 25 },
-      { category: 'Cloud', amount: 2240, percentage: 18 },
-      { category: 'Software', amount: 1860, percentage: 15 },
-      { category: 'Education', amount: 1240, percentage: 10 },
-      { category: 'Other', amount: 640, percentage: 5 },
-    ],
-    billing_cycle_distribution: [
-      { cycle: 'Monthly', count: 12 },
-      { cycle: 'Yearly', count: 4 },
-      { cycle: 'Quarterly', count: 2 },
-    ],
-    payment_source_distribution: [
-      { source: 'Card', count: 8 },
-      { source: 'Bank', count: 4 },
-      { source: 'Mobile Banking', count: 6 },
-    ]
-  };
+  const charts = analyticsData?.charts || ({
+    spending_over_time: [],
+    spending_by_category: [],
+    billing_cycle_distribution: [],
+    payment_source_distribution: []
+  } as any);
 
-  const smartSavings = analyticsData?.smart_savings || {
-    similar_subscriptions: { category: 'AI Tools', items: ['ChatGPT', 'Claude', 'Gemini', 'Perplexity'] },
-    high_cost_subscriptions: { top_count: 3, percentage_of_total: 68, top_names: ['AWS Cloud', 'ChatGPT', 'Adobe'] },
-    annual_billing_opportunity: { estimated_annual_savings: 6000 },
-    upcoming_spending_30_days: 8450
-  };
+  const smartSavings = analyticsData?.smart_savings || ({
+    similar_subscriptions: null,
+    high_cost_subscriptions: null,
+    annual_billing_opportunity: { estimated_annual_savings: 0 },
+    upcoming_spending_30_days: 0
+  } as any);
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 text-[#F1F5F9] page-transition pb-12">
@@ -186,10 +164,10 @@ export const Analytics: React.FC = () => {
             <TrendingUp className="w-4 h-4 text-[#A78BFA]" />
           </div>
           <div className="text-base font-black text-white truncate">
-            {metrics.highest_subscription.name}
+            {metrics.highest_subscription?.name || '—'}
           </div>
           <p className="text-[9px] text-[#A78BFA] font-bold">
-            ৳{metrics.highest_subscription.cost.toLocaleString()}/mo
+            {metrics.highest_subscription ? `৳${metrics.highest_subscription.cost.toLocaleString()}/mo` : 'No data yet'}
           </p>
         </div>
 
@@ -323,6 +301,7 @@ export const Analytics: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           
           {/* Section 1: Multiple Similar Subscriptions */}
+          {smartSavings.similar_subscriptions && (
           <div className="p-4 rounded-2xl bg-[#171E25] border border-amber-500/30 space-y-2 shadow-md">
             <div className="flex items-center gap-2 text-amber-400 font-bold">
               <Layers className="w-4 h-4" />
@@ -337,8 +316,10 @@ export const Analytics: React.FC = () => {
               ))}
             </div>
           </div>
+          )}
 
           {/* Section 2: High-cost Subscriptions */}
+          {smartSavings.high_cost_subscriptions && (
           <div className="p-4 rounded-2xl bg-[#171E25] border border-rose-500/30 space-y-2 shadow-md">
             <div className="flex items-center gap-2 text-rose-400 font-bold">
               <AlertTriangle className="w-4 h-4" />
@@ -349,6 +330,7 @@ export const Analytics: React.FC = () => {
             </p>
             <p className="text-[10px] text-[#B8B8AC]">Top: {smartSavings.high_cost_subscriptions.top_names.join(', ')}</p>
           </div>
+          )}
 
           {/* Section 3: Annual Billing Opportunity */}
           <div className="p-4 rounded-2xl bg-[#171E25] border border-emerald-500/30 space-y-2 shadow-md">

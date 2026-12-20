@@ -1,6 +1,7 @@
 import React from 'react';
 import { Subscription } from '../../types';
 import { formatCurrency, formatDate } from '../../utils/formatters';
+import { subscriptionHistory } from '../../utils/billingHistory';
 import { 
   X, Calendar, ShieldCheck, Mail, Phone, CreditCard as CardIcon, 
   Sparkles, Globe, ExternalLink, TrendingUp 
@@ -122,7 +123,7 @@ export const SubscriptionDetailModal: React.FC<Props> = ({ subscription, onClose
             <p className="text-xs text-white font-bold">{subscription.mobile.provider.toUpperCase()} • {subscription.mobile.mobile_number}</p>
           )}
           {!subscription.bank && !subscription.card && !subscription.mobile && (
-            <p className="text-xs text-[#B8B8AC]">Visa •4921</p>
+            <p className="text-xs text-[#B8B8AC]">No payment method linked</p>
           )}
         </div>
 
@@ -140,10 +141,10 @@ export const SubscriptionDetailModal: React.FC<Props> = ({ subscription, onClose
             <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> Spending History & Projection
           </p>
           <div className="h-16 flex items-end justify-between gap-2 pt-2 px-1">
-            {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((m) => (
-              <div key={m} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                <div className="w-full max-w-[16px] h-full rounded-t bg-gradient-to-t from-[#0D8F81] to-[#69DDC9]" />
-                <span className="text-[9px] text-[#B8B8AC] font-semibold">{m}</span>
+            {subscriptionHistory(subscription).map((bar) => (
+              <div key={bar.month} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                <div className="w-full max-w-[16px] rounded-t bg-gradient-to-t from-[#0D8F81] to-[#69DDC9]" style={{ height: `${Math.max(bar.pct, 4)}%` }} />
+                <span className="text-[9px] text-[#B8B8AC] font-semibold">{bar.month}</span>
               </div>
             ))}
           </div>

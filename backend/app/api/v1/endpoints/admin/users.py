@@ -72,6 +72,15 @@ def _guard_target(actor: User, target: User) -> None:
         raise ForbiddenError("Use your own profile settings for your account.", code="self_action")
     if target.role == UserRole.SUPER_ADMIN and actor.role != UserRole.SUPER_ADMIN:
         raise ForbiddenError("Only a super-admin can manage another super-admin.", code="insufficient_role")
+    if target.role == UserRole.ADMIN and actor.role != UserRole.SUPER_ADMIN:
+        raise ForbiddenError("Only a super-admin can manage an administrator account.", code="insufficient_role")
+
+
+def _target(user_id: int, db: Session = Depends(get_db), actor: User = Depends(require_admin)) -> User:
+    """Load a user and enforce the actor/target privilege rule on every admin read."""
+    t = _user_or_404(db, user_id)
+    _guard_target(actor, t)
+    return t
 
 
 def _user_row(db: Session, u: User, stats: Dict[int, Dict]) -> AdminUserRow:
@@ -178,8 +187,8 @@ def create_user(body: AdminUserCreate, request: Request, db: Session = Depends(g
 
 
 @router.get("/users/{user_id}", response_model=AdminUserDetail)
-def get_user(user_id: int, db: Session = Depends(get_db)):
-    u = _user_or_404(db, user_id)
+def get_user(user_id: int, db: Session = Depends(get_db), target: User = Depends(_target)):
+    u = target
     st = _user_stats(db, [u.id]).get(u.id, {})
     live = [s for s in subsvc.base_query(db, u.id).all() if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL)]
     cur = u.preference.currency if u.preference else "BDT"
@@ -372,14 +381,13 @@ def set_password(user_id: int, body: AdminSetPasswordReq, request: Request, db: 
 
 
 @router.get("/users/{user_id}/sessions")
-def user_sessions(user_id: int, db: Session = Depends(get_db)):
-    _user_or_404(db, user_id)
+def user_sessions(user_id: int, db: Session = Depends(get_db), target: User = Depends(_target)):
     return [{"session_id": s.session_id, "device": s.device_label, "ip": s.ip_address, "user_agent": s.user_agent, "created_at": s.created_at, "last_used_at": s.last_used_at,
              "expires_at": s.expires_at, "is_admin_session": s.is_admin_session} for s in auth_service.active_sessions(db, user_id)]
 
 
 @router.delete("/users/{user_id}/sessions/{session_id}", response_model=Message)
-def revoke_user_session(user_id: int, session_id: str, request: Request, db: Session = Depends(get_db), actor: User = Depends(require_admin)):
+def revoke_user_session(user_id: int, session_id: str, request: Request, db: Session = Depends(get_db), actor: User = Depends(require_admin), target: User = Depends(_target)):
     s = db.query(RefreshSession).filter(RefreshSession.user_id == user_id, RefreshSession.session_id == session_id).first()
     if not s:
         raise NotFoundError("Session not found.")
@@ -392,8 +400,7 @@ def revoke_user_session(user_id: int, session_id: str, request: Request, db: Ses
 
 # ---- per-user drill-down (admin has full access to everything a user has)
 @router.get("/users/{user_id}/subscriptions", response_model=List[SubscriptionDetailOut])
-def user_subscriptions(user_id: int, include_deleted: bool = False, db: Session = Depends(get_db)):
-    _user_or_404(db, user_id)
+def user_subscriptions(user_id: int, include_deleted: bool = False, db: Session = Depends(get_db), target: User = Depends(_target)):
     q = db.query(Subscription).filter(Subscription.user_id == user_id)
     if not include_deleted:
         q = q.filter(Subscription.deleted_at.is_(None))
@@ -401,30 +408,29 @@ def user_subscriptions(user_id: int, include_deleted: bool = False, db: Session 
 
 
 @router.get("/users/{user_id}/wallet", response_model=WalletOverview)
-def user_wallet(user_id: int, db: Session = Depends(get_db)):
+def user_wallet(user_id: int, db: Session = Depends(get_db), target: User = Depends(_target)):
     from app.api.v1.endpoints.wallet import overview
-    return overview(db, _user_or_404(db, user_id))
+    return overview(db, target)
 
 
 @router.get("/users/{user_id}/notifications", response_model=List[NotificationOut])
-def user_notifications(user_id: int, limit: int = Query(50, le=200), db: Session = Depends(get_db)):
-    _user_or_404(db, user_id)
+def user_notifications(user_id: int, limit: int = Query(50, le=200), db: Session = Depends(get_db), target: User = Depends(_target)):
     return [NotificationOut.model_validate(n) for n in db.query(Notification).filter(Notification.user_id == user_id).order_by(Notification.created_at.desc()).limit(limit).all()]
 
 
 @router.get("/users/{user_id}/analytics")
-def user_analytics(user_id: int, period: str = "this_month", db: Session = Depends(get_db)):
-    return analytics_service.user_analytics(db, _user_or_404(db, user_id), period)
+def user_analytics(user_id: int, period: str = "this_month", db: Session = Depends(get_db), target: User = Depends(_target)):
+    return analytics_service.user_analytics(db, target, period)
 
 
 @router.get("/users/{user_id}/audit", response_model=List[AuditLogOut])
-def user_audit(user_id: int, limit: int = Query(50, le=200), db: Session = Depends(get_db)):
+def user_audit(user_id: int, limit: int = Query(50, le=200), db: Session = Depends(get_db), target: User = Depends(_target)):
     rows = db.query(AuditLog).filter(or_(AuditLog.actor_user_id == user_id, AuditLog.target_user_id == user_id)).order_by(AuditLog.created_at.desc()).limit(limit).all()
     return [_audit_out(a) for a in rows]
 
 
 @router.get("/users/{user_id}/security", response_model=List[SecurityEventOut])
-def user_security(user_id: int, limit: int = Query(50, le=200), db: Session = Depends(get_db)):
+def user_security(user_id: int, limit: int = Query(50, le=200), db: Session = Depends(get_db), target: User = Depends(_target)):
     return [_sec_out(e) for e in db.query(SecurityEvent).filter(SecurityEvent.user_id == user_id).order_by(SecurityEvent.created_at.desc()).limit(limit).all()]
 
 
@@ -435,6 +441,7 @@ def notify_user(
     request: Request,
     db: Session = Depends(get_db),
     actor: User = Depends(require_admin),
+    target: User = Depends(_target),
 ):
     """Send a direct notification to one user.
 
@@ -444,7 +451,7 @@ def notify_user(
     The request is now validated by ``NotifyUserRequest``, which also normalises
     any casing for backwards compatibility.
     """
-    u = _user_or_404(db, user_id)
+    u = target
     notify(
         db, u, title=body.title, message=body.message, category=NotificationCategory.SYSTEM,
         priority=NotificationPriority(body.priority), action_url=body.action_url, respect_inapp_pref=False,

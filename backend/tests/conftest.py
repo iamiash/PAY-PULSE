@@ -40,6 +40,14 @@ def user(client):
     r = client.post("/api/v1/auth/register", json={"full_name": "Test User", "email": "user@example.com", "password": USER_PW, "confirm_password": USER_PW, "accept_terms": True})
     assert r.status_code == 201, r.text
     data = r.json()
+    # Platform default requires e-mail verification before login; the fixture
+    # user skips the e-mail round-trip by being marked verified directly.
+    from app.db.database import SessionLocal
+    from app.db.models.user import User as UserModel
+    db = SessionLocal()
+    db.query(UserModel).filter(UserModel.email == "user@example.com").update({"email_verified": True})
+    db.commit()
+    db.close()
     r = client.post("/api/v1/auth/login", json={"identifier": data["user_id"], "password": USER_PW})
     assert r.status_code == 200, r.text
     tok = r.json()

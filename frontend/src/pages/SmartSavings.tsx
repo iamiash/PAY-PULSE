@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import client from '../api/client';
 import { subscriptionApi } from '../api/subscriptionApi';
 import { walletApi } from '../api/walletApi';
 import { useToast } from '../context/ToastContext';
@@ -11,10 +12,43 @@ import {
   CreditCard, ArrowRight, ShieldAlert, CheckCircle2, RefreshCw, X 
 } from 'lucide-react';
 
+interface SavingsTip {
+  type: string;
+  name?: string;
+  category?: string;
+  subscription_id?: number;
+  subscriptions?: { id: number; name: string }[];
+  monthly_saving: number;
+  yearly_saving?: number;
+  reason: string;
+  action: string;
+}
+
+interface SavingsData {
+  currency: string;
+  monthly_spend: number;
+  potential_monthly_saving: number;
+  potential_yearly_saving: number;
+  health_score: number;
+  opportunities: SavingsTip[];
+}
+
+const tipLabel = (type: string): string =>
+  (
+    {
+      unused: 'Unused Service',
+      duplicate: 'Duplicate Services',
+      annual_switch: 'Billing Cycle Opportunity',
+      trial_ending: 'Trial Ending Soon',
+      price_increase: 'Price Increase',
+    } as Record<string, string>
+  )[type] || 'Savings Opportunity';
+
 export const SmartSavings: React.FC = () => {
   const { showToast } = useToast();
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [cards, setCards] = useState<WalletCard[]>([]);
+  const [savings, setSavings] = useState<SavingsData | null>(null);
   const [loading, setLoading] = useState(true);
   
   // Interactive modal for reviewing/changing payment source
@@ -24,12 +58,14 @@ export const SmartSavings: React.FC = () => {
 
   const loadData = async () => {
     try {
-      const [subRes, cardRes] = await Promise.all([
+      const [subRes, cardRes, savingsRes] = await Promise.all([
         subscriptionApi.getAll(),
-        walletApi.getCards()
+        walletApi.getCards(),
+        client.get<SavingsData>('/reports/smart-savings')
       ]);
       setSubscriptions(subRes.data);
       setCards(cardRes.data);
+      setSavings(savingsRes.data);
     } catch (err) {
       console.error('Failed to load smart savings intelligence data', err);
     } finally {
@@ -57,9 +93,9 @@ export const SmartSavings: React.FC = () => {
     }
   };
 
-  // Calculations for savings overview
-  const potentialMonthlySavings = 38.98;
-  const potentialAnnualSavings = 467.76;
+  const potentialMonthlySavings = savings?.potential_monthly_saving;
+  const potentialAnnualSavings = savings?.potential_yearly_saving;
+  const tips = (savings?.opportunities ?? []).slice(0, 4);
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 text-[#F1F5F9] page-transition pb-12">
@@ -80,7 +116,7 @@ export const SmartSavings: React.FC = () => {
             <DollarSign className="w-5 h-5" />
           </div>
           <p className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#8AEADB] to-[#69DDC9]">
-            {formatCurrency(potentialMonthlySavings)}
+            {savings ? formatCurrency(potentialMonthlySavings ?? 0) : '—'}
           </p>
           <p className="text-[11px] text-slate-300 font-semibold">Identified across unused & duplicate services</p>
         </div>
@@ -91,7 +127,7 @@ export const SmartSavings: React.FC = () => {
             <Sparkles className="w-5 h-5" />
           </div>
           <p className="text-3xl font-black text-emerald-300">
-            {formatCurrency(potentialAnnualSavings)}
+            {savings ? formatCurrency(potentialAnnualSavings ?? 0) : '—'}
           </p>
           <p className="text-[11px] text-slate-300 font-semibold">Projected 12-month optimization return</p>
         </div>
@@ -105,100 +141,51 @@ export const SmartSavings: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           
-          {/* Recommendation 1 — Unused subscriptions */}
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 flex flex-col justify-between">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-300 border border-rose-500/40">
-                  Unused Service Detected
+        {tips.length === 0 ? (
+          <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 text-center space-y-2 md:col-span-2">
+            <CheckCircle2 className="w-6 h-6 mx-auto text-emerald-400" />
+            <p className="text-sm font-black text-white">No savings opportunities detected</p>
+            <p className="text-xs text-[#B8B8AC]">Unused, duplicate and price-hiked subscriptions appear here as soon as your data shows them.</p>
+          </div>
+        ) : (
+          tips.map((tip) => (
+            <div key={`${tip.type}-${tip.subscription_id ?? tip.name ?? 'tip'}`} className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 flex flex-col justify-between">
+              <div className="space-y-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  {tipLabel(tip.type)}
                 </span>
-                <span className="text-xs font-bold text-slate-400">Last activity: 47 days ago</span>
+                <h4 className="text-lg font-black text-white">{tip.name || tip.category || 'Savings opportunity'}</h4>
+                <p className="text-xs text-[#B8B8AC] leading-relaxed">{tip.reason}</p>
+                {tip.subscriptions && tip.subscriptions.length > 0 && (
+                  <div className="space-y-1 pt-1 text-xs text-slate-300">
+                    {tip.subscriptions.map((s) => (
+                      <div key={s.id} className="flex justify-between py-1 border-b border-[#4FC1B7]/10 font-semibold">
+                        <span>{s.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-              <h4 className="text-lg font-black text-white">VPN Secure Access</h4>
-              <p className="text-xs text-[#B8B8AC] leading-relaxed">
-                You haven't logged into this service in over 6 weeks. Consider cancelling to stop recurring charges.
-              </p>
-            </div>
-            <div className="flex items-center justify-between pt-3 border-t border-[#4FC1B7]/20">
-              <div>
-                <p className="text-[10px] text-[#B8B8AC] uppercase font-bold">Potential Annual Saving</p>
-                <p className="text-sm font-black text-emerald-400">$119.88 / year ($9.99/mo)</p>
-              </div>
-              <button
-                onClick={() => setSelectedSubForDetail({ id: 99, name: 'VPN Secure Access', cost: 9.99, category: 'Utilities', plan_type: 'Standard', billing_cycle: 'Monthly', next_billing_date: '2026-08-18', status: 'Active', auto_renewal: true, payment_type: 'card', associated_email: 'alex@paypulse.com', associated_contact: '+15550199' } as Subscription)}
-                className="px-4 py-2 rounded-xl bg-[#171E25] hover:bg-[#222834] text-xs font-bold text-[#69DDC9] border border-[#4FC1B7]/30 transition"
-              >
-                Review
-              </button>
-            </div>
-          </div>
-
-          {/* Recommendation 2 — Duplicate services */}
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 flex flex-col justify-between">
-            <div className="space-y-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                Duplicate AI Subscriptions
-              </span>
-              <h4 className="text-lg font-black text-white">Multiple AI Tool Tier Overlap</h4>
-              <div className="space-y-1 pt-1 text-xs text-slate-300">
-                <div className="flex justify-between py-1 border-b border-[#4FC1B7]/10 font-semibold"><span>ChatGPT Plus</span><span className="font-bold text-[#69DDC9]">$20.00/mo</span></div>
-                <div className="flex justify-between py-1 border-b border-[#4FC1B7]/10 font-semibold"><span>Claude Pro</span><span className="font-bold text-[#69DDC9]">$20.00/mo</span></div>
-                <div className="flex justify-between py-1 font-semibold"><span>Gemini Advanced</span><span className="font-bold text-[#69DDC9]">$20.00/mo</span></div>
-              </div>
-            </div>
-            <div className="pt-2 border-t border-[#4FC1B7]/20 flex items-center justify-between">
-              <p className="text-[11px] text-amber-300 font-bold">Total: $60.00/month. Consider reviewing necessity.</p>
-              <span className="text-[10px] text-slate-400 italic">Recommendation only</span>
-            </div>
-          </div>
-
-          {/* Recommendation 3 — Expensive subscriptions */}
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 flex flex-col justify-between">
-            <div className="space-y-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-teal-500/20 text-teal-300 border border-teal-500/40">
-                High Expenditure Alert
-              </span>
-              <h4 className="text-lg font-black text-white">AWS Cloud Enterprise</h4>
-              <p className="text-xs text-[#B8B8AC]">
-                Your AWS hosting commitment represents a significant portion of monthly overhead.
-              </p>
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#4FC1B7]/20">
-                  <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Monthly Cost</p>
-                  <p className="text-sm font-black text-white">$42.00</p>
+              <div className="pt-3 border-t border-[#4FC1B7]/20 flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-[10px] text-[#B8B8AC] uppercase font-bold">Potential Monthly Saving</p>
+                  <p className="text-sm font-black text-emerald-400">{formatCurrency(tip.monthly_saving)}</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#171E25] border border-[#4FC1B7]/20">
-                  <p className="text-[9px] text-[#B8B8AC] uppercase font-bold">Annual Cost</p>
-                  <p className="text-sm font-black text-[#69DDC9]">$504.00</p>
-                </div>
+                {tip.subscription_id != null && subscriptions.some((sub) => sub.id === tip.subscription_id) && (
+                  <button
+                    onClick={() => {
+                      const sub = subscriptions.find((candidate) => candidate.id === tip.subscription_id);
+                      if (sub) setSelectedSubForDetail(sub);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-[#171E25] hover:bg-[#222834] text-xs font-bold text-[#69DDC9] border border-[#4FC1B7]/30 transition"
+                  >
+                    Review
+                  </button>
+                )}
               </div>
             </div>
-            <div className="pt-2 border-t border-[#4FC1B7]/20 text-[11px] text-teal-300 font-bold">
-              Cost Trend: Stable (+0% vs last quarter)
-            </div>
-          </div>
-
-          {/* Recommendation 4 — Annual vs monthly */}
-          <div className="glass-card-lighter-zenta p-6 rounded-3xl border border-[#4FC1B7]/30 space-y-4 flex flex-col justify-between">
-            <div className="space-y-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                Billing Cycle Arbitrage
-              </span>
-              <h4 className="text-lg font-black text-white">Switch to Annual Billing</h4>
-              <p className="text-xs text-[#B8B8AC]">
-                Switching eligible monthly subscriptions to annual billing plans unlocks instant discounts.
-              </p>
-              <div className="space-y-1 text-xs pt-1 font-semibold text-slate-300">
-                <p>Monthly Billing: <span className="font-bold text-white">$20 × 12 = $240</span></p>
-                <p>Annual Plan Option: <span className="font-bold text-emerald-400">$200 / year</span></p>
-              </div>
-            </div>
-            <div className="pt-2 border-t border-[#4FC1B7]/20 flex items-center justify-between">
-              <p className="text-xs font-black text-emerald-400">Potential Saving: $40/year</p>
-              <span className="text-[10px] text-slate-400 font-bold">Switch available</span>
-            </div>
-          </div>
-
+          ))
+        )}
         </div>
       </div>
 
@@ -219,9 +206,10 @@ export const SmartSavings: React.FC = () => {
         </p>
 
         <div className="space-y-2.5">
-          {(subscriptions.length > 0 ? subscriptions.slice(0, 2) : [
-            { id: 1, name: 'Cloud Storage Pro', cost: 12.00, billing_cycle: 'Monthly', next_billing_date: '2026-08-19', status: 'Active', category: 'Cloud', payment_type: 'card' } as Subscription
-          ]).map((sub) => (
+          {subscriptions.length === 0 && (
+            <p className="text-xs text-[#B8B8AC]">No active subscriptions to optimize.</p>
+          )}
+          {(subscriptions.length > 0 ? subscriptions.slice(0, 2) : []).map((sub) => (
             <div key={sub.id} className="p-3.5 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 flex items-center justify-between">
               <div>
                 <p className="text-xs font-black text-white">{sub.name} <span className="text-[#69DDC9] font-normal">({formatCurrency(sub.cost)}/mo)</span></p>

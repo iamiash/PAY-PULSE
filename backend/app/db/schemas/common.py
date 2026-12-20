@@ -4,6 +4,17 @@ from typing import Any, Generic, List, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
 
+
+def bcrypt_byte_limit(v: str) -> str:
+    """Reject passwords longer than bcrypt's 72-byte input limit.
+
+    bcrypt silently truncates at 72 bytes, so a longer password would verify
+    against a hash of its first 72 bytes only — a real (if narrow) weakness.
+    """
+    if len(v.encode("utf-8")) > 72:
+        raise ValueError("Password must be at most 72 bytes (bcrypt limit).")
+    return v
+
 T = TypeVar("T")
 
 
