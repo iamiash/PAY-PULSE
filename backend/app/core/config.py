@@ -1,5 +1,5 @@
 """
-PayPulse — Application settings.
+PAY-PULSE — Application settings.
 
 Every secret is loaded from the environment (or backend/.env). In production the
 application REFUSES to start if a required secret is missing or weak.
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     )
 
     # ------------------------------------------------------------------ app
-    PROJECT_NAME: str = "PayPulse"
+    PROJECT_NAME: str = "PAY-PULSE"
     VERSION: str = "2.0.0"
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: Literal["development", "staging", "production", "test"] = "development"
@@ -67,7 +67,7 @@ class Settings(BaseSettings):
     # -------------------------------------------------------- super admin
     SUPER_ADMIN_EMAIL: str = "admin@paypulse.app"
     SUPER_ADMIN_PASSWORD: str = ""
-    SUPER_ADMIN_NAME: str = "PayPulse Super Admin"
+    SUPER_ADMIN_NAME: str = "PAY-PULSE Super Admin"
     SUPER_ADMIN_USER_ID: str = "ADM-ROOT01"
 
     # ---------------------------------------------------------------- email
@@ -77,7 +77,7 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str = ""
     SMTP_USE_TLS: bool = True
     SMTP_FROM_EMAIL: str = "noreply@paypulse.app"
-    SMTP_FROM_NAME: str = "PayPulse"
+    SMTP_FROM_NAME: str = "PAY-PULSE"
     EMAIL_OUTBOX_DIR: str = str(BASE_DIR / "static" / "outbox")
 
     # ----------------------------------------------------------- defaults

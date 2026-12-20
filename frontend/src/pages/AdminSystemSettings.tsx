@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Settings, Shield, Bell, Save, CheckCircle, RefreshCcw, Loader2, Globe, CreditCard, Mail, Layout, SlidersHorizontal, Send, RotateCcw } from 'lucide-react';
+import { Shield, Bell, Save, CheckCircle, RefreshCcw, Loader2, Globe, CreditCard, Mail, Layout, SlidersHorizontal, Send, RotateCcw } from 'lucide-react';
 import { adminApi } from '../api/adminApi';
 import type { SystemSettingOut } from '../api/types';
 import { useToast } from '../context/ToastContext';

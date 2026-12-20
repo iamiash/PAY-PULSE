@@ -4,14 +4,10 @@ import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
 import { Subscription } from '../types';
 import { formatCurrency } from '../utils/formatters';
 import { SubscriptionDetailModal } from '../components/subscriptions/SubscriptionDetailModal';
-import { 
-  FolderKanban, Plus, Layers, DollarSign, PieChart, 
-  ChevronRight, X, ExternalLink, CheckCircle2, AlertCircle 
-} from 'lucide-react';
+import { FolderKanban, Plus, ChevronRight, X, ExternalLink, CheckCircle2 } from 'lucide-react';
 
 export const Categories: React.FC = () => {
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
-  const [loading, setLoading] = useState(true);
 
   // Add Category Modal State
   const [showAddModal, setShowAddModal] = useState(false);
@@ -29,8 +25,6 @@ export const Categories: React.FC = () => {
       setSubscriptions(res.data);
     } catch (err) {
       console.error('Failed to load categories', err);
-    } finally {
-      setLoading(false);
     }
   };
 

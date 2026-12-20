@@ -291,8 +291,6 @@ export const adminApi = {
     return { ...res, data: unwrap<any>(res.data).map(normalizeWalletItem) };
   },
 
-  getWalletSummary: async () => client.get<any>('/admin/wallet/summary'),
-
   getSecurityEvents: async () => {
     const res = await client.get<any>('/admin/security/events');
     return { ...res, data: unwrap<any>(res.data) };
@@ -309,16 +307,12 @@ export const adminApi = {
   createCategory: async (data: { name: string; description?: string; color?: string; icon?: string }) => client.post('/admin/categories', { ...data, color_hex: data.color }),
   updateCategory: async (id: number, data: { name?: string; description?: string; color?: string; icon?: string; is_active?: boolean }) => client.patch(`/admin/categories/${id}`, { ...data, color_hex: data.color }),
   deleteCategory: async (id: number) => client.delete(`/admin/categories/${id}`),
-  getActivity: (limit = 20) => client.get<any[]>('/admin/dashboard/activity', { params: { limit } }),
-  resolveSecurityEvent: (id: number, note?: string) => client.post(`/admin/security/events/${id}/resolve`, { note }),
   getBroadcasts: () => client.get('/admin/broadcasts'),
   createBroadcast: (data: any) => client.post('/admin/broadcasts', data),
   audienceCount: (audience: string) => client.get('/admin/broadcasts/audience-count', { params: { audience } }),
   deleteBroadcast: (id: number) => client.delete(`/admin/broadcasts/${id}`),
   resetSetting: (key: string) => client.post(`/admin/settings/reset/${encodeURIComponent(key)}`),
   testEmail: () => client.post('/admin/settings/test-email'),
-  reorderCategories: (ids: number[]) => client.post('/admin/categories/reorder', ids),
-  health: () => client.get('/admin/health'),
 };
 
 export default adminApi;

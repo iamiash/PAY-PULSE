@@ -141,7 +141,7 @@ export interface SubscriptionCreate {
   mobile_id?: number | null;
 }
 
-export interface SubscriptionUpdate extends Partial<SubscriptionCreate> {}
+export type SubscriptionUpdate = Partial<SubscriptionCreate>;
 
 export type SubscriptionCreatePayload = SubscriptionCreate;
 export type SubscriptionUpdatePayload = SubscriptionUpdate;

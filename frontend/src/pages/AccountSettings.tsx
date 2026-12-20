@@ -144,7 +144,7 @@ export const AccountSettings: React.FC = () => {
         const res = await userApi.uploadAvatar(formData);
         updateUser(res.data);
         showToast('Profile picture updated!', 'success');
-      } catch (err) {
+      } catch {
         showToast('Avatar media upload failed', 'error');
       }
     }
@@ -155,7 +155,7 @@ export const AccountSettings: React.FC = () => {
       const res = await userApi.deleteAvatar();
       updateUser(res.data);
       showToast('Profile picture removed', 'info');
-    } catch (err) {
+    } catch {
       showToast('Failed to remove profile picture', 'error');
     }
   };
@@ -168,7 +168,7 @@ export const AccountSettings: React.FC = () => {
       await userApi.verifyCredentials({ email: confirmEmail.trim().toLowerCase(), password: confirmPassword });
       setDeleteModalStep(2);
       showToast('Credentials verified.', 'info');
-    } catch (err) {
+    } catch {
       showToast('Check email and password', 'error');
     } finally {
       setIsVerifying(false);
@@ -190,7 +190,7 @@ export const AccountSettings: React.FC = () => {
       showToast(res.data.message || 'Account deleted.', 'success');
       logout();
       navigate('/login');
-    } catch (err) {
+    } catch {
       showToast('Deletion failed', 'error');
     }
   };

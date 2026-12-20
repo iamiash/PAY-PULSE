@@ -4,20 +4,7 @@ import { subscriptionApi } from '../api/subscriptionApi';
 import { userApi } from '../api/userApi';
 import { useToast } from '../context/ToastContext';
 import { Subscription } from '../types';
-import {
-  FileText,
-  Download,
-  Filter,
-  Trash2,
-  Calendar,
-  CreditCard,
-  PieChart,
-  CheckCircle2,
-  ShieldCheck,
-  Eye,
-  X,
-  Loader2,
-} from 'lucide-react';
+import { FileText, Download, Filter, Trash2, Calendar, CreditCard, PieChart, CheckCircle2, ShieldCheck, Eye, Loader2 } from 'lucide-react';
 import { getApiErrorMessage } from '../api/errors';
 
 interface ReportHistoryItem {
@@ -71,9 +58,6 @@ export const Reports: React.FC = () => {
         if (pref) setCurrencyFilter(pref);
       })
       .catch(() => {});
-    return () => {
-      if (pdfUrl) window.URL.revokeObjectURL(pdfUrl);
-    };
   }, []);
 
   const reportFilters = useMemo(() => ({
@@ -202,7 +186,7 @@ export const Reports: React.FC = () => {
             <div><h3 className="text-sm font-black text-white">PDF Preview</h3><p className="text-[10px] text-slate-400 font-mono">{pdfFilename}</p></div>
             <div className="flex gap-2"><button onClick={() => window.open(pdfUrl, '_blank', 'noopener,noreferrer')} className="px-3 py-2 rounded-xl bg-[#222834] text-teal-200 text-xs font-bold border border-teal-300/20 inline-flex items-center gap-2"><Eye className="w-3.5 h-3.5" /> Open white page</button><button onClick={() => downloadUrl(pdfUrl, pdfFilename)} className="px-3 py-2 rounded-xl btn-modern-left-3d text-xs font-bold inline-flex items-center gap-2"><Download className="w-3.5 h-3.5" /> Download</button></div>
           </div>
-          <iframe src={pdfUrl} title="PayPulse PDF Preview" className="w-full h-[70vh] bg-white" />
+          <iframe src={pdfUrl} title="PAY-PULSE PDF Preview" className="w-full h-[70vh] bg-white" />
         </div>
       )}
 

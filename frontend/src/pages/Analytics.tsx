@@ -1,14 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { reportApi } from '../api/reportApi';
-import { subscriptionApi } from '../api/subscriptionApi';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
 import { AnalyticsResponse, Subscription } from '../types';
-import { formatCurrency } from '../utils/formatters';
 import { SubscriptionDetailModal } from '../components/subscriptions/SubscriptionDetailModal';
-import { 
-  TrendingUp, Sparkles, DollarSign, PieChart, Activity, 
-  CreditCard, Calendar, AlertTriangle, Layers, Filter, CheckCircle2, X, ExternalLink 
-} from 'lucide-react';
+import { TrendingUp, Sparkles, DollarSign, PieChart, Activity, CreditCard, Calendar, AlertTriangle, Layers } from 'lucide-react';
 
 export const Analytics: React.FC = () => {
   const [period, setPeriod] = useState<'This Month' | 'Last 3 Months' | 'This Year' | 'Custom'>('This Month');
@@ -16,15 +11,12 @@ export const Analytics: React.FC = () => {
   const [customEnd, setCustomEnd] = useState<string>('2026-08-31');
   
   const [analyticsData, setAnalyticsData] = useState<AnalyticsResponse | null>(null);
-  const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
-  const [loading, setLoading] = useState(true);
 
   // Drilldown Modal
   const [selectedSubForDetail, setSelectedSubForDetail] = useState<Subscription | null>(null);
 
   const fetchAnalytics = async () => {
     try {
-      setLoading(true);
       const res = await reportApi.getAnalytics(
         period, 
         period === 'Custom' ? customStart : undefined, 
@@ -33,25 +25,15 @@ export const Analytics: React.FC = () => {
       setAnalyticsData(res.data);
     } catch (err) {
       console.error('Failed to load analytics data', err);
-    } finally {
-      setLoading(false);
     }
   };
 
-  const fetchSubscriptions = async () => {
-    try {
-      const res = await subscriptionApi.list();
-      setSubscriptions(res.data);
-    } catch (err) {
-      console.error('Failed to fetch subscriptions', err);
-    }
-  };
 
   useEffect(() => {
     fetchAnalytics();
-    fetchSubscriptions();
+// eslint-disable-next-line react-hooks/exhaustive-deps -- effect inputs are listed; the fetcher intentionally closes over them
   }, [period, customStart, customEnd]);
-  useRealtimeRefresh(() => { fetchAnalytics(); fetchSubscriptions(); }, /subscription|analytics|wallet/i);
+  useRealtimeRefresh(() => { fetchAnalytics(); }, /subscription|analytics|wallet/i);
 
   // Neutral placeholders while data loads — never fabricated figures.
   const metrics = analyticsData?.metrics || ({

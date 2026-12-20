@@ -53,6 +53,7 @@ export const Renewals: React.FC = () => {
       const d = new Date(s.next_billing_date + 'T00:00:00');
       return d >= today && d <= in30;
     }).length;
+// eslint-disable-next-line react-hooks/exhaustive-deps -- 'today' is a render-time clock; listing it would defeat the memo
   }, [subscriptions]);
   const autoRenewalsCount = subscriptions.filter((s) => s.auto_renewal && ['Active', 'Trial'].includes(String(s.status))).length;
 

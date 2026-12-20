@@ -1,5 +1,5 @@
 """
-Normalized (3NF) PayPulse schema — 22 tables.
+Normalized (3NF) PAY-PULSE schema — 22 tables.
 
 users ─┬─ user_preferences (1:1)
        ├─ refresh_sessions (1:N)          ← device sessions / refresh tokens

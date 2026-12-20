@@ -45,15 +45,15 @@ def _layout(title: str, preheader: str, body_html: str, cta_label: str | None = 
 <tr><td align="center">
 <table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;width:100%;background:#111827;border:1px solid rgba(139,92,246,.25);border-radius:20px;overflow:hidden">
 <tr><td style="padding:28px 36px 8px;text-align:center">
-  <div style="font-size:26px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#818CF8,#C084FC);-webkit-background-clip:text;color:#A78BFA">PayPulse</div>
+  <div style="font-size:26px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(135deg,#818CF8,#C084FC);-webkit-background-clip:text;color:#A78BFA">PAY-PULSE</div>
   <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B7280;margin-top:2px">Subscription Intelligence</div>
 </td></tr>
 <tr><td style="padding:8px 36px 0"><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.5),transparent)"></div></td></tr>
 <tr><td style="padding:24px 36px 8px;color:#E5E7EB;font-size:15px;line-height:1.65">{body_html}</td></tr>
 {cta}
 <tr><td style="padding:20px 36px 32px;color:#6B7280;font-size:12px;line-height:1.6;text-align:center">
-  This message was sent by PayPulse. If you did not expect it, you can safely ignore it.<br>
-  © {datetime.now().year} PayPulse · <a href="{settings.FRONTEND_URL}" style="color:#818CF8;text-decoration:none">{settings.FRONTEND_URL}</a>
+  This message was sent by PAY-PULSE. If you did not expect it, you can safely ignore it.<br>
+  © {datetime.now().year} PAY-PULSE · <a href="{settings.FRONTEND_URL}" style="color:#818CF8;text-decoration:none">{settings.FRONTEND_URL}</a>
 </td></tr>
 </table></td></tr></table></body></html>"""
 
@@ -156,7 +156,7 @@ class EmailService:
     def send_welcome(self, to: str, full_name: str, public_id: str, verify_token: str, otp: str) -> EmailResult:
         url = f"{settings.FRONTEND_URL}/verify-email?token={verify_token}"
         body = f"""<h2 style="margin:0 0 8px;font-size:20px;color:#fff">Welcome, {html.escape(full_name)}!</h2>
-<p>Your PayPulse account is ready. Sign in with your permanent <b>User ID</b> or your e-mail address.</p>
+<p>Your PAY-PULSE account is ready. Sign in with your permanent <b>User ID</b> or your e-mail address.</p>
 <div style="margin:18px 0;padding:18px;border-radius:14px;background:#0B0F1A;border:1px dashed rgba(129,140,248,.5);text-align:center">
   <div style="font-size:11px;letter-spacing:2px;color:#9CA3AF;text-transform:uppercase">Your User ID</div>
   <div style="font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:26px;font-weight:800;color:#A5B4FC;letter-spacing:3px;margin-top:6px">{public_id}</div>
@@ -167,35 +167,35 @@ class EmailService:
 </div>
 <p>Enter this code on the verification page - or use the button below to verify in one click.</p>
 <p>Please verify your e-mail within {settings.EMAIL_VERIFY_TOKEN_HOURS} hours to unlock reminders and reports.</p>"""
-        return self._send(to, "Welcome to PayPulse — your User ID inside", _layout("Welcome", f"Your User ID is {public_id}", body, "Verify e-mail", url))
+        return self._send(to, "Welcome to PAY-PULSE — your User ID inside", _layout("Welcome", f"Your User ID is {public_id}", body, "Verify e-mail", url))
 
     def send_verification(self, to: str, full_name: str, verify_token: str, otp: str) -> EmailResult:
         url = f"{settings.FRONTEND_URL}/verify-email?token={verify_token}"
-        body = f"""<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Verify your e-mail</h2><p>Hi {html.escape(full_name)}, confirm this address to secure your PayPulse account.</p>
+        body = f"""<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Verify your e-mail</h2><p>Hi {html.escape(full_name)}, confirm this address to secure your PAY-PULSE account.</p>
 <div style='margin:18px 0;padding:18px;border-radius:14px;background:#0B0F1A;border:1px solid rgba(165,180,252,.45);text-align:center'>
   <div style='font-size:11px;letter-spacing:2px;color:#9CA3AF;text-transform:uppercase'>Verification code</div>
   <div style="font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:30px;font-weight:800;color:#A5B4FC;letter-spacing:10px;margin-top:6px">{otp}</div>
 </div>"""
-        return self._send(to, "Verify your PayPulse e-mail", _layout("Verify", "Confirm your e-mail", body, "Verify e-mail", url))
+        return self._send(to, "Verify your PAY-PULSE e-mail", _layout("Verify", "Confirm your e-mail", body, "Verify e-mail", url))
 
     def send_user_id_reminder(self, to: str, full_name: str, public_id: str) -> EmailResult:
         body = f"""<h2 style="margin:0 0 8px;font-size:20px;color:#fff">Your User ID</h2><p>Hi {html.escape(full_name)}, as requested:</p>
 <div style="margin:18px 0;padding:18px;border-radius:14px;background:#0B0F1A;text-align:center;font-family:Menlo,Consolas,monospace;font-size:24px;font-weight:800;color:#A5B4FC;letter-spacing:3px">{public_id}</div>"""
-        return self._send(to, "Your PayPulse User ID", _layout("User ID", public_id, body, "Sign in", f"{settings.FRONTEND_URL}/login"))
+        return self._send(to, "Your PAY-PULSE User ID", _layout("User ID", public_id, body, "Sign in", f"{settings.FRONTEND_URL}/login"))
 
     def send_password_reset(self, to: str, full_name: str, token: str) -> EmailResult:
         url = f"{settings.FRONTEND_URL}/reset-password?token={token}"
         body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Reset your password</h2><p>Hi {html.escape(full_name)}, we received a request to reset your password. This link expires in {int(settings.PASSWORD_RESET_TOKEN_HOURS * 60)} minutes.</p><p>If you didn't request this, ignore this e-mail — your password won't change.</p>"
-        return self._send(to, "Reset your PayPulse password", _layout("Reset password", "Password reset link", body, "Choose a new password", url))
+        return self._send(to, "Reset your PAY-PULSE password", _layout("Reset password", "Password reset link", body, "Choose a new password", url))
 
     def send_password_changed(self, to: str, full_name: str, ip: str | None) -> EmailResult:
         body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Password changed</h2><p>Hi {html.escape(full_name)}, your password was just changed{(' from IP ' + html.escape(ip)) if ip else ''}. If this wasn't you, reset it immediately and contact support.</p>"
-        return self._send(to, "Your PayPulse password was changed", _layout("Security", "Password changed", body, "Review sessions", f"{settings.FRONTEND_URL}/settings?tab=sessions"))
+        return self._send(to, "Your PAY-PULSE password was changed", _layout("Security", "Password changed", body, "Review sessions", f"{settings.FRONTEND_URL}/settings?tab=sessions"))
 
     def send_email_change(self, to_new: str, full_name: str, token: str) -> EmailResult:
         url = f"{settings.FRONTEND_URL}/verify-email?token={token}"
-        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Confirm your new e-mail</h2><p>Hi {html.escape(full_name)}, click below to confirm this address as your new PayPulse login e-mail.</p>"
-        return self._send(to_new, "Confirm your new PayPulse e-mail", _layout("Confirm e-mail", "Confirm new e-mail", body, "Confirm", url))
+        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Confirm your new e-mail</h2><p>Hi {html.escape(full_name)}, click below to confirm this address as your new PAY-PULSE login e-mail.</p>"
+        return self._send(to_new, "Confirm your new PAY-PULSE e-mail", _layout("Confirm e-mail", "Confirm new e-mail", body, "Confirm", url))
 
     def send_renewal_reminder(self, to: str, full_name: str, sub_name: str, amount: str, days: int, when: str, sub_id: int) -> EmailResult:
         phrase = "today" if days == 0 else ("tomorrow" if days == 1 else f"in {days} days")
@@ -217,19 +217,19 @@ class EmailService:
 <table width="100%" style="font-size:14px;color:#E5E7EB;border-collapse:collapse">{tr}
 <tr><td style="padding:12px 0;font-weight:700">Total</td><td align="right" style="padding:12px 0;font-weight:800;font-family:Menlo,monospace;color:#A5B4FC">{html.escape(total)}</td></tr></table>
 {'<p style="margin-top:18px"><b>Coming up next:</b></p><ul>' + up + '</ul>' if up else ''}"""
-        return self._send(to, f"PayPulse — {month_label} spending summary", _layout("Digest", f"{month_label} summary", body, "Open analytics", f"{settings.FRONTEND_URL}/analytics"))
+        return self._send(to, f"PAY-PULSE — {month_label} spending summary", _layout("Digest", f"{month_label} summary", body, "Open analytics", f"{settings.FRONTEND_URL}/analytics"))
 
     def send_account_status(self, to: str, full_name: str, status: str, reason: str | None) -> EmailResult:
         body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Account status update</h2><p>Hi {html.escape(full_name)}, your account status is now <b>{html.escape(status)}</b>.{(' Reason: ' + html.escape(reason)) if reason else ''}</p><p>Contact support if you believe this is a mistake.</p>"
-        return self._send(to, f"PayPulse account {status.lower()}", _layout("Account", "Account status changed", body))
+        return self._send(to, f"PAY-PULSE account {status.lower()}", _layout("Account", "Account status changed", body))
 
     def send_admin_temp_password(self, to: str, full_name: str, public_id: str, temp_password: str) -> EmailResult:
-        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Your account was created</h2><p>Hi {html.escape(full_name)}, an administrator created your PayPulse account.</p><p>User ID: <b style='font-family:Menlo,monospace'>{public_id}</b><br>Temporary password: <b style='font-family:Menlo,monospace'>{html.escape(temp_password)}</b></p><p>You'll be asked to set a new password on first sign-in.</p>"
-        return self._send(to, "Your PayPulse account", _layout("Account created", "Sign-in details", body, "Sign in", f"{settings.FRONTEND_URL}/login"))
+        body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>Your account was created</h2><p>Hi {html.escape(full_name)}, an administrator created your PAY-PULSE account.</p><p>User ID: <b style='font-family:Menlo,monospace'>{public_id}</b><br>Temporary password: <b style='font-family:Menlo,monospace'>{html.escape(temp_password)}</b></p><p>You'll be asked to set a new password on first sign-in.</p>"
+        return self._send(to, "Your PAY-PULSE account", _layout("Account created", "Sign-in details", body, "Sign in", f"{settings.FRONTEND_URL}/login"))
 
     def send_broadcast(self, to: str, full_name: str, title: str, message: str, action_url: str | None) -> EmailResult:
         body = f"<h2 style='margin:0 0 8px;font-size:20px;color:#fff'>{html.escape(title)}</h2><p>Hi {html.escape(full_name)},</p><p>{html.escape(message).replace(chr(10), '<br>')}</p>"
-        return self._send(to, f"PayPulse: {title}", _layout(title, title, body, "Open PayPulse" if action_url else None, action_url))
+        return self._send(to, f"PAY-PULSE: {title}", _layout(title, title, body, "Open PAY-PULSE" if action_url else None, action_url))
 
 
 email_service = EmailService()

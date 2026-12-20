@@ -34,6 +34,7 @@ export const AdminWallet: React.FC = () => {
   useEffect(() => {
     const timer = window.setTimeout(fetchWallet, 180);
     return () => window.clearTimeout(timer);
+// eslint-disable-next-line react-hooks/exhaustive-deps -- effect inputs are listed; the fetcher intentionally closes over them
   }, [searchQuery, activeFilter]);
 
   const filteredItems = useMemo(() => {

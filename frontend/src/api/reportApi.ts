@@ -240,70 +240,6 @@ const reportApi = {
   getSmartSavings,
 
   /** `GET /analytics` untouched - use this when you want the native contract. */
-  getRawAnalytics: (range?: string, start?: string, end?: string) =>
-    client.get<BackendAnalytics>('/analytics', {
-      params: { period: normalizePeriod(range || 'this_month'), start, end },
-    }),
-
-  /** `GET /reports/options` - report types, formats and period presets. */
-  getReportOptions: () => client.get('/reports/options'),
-
-  /** `GET /reports/preview` - JSON dataset behind the Reports page. */
-  getReportPreview: (params?: {
-    report_type?: string;
-    period?: string;
-    start?: string;
-    end?: string;
-    status?: string;
-    category_id?: number;
-    subscription_id?: number;
-    payment_kind?: string;
-    currency?: string;
-  }) =>
-    client.get('/reports/preview', {
-      params: {
-        report_type: normalizeReportType(params?.report_type || 'summary'),
-        period: normalizePeriod(params?.period || 'this_month'),
-        start: params?.start,
-        end: params?.end,
-        status: params?.status,
-        category_id: params?.category_id,
-        subscription_id: params?.subscription_id,
-        payment_kind: params?.payment_kind,
-        currency: params?.currency,
-      },
-    }),
-
-  /** `GET /reports/download` - pdf | csv | xlsx | json. */
-  downloadReport: (params?: {
-    report_type?: string;
-    format?: string;
-    period?: string;
-    start?: string;
-    end?: string;
-    status?: string;
-    category_id?: number;
-    subscription_id?: number;
-    payment_kind?: string;
-    currency?: string;
-  }) =>
-    client.get('/reports/download', {
-      responseType: 'blob',
-      params: {
-        report_type: normalizeReportType(params?.report_type || 'summary'),
-        format: params?.format || 'pdf',
-        period: normalizePeriod(params?.period || 'this_month'),
-        start: params?.start,
-        end: params?.end,
-        status: params?.status,
-        category_id: params?.category_id,
-        subscription_id: params?.subscription_id,
-        payment_kind: params?.payment_kind,
-        currency: params?.currency,
-      },
-    }),
-
-  /** `GET /reports/pdf` - convenience alias for a PDF download. */
   downloadPdf: (params?: {
     report_type?: string;
     period?: string;
@@ -333,38 +269,6 @@ const reportApi = {
     }),
 
   /** `GET /reports/export/{fmt}` - fmt is pdf | csv | xlsx | json. */
-  exportReport: (
-    fmt: string,
-    params?: {
-      report_type?: string;
-      period?: string;
-      start?: string;
-      end?: string;
-      status?: string;
-      category_id?: number;
-    }
-  ) =>
-    client.get(`/reports/export/${encodeURIComponent(fmt || 'csv')}`, {
-      responseType: 'blob',
-      params: {
-        report_type: normalizeReportType(params?.report_type || 'subscriptions'),
-        period: normalizePeriod(params?.period || 'this_month'),
-        start: params?.start,
-        end: params?.end,
-        status: params?.status,
-        category_id: params?.category_id,
-      },
-    }),
-
-  /** `GET /reports/calendar.ics` - renewal calendar feed (1-24 months). */
-  downloadCalendar: (months = 12) =>
-    client.get('/reports/calendar.ics', {
-      responseType: 'blob',
-      params: { months: Math.min(Math.max(Number(months) || 12, 1), 24) },
-    }),
-
-  // ------------------------------------------------ retained legacy aliases
-  // Existing call sites may still use these names; keep them working.
   getReports: getAnalytics,
   getAnalyticsSummary: getAnalytics,
 };

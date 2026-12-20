@@ -50,6 +50,7 @@ export const AdminUsers: React.FC = () => {
 
   useEffect(() => {
     fetchUsers();
+// eslint-disable-next-line react-hooks/exhaustive-deps -- effect inputs are listed; the fetcher intentionally closes over them
   }, [searchQuery, activeFilter]);
 
   useEffect(() => {

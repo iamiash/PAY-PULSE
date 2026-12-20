@@ -14,15 +14,6 @@ export interface AuditLogQueryParams {
 }
 
 export const auditApi = {
-  getAuditLogs: async (params?: AuditLogQueryParams) => {
-    return client.get<AdminAuditLogItem[]>('/admin/audit-logs', { params });
-  },
-  exportAuditLogsPdf: async (params?: AuditLogQueryParams) => {
-    return client.get('/admin/audit-logs/export-pdf', { 
-      params, 
-      responseType: 'blob' 
-    });
-  }
 };
 
 export default auditApi;

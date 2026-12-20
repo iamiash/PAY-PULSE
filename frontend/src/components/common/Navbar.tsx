@@ -1,15 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import {
-  Search, Bell, CheckCircle, X, Sparkles, SearchX,
-  CreditCard as SubIcon, Wallet as WalletIcon, FileText, CheckCheck,
-  RefreshCw, ShieldCheck, UserCheck, Cpu, User, LogOut
-} from 'lucide-react';
+import { Search, Bell, CheckCircle, X, Sparkles, SearchX, CreditCard as SubIcon, Wallet as WalletIcon, FileText, CheckCheck, RefreshCw, ShieldCheck, UserCheck, Cpu } from 'lucide-react';
 import { subscriptionApi } from '../../api/subscriptionApi';
 import { walletApi } from '../../api/walletApi';
 import { useNotifications } from '../../context/NotificationContext';
-import { useAuth } from '../../context/AuthContext';
 import { Subscription, AppSearchResult } from '../../types';
 
 const STATIC_REPORTS = [
@@ -34,7 +29,6 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
   const [showBellPopover, setShowBellPopover] = useState(false);
   const [bellPos, setBellPos] = useState<{ top: number; right: number } | null>(null);
   
-  const { user } = useAuth();
   const { 
     notifications, 
     unreadCount, 

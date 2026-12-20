@@ -7,10 +7,7 @@ import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
 import { Subscription, WalletCard } from '../types';
 import { formatCurrency } from '../utils/formatters';
 import { SubscriptionDetailModal } from '../components/subscriptions/SubscriptionDetailModal';
-import { 
-  Sparkles, TrendingUp, AlertTriangle, Lightbulb, DollarSign, 
-  CreditCard, ArrowRight, ShieldAlert, CheckCircle2, RefreshCw, X 
-} from 'lucide-react';
+import { Sparkles, DollarSign, CreditCard, ArrowRight, CheckCircle2, X } from 'lucide-react';
 
 interface SavingsTip {
   type: string;
@@ -49,7 +46,6 @@ export const SmartSavings: React.FC = () => {
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [cards, setCards] = useState<WalletCard[]>([]);
   const [savings, setSavings] = useState<SavingsData | null>(null);
-  const [loading, setLoading] = useState(true);
   
   // Interactive modal for reviewing/changing payment source
   const [selectedSubForReview, setSelectedSubForReview] = useState<Subscription | null>(null);
@@ -68,8 +64,6 @@ export const SmartSavings: React.FC = () => {
       setSavings(savingsRes.data);
     } catch (err) {
       console.error('Failed to load smart savings intelligence data', err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -88,7 +82,7 @@ export const SmartSavings: React.FC = () => {
       showToast('Payment source successfully optimized and updated!', 'success');
       setSelectedSubForReview(null);
       loadData();
-    } catch (err) {
+    } catch {
       showToast('Failed to update payment source', 'error');
     }
   };

@@ -2,7 +2,7 @@ import { api } from './client';
 import { WalletBank, WalletCard, WalletMobile } from '../types';
 
 /**
- * PayPulse wallet API adapter.
+ * PAY-PULSE wallet API adapter.
  *
  * This file intentionally normalizes both the preserved old frontend shape and the
  * FastAPI backend v2 shape so old pages/components keep working without losing
@@ -164,8 +164,6 @@ const mapMobile = (mobile: any): WalletMobile => {
 };
 
 export const walletApi = {
-  getOverview: () => api.get('/wallet'),
-
   getBanks: async () => {
     const response = await api.get<any[]>('/wallet/banks');
     return {
@@ -275,10 +273,6 @@ export const walletApi = {
     };
   },
 
-  getMobiles: async () => {
-    return walletApi.getMobile();
-  },
-
   addMobile: async (data: WalletMobileCreatePayload) => {
     const provider = normalizeProvider(data.provider);
     const payload = {
@@ -319,13 +313,6 @@ export const walletApi = {
     return api.delete<{ message: string }>(`/wallet/mobile/${id}`);
   },
 
-  makeDefault: (id: number) => {
-    return api.post(`/wallet/${id}/default`);
-  },
-
-  reveal: (id: number, current_password: string) => {
-    return api.post(`/wallet/${id}/reveal`, { current_password });
-  },
 };
 
 export default walletApi;

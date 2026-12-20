@@ -225,17 +225,6 @@ export const subscriptionApi = {
   update: updateSubscription,
   delete: deleteSubscription,
   search,
-  stats: () => client.get('/subscriptions/stats'),
-  calendar: (month?: string) => client.get('/subscriptions/calendar', { params: { month } }),
-  upcoming: (days = 30) => client.get('/subscriptions/upcoming', { params: { days } }),
-  pause: (id: number) => client.post(`/subscriptions/${id}/pause`),
-  resume: (id: number) => client.post(`/subscriptions/${id}/resume`),
-  cancel: (id: number) => client.post(`/subscriptions/${id}/cancel`),
-  renew: (id: number, data?: any) => client.post(`/subscriptions/${id}/renew`, data || {}),
-  // Analytics surface is /analytics; report surface is /reports/*.
-  getAnalyticsSummary: (period?: string, start?: string, end?: string) =>
-    client.get('/analytics', { params: { period: period || 'this_month', start, end } }),
-  getReports: () => client.get('/reports/options'),
 };
 
 export default subscriptionApi;
