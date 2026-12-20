@@ -1,10 +1,11 @@
 # PAY-PULSE — Advanced Subscription Management Intelligence
 
-PAY-PULSE is a full-stack subscription management platform: users track recurring
-services, budgets, and payment instruments on a realtime dashboard, and
-administrators operate the whole tenant from a role-gated operations suite. The
-backend is FastAPI (Python) with SQLAlchemy and Pydantic v2; the frontend is
-React 18 + TypeScript on Vite with a Tailwind-based dark glass design system.
+PAY-PULSE — Advanced Subscription Management Intelligence — is a full-stack
+application: users track recurring services, budgets, and payment instruments on
+a realtime dashboard, and administrators operate the whole tenant from a
+role-gated operations suite. The backend is FastAPI (Python) with SQLAlchemy and
+Pydantic v2; the frontend is React 18 + TypeScript on Vite with a Tailwind-based
+dark glass design system.
 
 ## Contents
 
@@ -162,6 +163,16 @@ The seed step creates the super-admin account from `SUPER_ADMIN_*` variables
 on first boot; sign in through the admin login with those credentials.
 For PostgreSQL, point `DATABASE_URL` at your instance and run
 `alembic upgrade head` before starting the API.
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+starts PostgreSQL 16 (`db`), the API on `:8000` (migrations run on boot), and
+the Vite dev server on `:3000` with `/api` proxied to the backend container.
+Create `backend/.env` first — the compose file loads it for the API service.
 
 ## Environment variables
 

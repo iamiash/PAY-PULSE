@@ -1,6 +1,6 @@
 # 06. User Survey Metrics
 
-A quantitative survey of 35 active SaaS users provided key data shaping PayPulse's functional priorities.
+A quantitative survey of 35 active SaaS users provided key data shaping PAY-PULSE's functional priorities.
 
 ### Key Metrics
 * **Multi-Payment Dispersion**: 88% of respondents use at least 3 distinct payment channels (Cards, Banks, Mobile Banking) for recurring subscriptions.

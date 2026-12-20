@@ -2,9 +2,26 @@
 
 ### Step-by-Step Data Flow
 1. **Request Dispatch & Interception**: The React frontend dispatches HTTP API calls via `client.ts`. The Axios interceptor automatically attaches the `Authorization: Bearer <JWT>` token header and logs request metrics to the DevTools console.
-2. **Dependency Injection & Routing**: FastAPI receives the request in `main.py`, passing it to `router.py`. Middleware verifies CORS policy and `deps.py` decodes the JWT token to authenticate the user and establish a database session.
+2. **Dependency Injection & Routing**: FastAPI mounts the `/api/v1` routers in `main.py`; middleware enforces CORS/host policy and `deps.py` resolves the bearer JWT, then `get_current_user` checks the session row (revocation, expiry), account status, and the e-mail-verification gate before the endpoint runs.
 3. **Business Logic & Cryptography**:
-   * For **Wallet operations**, `security.py` encrypts sensitive card/bank data using AES Fernet before persisting to SQLite via SQLAlchemy ORM models.
+   * For **Wallet operations**, `security.py` encrypts sensitive card/bank data using AES Fernet before persisting via SQLAlchemy ORM models (SQLite in development, PostgreSQL 16 in production and CI).
    * For **Subscriptions**, `subscriptions.py` updates plan records, calculates active tenure duration, and checks renewal date thresholds.
-   * For **PDF Reports**, `pdf_service.py` queries SQLite, formats structured tables using ReportLab, and streams a binary blob back to the client.
+   * For **PDF Reports**, `pdf_service.py` queries the database, formats structured tables using ReportLab, and streams a binary blob back to the client.
 4. **Response & UI Updates**: The frontend receives standardized response codes (`200 OK`, `201 Created`, etc.). Success or error status messages trigger 5–7 second floating toast notifications via `ToastContext.tsx`.
+### Authentication & session model
+Access tokens are short-lived JWTs carrying the session id (`sid`); refresh tokens rotate on `/auth/refresh`. Every protected request resolves the token to a live `RefreshSession` row — revoked, expired, or force-logged-out sessions fail immediately regardless of JWT validity. Account status (banned/suspended/deactivated), failed-login lockout, maintenance mode, and the `auth.require_email_verification` gate are all enforced in the same dependency. Roles are `USER` / `ADMIN` / `SUPER_ADMIN`; admin endpoints additionally guard the actor/target pair on reads and writes.
+
+### Realtime
+Mutations publish domain events (`subscription.*`, `notification.*`, `settings.changed`, …) over a WebSocket channel; the React client debounces them into table/chart refreshes through `useRealtimeRefresh`.
+
+### Persistence
+SQLAlchemy ORM with Alembic migrations. SQLite by default for development and the required CI job; PostgreSQL 16 (compose service `db`, plus a dedicated CI service container) for production and the advisory second pytest run.
+
+### CI (GitHub Actions — `.github/workflows/ci.yml`)
+On every push to `main` and every pull request: **Backend** — Ruff (hard gate), MyPy (advisory while typing is incremental), pytest on SQLite (hard gate), pytest on PostgreSQL (advisory). **Frontend** — lint, Vitest, `tsc --noEmit`, production build (all hard gates).
+
+### Docker (`docker-compose.yml`)
+Three services: `db` (postgres:16-alpine with healthcheck), `backend` (builds `backend/Dockerfile`, runs `alembic upgrade head` then uvicorn on :8000, `DATABASE_URL` pointed at `db`), `frontend` (builds `frontend/Dockerfile`, Vite dev server on :3000 proxying `/api` to the backend container). `docker compose up --build` brings the whole stack up.
+
+### Testing
+38 backend tests (auth & verification, subscriptions/wallet, admin guards, e-mail flows incl. enumeration parity and outbox redaction) and 5 frontend tests; suite commands are documented in the repository README.
