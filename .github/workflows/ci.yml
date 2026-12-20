@@ -46,7 +46,6 @@ jobs:
         run: ruff check .
       - name: Mypy type-check
         run: python -m mypy app
-        continue-on-error: true
       - name: Pytest (SQLite)
         run: python -m pytest -q
       - name: Pytest (PostgreSQL)

@@ -28,8 +28,11 @@ def _load_user(db: Session, token: str | None, request: Request) -> User:
     except TokenError as exc:
         raise UnauthorizedError(exc.message, code=exc.code)
     sid = payload.get("sid")
+    subject = payload.get("sub")
+    if not isinstance(subject, (str, int)):
+        raise UnauthorizedError("Invalid token subject.", code="token_invalid")
     try:
-        uid = int(payload.get("sub"))
+        uid = int(subject)
     except (TypeError, ValueError):
         raise UnauthorizedError("Invalid token subject.", code="token_invalid")
 

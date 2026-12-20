@@ -145,7 +145,7 @@ def list_users(p: PageParams = Depends(page_params), role: str | None = None, ac
 
 
 @router.get("/users/export.csv")
-def export_users(db: Session = Depends(get_db), actor: User = Depends(require_admin), request: Request = None):
+def export_users(request: Request, db: Session = Depends(get_db), actor: User = Depends(require_admin)):
     import csv
     import io
     users = db.query(User).filter(User.deleted_at.is_(None)).order_by(User.created_at).all()

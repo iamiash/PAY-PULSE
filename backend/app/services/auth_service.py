@@ -84,8 +84,9 @@ def ensure_status_allows_login(db: Session, user: User) -> None:
         raise ForbiddenError("Please verify your e-mail address to continue.", code="email_unverified")
     if user.account_status in STATUS_MESSAGES:
         raise ForbiddenError(STATUS_MESSAGES[user.account_status], code=f"account_{user.account_status.value.lower()}")
-    if user.is_locked:
-        mins = int((user.locked_until - utcnow()).total_seconds() // 60) + 1
+    locked_until = user.locked_until
+    if locked_until is not None and locked_until > utcnow():
+        mins = int((locked_until - utcnow()).total_seconds() // 60) + 1
         raise ForbiddenError(f"Too many failed attempts. Try again in {mins} minute(s).", code="account_locked")
 
 

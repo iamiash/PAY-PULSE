@@ -193,16 +193,15 @@ Set these in `backend/.env` (see `backend/.env.example` for the full list):
 
 ## Testing
 
-- **Backend — 38 tests** across four files: auth & verification (13),
-  subscriptions/wallet (8), admin operations & guards (11), e-mail flows
-  including enumeration parity and outbox redaction (6). Run with
+- **Backend — 40 tests** across four files, covering auth & verification,
+  subscription/wallet flows, admin operations/guards, and e-mail flows
+  including enumeration parity and outbox redaction. Run with
   `python -m pytest` inside `backend/` (SQLite, no external services). CI
   additionally runs the suite against PostgreSQL 16.
 - **Frontend — 5 tests** (Vitest, formatters/utilities). Run with
   `npm test` inside `frontend/`.
-- **CI** (GitHub Actions, every push/PR): backend Ruff (required), MyPy
-  (advisory while the codebase is being typed incrementally), pytest on
-  SQLite (required) and PostgreSQL (advisory); frontend lint, tests,
+- **CI** (GitHub Actions, every push/PR): backend Ruff, MyPy, and SQLite
+  pytest are required gates; PostgreSQL pytest remains advisory. Frontend lint, tests,
   typecheck, and production build (all required).
 
 ## Documentation index

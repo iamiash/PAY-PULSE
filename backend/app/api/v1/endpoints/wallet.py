@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import List
+from typing import Any, List
 
 from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy import func
@@ -47,9 +47,15 @@ def _q(db: Session, user: User):
             .filter(PaymentMethod.user_id == user.id, PaymentMethod.deleted_at.is_(None)))
 
 
-def _counts(db: Session, user: User) -> dict:
-    return dict(db.query(Subscription.payment_method_id, func.count(Subscription.id)).filter(Subscription.user_id == user.id, Subscription.deleted_at.is_(None),
-                Subscription.payment_method_id.isnot(None)).group_by(Subscription.payment_method_id).all())
+def _counts(db: Session, user: User) -> dict[int, int]:
+    return {
+        int(payment_method_id): int(count)
+        for payment_method_id, count in db.query(Subscription.payment_method_id, func.count(Subscription.id))
+        .filter(Subscription.user_id == user.id, Subscription.deleted_at.is_(None), Subscription.payment_method_id.isnot(None))
+        .group_by(Subscription.payment_method_id)
+        .all()
+        if payment_method_id is not None
+    }
 
 
 def _get(db: Session, user: User, pm_id: int, kind: PaymentKind) -> PaymentMethod:
@@ -70,8 +76,10 @@ def _set_default(db: Session, user: User, pm: PaymentMethod) -> None:
     pm.is_default = True
 
 
-def _bank_out(pm: PaymentMethod, counts: dict) -> BankOut:
+def _bank_out(pm: PaymentMethod, counts: dict[int, int]) -> BankOut:
     b = pm.bank
+    if b is None:
+        raise AppError("Bank details are unavailable.", code="wallet_detail_missing", status_code=500)
     routing = None
     if b.routing_number_enc:
         try:
@@ -83,8 +91,10 @@ def _bank_out(pm: PaymentMethod, counts: dict) -> BankOut:
                    bank_name=b.bank_name, branch_name=b.branch_name, account_holder=b.account_holder, masked_routing=routing, swift_code=b.swift_code)
 
 
-def _card_out(pm: PaymentMethod, counts: dict) -> CardOut:
+def _card_out(pm: PaymentMethod, counts: dict[int, int]) -> CardOut:
     c = pm.card
+    if c is None:
+        raise AppError("Card details are unavailable.", code="wallet_detail_missing", status_code=500)
     today = date.today()
     expired = (c.expiry_year, c.expiry_month) < (today.year, today.month)
     months_left = (c.expiry_year - today.year) * 12 + (c.expiry_month - today.month)
@@ -94,8 +104,10 @@ def _card_out(pm: PaymentMethod, counts: dict) -> CardOut:
                    expiry=f"{c.expiry_month:02d}/{c.expiry_year % 100:02d}", is_expired=expired, expires_soon=(0 <= months_left <= 2))
 
 
-def _mobile_out(pm: PaymentMethod, counts: dict) -> MobileOut:
+def _mobile_out(pm: PaymentMethod, counts: dict[int, int]) -> MobileOut:
     m = pm.mobile
+    if m is None:
+        raise AppError("Mobile-wallet details are unavailable.", code="wallet_detail_missing", status_code=500)
     return MobileOut(id=pm.id, kind=pm.kind.value, label=pm.label, masked_identifier=pm.masked_identifier, last4=pm.last4, is_default=pm.is_default, is_active=pm.is_active,
                      color_hex=pm.color_hex, created_at=pm.created_at, updated_at=pm.updated_at, subscriptions_count=counts.get(pm.id, 0), provider=m.provider, account_type=m.account_type)
 
@@ -108,10 +120,13 @@ def overview(db: Session = Depends(get_db), user: User = Depends(get_current_use
     counts = _counts(db, user)
     pms = _q(db, user).order_by(PaymentMethod.is_default.desc(), PaymentMethod.created_at.desc()).all()
     cur = user.preference.currency if user.preference else "BDT"
-    by_method = {}
+    by_method: dict[int, dict[str, Any]] = {}
     for s in db.query(Subscription).options(joinedload(Subscription.payment_method)).filter(Subscription.user_id == user.id, Subscription.deleted_at.is_(None),
             Subscription.status.in_([SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL]), Subscription.payment_method_id.isnot(None)).all():
-        row = by_method.setdefault(s.payment_method_id, {"payment_method_id": s.payment_method_id, "label": s.payment_method.label, "kind": s.payment_method.kind.value, "monthly": 0.0, "count": 0})
+        payment_method = s.payment_method
+        if payment_method is None or s.payment_method_id is None:
+            continue
+        row = by_method.setdefault(s.payment_method_id, {"payment_method_id": s.payment_method_id, "label": payment_method.label, "kind": payment_method.kind.value, "monthly": 0.0, "count": 0})
         row["monthly"] += to_user_currency(db, monthly_cost_of(s), s.currency, cur)
         row["count"] += 1
     for r in by_method.values():
@@ -157,6 +172,8 @@ def add_bank(body: BankCreate, request: Request, db: Session = Depends(get_db), 
 @router.patch("/banks/{pm_id}", response_model=BankOut)
 def update_bank(pm_id: int, body: BankUpdate, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     pm = _get(db, user, pm_id, PaymentKind.BANK)
+    if pm.bank is None:
+        raise AppError("Bank details are unavailable.", code="wallet_detail_missing", status_code=500)
     data = body.model_dump(exclude_unset=True)
     for k in ("label", "color_hex"):
         if k in data and data[k] is not None:
@@ -206,6 +223,8 @@ def add_card(body: CardCreate, request: Request, db: Session = Depends(get_db), 
 @router.patch("/cards/{pm_id}", response_model=CardOut)
 def update_card(pm_id: int, body: CardUpdate, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     pm = _get(db, user, pm_id, PaymentKind.CARD)
+    if pm.card is None:
+        raise AppError("Card details are unavailable.", code="wallet_detail_missing", status_code=500)
     data = body.model_dump(exclude_unset=True)
     for k in ("label", "color_hex"):
         if k in data and data[k] is not None:
@@ -258,6 +277,8 @@ def add_mobile(body: MobileCreate, request: Request, db: Session = Depends(get_d
 @router.patch("/mobile/{pm_id}", response_model=MobileOut)
 def update_mobile(pm_id: int, body: MobileUpdate, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     pm = _get(db, user, pm_id, PaymentKind.MOBILE)
+    if pm.mobile is None:
+        raise AppError("Mobile-wallet details are unavailable.", code="wallet_detail_missing", status_code=500)
     data = body.model_dump(exclude_unset=True)
     for k in ("label", "color_hex"):
         if k in data and data[k] is not None:

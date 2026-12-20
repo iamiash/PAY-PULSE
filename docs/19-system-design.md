@@ -18,7 +18,7 @@ Mutations publish domain events (`subscription.*`, `notification.*`, `settings.c
 SQLAlchemy ORM with Alembic migrations. SQLite by default for development and the required CI job; PostgreSQL 16 (compose service `db`, plus a dedicated CI service container) for production and the advisory second pytest run.
 
 ### CI (GitHub Actions — `.github/workflows/ci.yml`)
-On every push to `main` and every pull request: **Backend** — Ruff (hard gate), MyPy (advisory while typing is incremental), pytest on SQLite (hard gate), pytest on PostgreSQL (advisory). **Frontend** — lint, Vitest, `tsc --noEmit`, production build (all hard gates).
+On every push to `main` and every pull request: **Backend** — Ruff, MyPy, and pytest on SQLite are hard gates; pytest on PostgreSQL is currently advisory. **Frontend** — lint, Vitest, `tsc --noEmit`, and production build are hard gates.
 
 ### Docker (`docker-compose.yml`)
 Three services: `db` (postgres:16-alpine with healthcheck), `backend` (builds `backend/Dockerfile`, runs `alembic upgrade head` then uvicorn on :8000, `DATABASE_URL` pointed at `db`), `frontend` (builds `frontend/Dockerfile`, Vite dev server on :3000 proxying `/api` to the backend container). `docker compose up --build` brings the whole stack up.

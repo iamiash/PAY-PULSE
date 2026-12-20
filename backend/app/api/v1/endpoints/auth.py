@@ -179,7 +179,8 @@ def password_strength(body: PasswordStrengthReq):
     dependencies=[Depends(rate_limit(AUTH_LIMIT, scope="auth.login"))],
 )
 def login(request: Request, response: Response, body: LoginRequest, db: Session = Depends(get_db)):
-    user = auth_service.authenticate(db, body.identifier, body.password, request)
+    identifier = body.identifier or body.user_id or body.email or ""
+    user = auth_service.authenticate(db, identifier, body.password, request)
     auth_service.verify_mfa_if_required(db, user, body.mfa_code)
     auth_service.ensure_preferences(db, user)
     access, refresh, sess = auth_service.create_session(db, user, request, body.device_label)
@@ -197,15 +198,16 @@ def login(request: Request, response: Response, body: LoginRequest, db: Session 
 )
 def admin_login(request: Request, response: Response, body: LoginRequest, db: Session = Depends(get_db)):
     """Isolated admin sign-in: rejects non-admins before password verification leaks anything."""
-    user = auth_service.find_user_by_identifier(db, body.identifier)
+    identifier = body.identifier or body.user_id or body.email or ""
+    user = auth_service.find_user_by_identifier(db, identifier)
     if not user or not user.is_admin:
         auth_service.record_security_event(
             db, event_type="ADMIN_LOGIN_DENIED", severity=SecuritySeverity.MEDIUM,
-            description="Admin console sign-in attempted with a non-admin identifier.", identifier=body.identifier[:254], request=request,
+            description="Admin console sign-in attempted with a non-admin identifier.", identifier=identifier[:254], request=request,
         )
         db.commit()
         raise UnauthorizedError("Invalid administrator credentials.", code="invalid_credentials")
-    user = auth_service.authenticate(db, body.identifier, body.password, request)
+    user = auth_service.authenticate(db, identifier, body.password, request)
     auth_service.verify_mfa_if_required(db, user, body.mfa_code)
     auth_service.ensure_preferences(db, user)
     access, refresh, sess = auth_service.create_session(db, user, request, body.device_label or "Admin console")
