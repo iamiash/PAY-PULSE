@@ -1,7 +1,7 @@
 # 08. Product Requirement Document (PRD)
 
 ## 1. System Vision
-PayPulse is a high-performance web platform designed for monitoring digital subscriptions, managing payment accounts, triggering 7-day renewal alerts, and exporting customizable PDF audit reports.
+PAY-PULSE is a high-performance web platform designed for monitoring digital subscriptions, managing payment accounts, triggering 7-day renewal alerts, and exporting customizable PDF audit reports.
 
 ## 2. Core Functional Modules
 

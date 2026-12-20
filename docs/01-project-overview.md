@@ -1,6 +1,6 @@
 # 01. Project Overview
 
-PayPulse is a full-stack, enterprise-grade web application engineered to solve the operational complexities of tracking recurring digital subscriptions, managing payment accounts, and auditing monthly financial commitments.
+PAY-PULSE is a full-stack, enterprise-grade web application engineered to solve the operational complexities of tracking recurring digital subscriptions, managing payment accounts, and auditing monthly financial commitments.
 
 ### System Scope & Core Pillars
 1. **Centralized Subscription Tracking**: Log subscription details including service name, plan tier, billing frequency (Monthly/Yearly), total active months, purchase date, next billing date, auto-renewal state, associated email, and contact phone number.

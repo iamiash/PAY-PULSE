@@ -1,6 +1,6 @@
-# PayPulse — Technical & System Documentation Index
+# PAY-PULSE — Technical & System Documentation Index
 
-Welcome to the production documentation index for PayPulse: Smart Subscription Tracker and Management Platform.
+Welcome to the production documentation index for PAY-PULSE — Advanced Subscription Management Intelligence.
 
 ## 1. Project Idea & Business Analysis
 * [01-project-overview.md](01-project-overview.md) — System Vision, Architecture & Objectives
@@ -28,5 +28,5 @@ Welcome to the production documentation index for PayPulse: Smart Subscription T
 * [18-erd.md](18-erd.md) — Relational Database Entity Relationship Specifications
 * [19-system-design.md](19-system-design.md) — Full-Stack Component & API Flow Architecture
 * [20-tdd.md](20-tdd.md) — Backend Architecture, React Contexts & Helper Specifications
-* [21-database-design.md](21-database-design.md) — SQLite Schema, Foreign Keys & Encrypted Fields
+* [21-database-design.md](21-database-design.md) — Database Schema (SQLite dev / PostgreSQL prod), Foreign Keys & Encrypted Fields
 * [22-api-design.md](22-api-design.md) — REST API Endpoints, Request Schemas & HTTP Status Codes
