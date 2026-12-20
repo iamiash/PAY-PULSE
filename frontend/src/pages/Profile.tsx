@@ -1,17 +1,12 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { userApi } from '../api/userApi';
 import { useToast } from '../context/ToastContext';
-import { 
-  User, Mail, Phone, Calendar, Globe, DollarSign, 
-  Edit3, KeyRound, Camera, Trash2, CheckCircle2, ShieldCheck, X 
-} from 'lucide-react';
+import { User, Mail, Phone, Calendar, Globe, DollarSign, Edit3, KeyRound, CheckCircle2, ShieldCheck, X } from 'lucide-react';
 
 export const Profile: React.FC = () => {
   const { user, updateUser } = useAuth();
   const { showToast } = useToast();
-  const navigate = useNavigate();
 
   const [isEditing, setIsEditing] = useState(false);
   const [fullName, setFullName] = useState(user?.full_name || '');
@@ -55,20 +50,6 @@ export const Profile: React.FC = () => {
       setNewPassword('');
     } catch (err: any) {
       showToast(err.response?.data?.detail || 'Failed to change password', 'error');
-    }
-  };
-
-  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const formData = new FormData();
-      formData.append('file', e.target.files[0]);
-      try {
-        const res = await userApi.uploadAvatar(formData);
-        updateUser(res.data);
-        showToast('Profile picture updated!', 'success');
-      } catch (err) {
-        showToast('Failed to upload avatar', 'error');
-      }
     }
   };
 

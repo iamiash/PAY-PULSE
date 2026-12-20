@@ -11,12 +11,8 @@ export const notificationApi = {
     return { ...res, data: unwrap(res.data) };
   },
   markRead: (id: number) => client.patch(`/notifications/${id}/read`, {}),
-  markUnread: (id: number) => client.patch(`/notifications/${id}/unread`, {}),
   deleteOne: (id: number) => client.delete(`/notifications/${id}`),
-  clearAll: () => client.delete('/notifications'),
   markAllAsRead: () => client.post('/notifications/mark-all-read', {}),
-  unreadSummary: () => client.get('/notifications/unread'),
-  broadcasts: () => client.get('/notifications/broadcasts'),
 };
 
 export default notificationApi;

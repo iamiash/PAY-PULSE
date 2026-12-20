@@ -3,7 +3,7 @@ import { walletApi } from '../../api/walletApi';
 import { getApiErrorMessage } from '../../api/errors';
 import { useToast } from '../../context/ToastContext';
 import { ConfirmModal } from '../common/ConfirmModal';
-import { X, CreditCard, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-react';
+import { X, CreditCard, CheckCircle2, AlertCircle } from 'lucide-react';
 
 const luhnCheckDigit = (partialNumber: string) => {
   const digits = partialNumber.replace(/\D/g, '').split('').map(Number);

@@ -14,7 +14,7 @@ from app.db.models.platform import SettingType
 
 # key: (default, type, group, label, description, is_public)
 DEFAULTS: Dict[str, tuple] = {
-    "platform.name": ("PayPulse", "string", "general", "Platform name", "Shown in UI and e-mails", True),
+    "platform.name": ("PAY-PULSE", "string", "general", "Platform name", "Shown in UI and e-mails", True),
     "platform.support_email": ("support@paypulse.app", "string", "general", "Support e-mail", None, True),
     "platform.default_currency": (env.DEFAULT_CURRENCY, "string", "billing", "Default currency", "ISO code for new users", True),
     "platform.default_timezone": (env.DEFAULT_TIMEZONE, "string", "general", "Default timezone", None, True),

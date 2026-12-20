@@ -33,13 +33,13 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
   const [reminderDays, setReminderDays] = useState(3);
   const [notes, setNotes] = useState('');
 
-  const [provider, setProvider] = useState('');
-  const [logoUrl, setLogoUrl] = useState('');
-  const [website, setWebsite] = useState('');
-  const [accountType, setAccountType] = useState<'Personal' | 'Official' | 'Shared'>('Personal');
-  const [username, setUsername] = useState('');
-  const [accountReference, setAccountReference] = useState('');
-  const [status, setStatus] = useState<'Active' | 'Paused' | 'Cancelled'>('Active');
+  const [provider] = useState('');
+  const [logoUrl] = useState('');
+  const [website] = useState('');
+  const [accountType] = useState<'Personal' | 'Official' | 'Shared'>('Personal');
+  const [username] = useState('');
+  const [accountReference] = useState('');
+  const [status] = useState<'Active' | 'Paused' | 'Cancelled'>('Active');
 
   const [paymentType, setPaymentType] = useState<'bank' | 'card' | 'mobile_banking' | 'add_new' | null>(null);
   const [banks, setBanks] = useState<WalletBank[]>([]);
@@ -49,8 +49,8 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
 
   const [addNewType, setAddNewType] = useState<'card' | 'bank' | 'mobile_banking'>('card');
   const [newCardTitle, setNewCardTitle] = useState('');
-  const [newCardBrand, setNewCardBrand] = useState('Visa');
-  const [newCardCategory, setNewCardCategory] = useState('Debit');
+  const [newCardBrand] = useState('Visa');
+  const [newCardCategory] = useState('Debit');
   const [newCardNumber, setNewCardNumber] = useState('');
   const [newCardCvc, setNewCardCvc] = useState('');
   const [newCardExpiry, setNewCardExpiry] = useState('');
@@ -58,8 +58,8 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
   const [newBankName, setNewBankName] = useState('');
   const [newAccountName, setNewAccountName] = useState('');
   const [newAccountNumber, setNewAccountNumber] = useState('');
-  const [newBranchName, setNewBranchName] = useState('');
-  const [newRoutingNumber, setNewRoutingNumber] = useState('');
+  const [newBranchName] = useState('');
+  const [newRoutingNumber] = useState('');
 
   const [newMobileProvider, setNewMobileProvider] = useState('bkash');
   const [newMobileNumber, setNewMobileNumber] = useState('');

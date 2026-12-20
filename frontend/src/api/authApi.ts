@@ -57,7 +57,6 @@ export const authApi = {
     return res;
   },
 
-  refresh: (refreshToken?: string) => client.post<LoginResponse>('/auth/refresh', refreshToken ? { refresh_token: refreshToken } : {}),
   logout: () => client.post<{ message: string }>('/auth/logout', { refresh_token: tokenStorage.getRefreshToken() }).finally(() => tokenStorage.clear()),
 
   verifyEmail: (token: string, newEmail?: string) =>
@@ -101,6 +100,4 @@ export const authApi = {
 };
 
 export default authApi;
-
-
 

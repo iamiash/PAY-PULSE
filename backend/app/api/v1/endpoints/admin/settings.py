@@ -59,7 +59,7 @@ def reset_setting(key: str, request: Request, db: Session = Depends(get_db), act
 
 @router.post("/settings/test-email", response_model=Message)
 def test_email(request: Request, db: Session = Depends(get_db), actor: User = Depends(require_admin)):
-    res = email_service.send_broadcast(actor.email, actor.full_name, "PayPulse test e-mail", "If you're reading this, SMTP is configured correctly.", None)
+    res = email_service.send_broadcast(actor.email, actor.full_name, "PAY-PULSE test e-mail", "If you're reading this, SMTP is configured correctly.", None)
     record_audit(db, action="SYSTEM_TEST_EMAIL", resource_type="SYSTEM_SETTING", actor=actor, request=request, metadata={"delivery": res.delivery, "ok": res.ok})
     db.commit()
     if not res.ok:

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { AdminAuditLogItem } from '../../types';
 
 export interface AdminAuditTableProps {

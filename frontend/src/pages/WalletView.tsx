@@ -11,10 +11,7 @@ import { MobileBankingCard } from '../components/wallet/MobileBankingCard';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { useToast } from '../context/ToastContext';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
-import { 
-  Plus, CreditCard as CardHeaderIcon, Landmark, Smartphone, X, 
-  Trash2, Edit3, ShieldCheck, CheckCircle2, Wallet, Layers, Eye, RefreshCw
-} from 'lucide-react';
+import { Plus, CreditCard as CardHeaderIcon, Landmark, Smartphone, X, Trash2, Edit3, ShieldCheck, CheckCircle2, Wallet } from 'lucide-react';
 
 export const WalletView: React.FC = () => {
   const [banks, setBanks] = useState<WalletBank[]>([]);

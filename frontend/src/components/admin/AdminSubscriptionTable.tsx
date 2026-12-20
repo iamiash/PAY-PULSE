@@ -1,5 +1,5 @@
 import React from 'react';
-import { CreditCard, Calendar, Tag, ShieldCheck, RefreshCw } from 'lucide-react';
+import { CreditCard, Calendar, ShieldCheck, RefreshCw } from 'lucide-react';
 import { AdminGlobalSubscriptionItem } from '../../types';
 
 interface AdminSubscriptionTableProps {

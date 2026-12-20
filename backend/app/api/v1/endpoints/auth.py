@@ -136,7 +136,7 @@ def register(request: Request, body: UserRegister, db: Session = Depends(get_db)
     result = email_service.send_welcome(user.email, user.full_name, user.public_id, raw_verify, otp)
 
     notify(
-        db, user, title="Welcome to PayPulse ??",
+        db, user, title="Welcome to PAY-PULSE",
         message=f"Your permanent User ID is {user.public_id}. Add your first subscription to start tracking renewals.",
         category=NotificationCategory.ACCOUNT, action_url="/subscriptions?new=1", respect_inapp_pref=False,
     )

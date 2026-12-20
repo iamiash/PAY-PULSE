@@ -1,6 +1,6 @@
 import React from 'react';
 import { Subscription } from '../../types';
-import { formatCurrency, formatDate } from '../../utils/formatters';
+import { formatDate } from '../../utils/formatters';
 import { RefreshCw, Calendar, CreditCard, Eye, Edit3, Trash2, Layers } from 'lucide-react';
 
 interface Props {

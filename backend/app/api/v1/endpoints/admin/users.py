@@ -443,14 +443,7 @@ def notify_user(
     actor: User = Depends(require_admin),
     target: User = Depends(_target),
 ):
-    """Send a direct notification to one user.
-
-    FIX: this used to take a raw ``Dict[str, Any]`` and call
-    ``NotificationPriority(body.get("priority", "NORMAL"))``. The enum members are
-    lowercase, so the *default* path raised ``ValueError`` and returned HTTP 500.
-    The request is now validated by ``NotifyUserRequest``, which also normalises
-    any casing for backwards compatibility.
-    """
+    """Send a direct notification to one user."""
     u = target
     notify(
         db, u, title=body.title, message=body.message, category=NotificationCategory.SYSTEM,

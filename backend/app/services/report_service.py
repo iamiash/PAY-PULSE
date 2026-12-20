@@ -97,7 +97,7 @@ def build_dataset(db: Session, user: User, report_type: str = "summary", period:
 def render_pdf(ds: Dict[str, Any], db: Session) -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm, topMargin=18 * mm, bottomMargin=16 * mm,
-                            title=f"PayPulse {ds['report_type'].title()} Report", author=settings_service.get(db, "platform.name"))
+                            title=f"PAY-PULSE {ds['report_type'].title()} Report", author=settings_service.get(db, "platform.name"))
     ss = getSampleStyleSheet()
     h1 = ParagraphStyle("h1", parent=ss["Title"], fontName="Helvetica-Bold", fontSize=20, textColor=INK, alignment=0, spaceAfter=2)
     sub = ParagraphStyle("sub", parent=ss["Normal"], fontSize=9, textColor=MUTED)
@@ -243,7 +243,7 @@ def render_xlsx(ds: Dict[str, Any]) -> bytes:
     ws = wb.active
     ws.title = "Summary"
     k = ds["analytics"]["kpis"]
-    ws.append(["PayPulse report", ds["report_type"].title()])
+    ws.append(["PAY-PULSE report", ds["report_type"].title()])
     ws.append(["User", f"{ds['user'].full_name} ({ds['user'].public_id})"])
     ws.append(["Period", f"{ds['period']} ({ds['start']} – {ds['end']})"])
     ws.append(["Generated", ds["generated_at"].strftime("%Y-%m-%d %H:%M %Z")])

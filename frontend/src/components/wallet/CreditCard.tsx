@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { WalletCard } from '../../types';
 import { CardIcons } from '../icons/CardIcons';
-import { ShieldCheck, Eye, EyeOff, Edit3, Trash2, CheckCircle2 } from 'lucide-react';
+import { Eye, Edit3, Trash2, CheckCircle2 } from 'lucide-react';
 
 interface Props {
   card: WalletCard;

@@ -69,7 +69,7 @@ api.interceptors.response.use(
     if (original && isNetworkFailure(error) && canUseFallback() && !original._networkFallbackTried && !isAbsoluteUrl(url)) {
       original._networkFallbackTried = true;
       original.baseURL = API_FALLBACK_URL;
-      console.warn('[PayPulse API] Vite proxy/network failed; retrying via direct FastAPI URL:', API_FALLBACK_URL);
+      console.warn('[PAY-PULSE API] Vite proxy/network failed; retrying via direct FastAPI URL:', API_FALLBACK_URL);
       return api(original);
     }
 

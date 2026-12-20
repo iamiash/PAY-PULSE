@@ -115,6 +115,7 @@ export const AdminSubscriptions: React.FC = () => {
 
     fetchGlobalSubscriptions();
 
+// eslint-disable-next-line react-hooks/exhaustive-deps -- effect inputs are listed; the fetcher intentionally closes over them
   }, [
     userFilter,
     serviceFilter,

@@ -167,7 +167,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
       showToast(`${deletingSub.name} deleted successfully`, 'info');
       setDeletingSub(null);
       fetchSubscriptions();
-    } catch (err) {
+    } catch {
       showToast('Failed to delete subscription', 'error');
     }
   };
@@ -573,7 +573,7 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
         <ConfirmModal
           isOpen={!!deletingSub}
           title={`Delete ${deletingSub.name}?`}
-          message={`This will remove this subscription from your PayPulse records.`}
+          message={`This will remove this subscription from your PAY-PULSE records.`}
           confirmText="Delete"
           onConfirm={handleDeleteConfirm}
           onCancel={() => setDeletingSub(null)}

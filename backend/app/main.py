@@ -1,5 +1,5 @@
 """
-PayPulse API — application factory.
+PAY-PULSE API — application factory.
 
 `create_app()` builds the FastAPI instance so tests and servers can each own
 their own app object. Startup/shutdown lives in `lifespan`: telemetry,

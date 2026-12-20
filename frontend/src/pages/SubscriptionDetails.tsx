@@ -8,11 +8,7 @@ import { subscriptionHistory } from '../utils/billingHistory';
 import { EditSubscriptionModal } from '../components/modals/EditSubscriptionModal';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
-import { 
-  ArrowLeft, Edit3, PauseCircle, PlayCircle, XCircle, Globe, 
-  Mail, Phone, User, DollarSign, Calendar, RefreshCw, CreditCard, 
-  TrendingUp, CheckCircle2, Clock, Sparkles, FileText, ExternalLink
-} from 'lucide-react';
+import { ArrowLeft, Edit3, PauseCircle, PlayCircle, XCircle, Globe, User, DollarSign, RefreshCw, CreditCard, TrendingUp, Clock, ExternalLink } from 'lucide-react';
 
 export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ subscriptionId: propId }) => {
   const { id: routeId } = useParams<{ id: string }>();
@@ -44,6 +40,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
 
   useEffect(() => {
     fetchDetail();
+// eslint-disable-next-line react-hooks/exhaustive-deps -- effect inputs are listed; the fetcher intentionally closes over them
   }, [activeId]);
   useRealtimeRefresh(fetchDetail, /subscription|wallet|billing/i);
 
@@ -100,7 +97,7 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
       showToast(`Subscription status updated to ${newStatus}`, 'success');
       setConfirmAction(null);
       fetchDetail();
-    } catch (err) {
+    } catch {
       showToast('Failed to update subscription status', 'error');
     }
   };

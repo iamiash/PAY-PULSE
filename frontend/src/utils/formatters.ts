@@ -25,7 +25,7 @@ export const formatDate = (dateString?: string): string => {
       day: 'numeric',
       year: 'numeric',
     });
-  } catch (e) {
+  } catch {
     return dateString;
   }
 };
@@ -41,7 +41,7 @@ export const getDaysRemaining = (nextBillingDate?: string): number => {
     target.setHours(0, 0, 0, 0);
     const diffTime = target.getTime() - today.getTime();
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  } catch (e) {
+  } catch {
     return -1;
   }
 };

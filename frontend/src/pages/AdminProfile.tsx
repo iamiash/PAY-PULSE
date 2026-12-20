@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User as UserIcon, ShieldCheck, Key, LogOut, CheckCircle, Lock } from 'lucide-react';
+import { ShieldCheck, Key, CheckCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const AdminProfile: React.FC = () => {
