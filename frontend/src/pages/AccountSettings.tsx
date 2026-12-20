@@ -186,8 +186,8 @@ export const AccountSettings: React.FC = () => {
 
   const handleFinalDeleteAccount = async () => {
     try {
-      await userApi.deleteAccount();
-      showToast('Account deleted permanently.', 'success');
+      const res = await userApi.deleteAccount({ current_password: confirmPassword, confirmation: 'DELETE' });
+      showToast(res.data.message || 'Account deleted.', 'success');
       logout();
       navigate('/login');
     } catch (err) {

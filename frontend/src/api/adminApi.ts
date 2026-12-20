@@ -55,7 +55,7 @@ const normalizeMetrics = (raw: any): AdminDashboardMetrics => ({
   banned_users: cardValue(raw, ['banned_users', 'users_banned', 'banned_accounts']),
   new_users: cardValue(raw, ['new_users', 'users_new', 'new_accounts']),
   active_subscriptions: cardValue(raw, ['active_subscriptions', 'subscriptions_active']),
-  security_alerts: cardValue(raw, ['security_alerts', 'open_security_events', 'unresolved_security_events']),
+  security_alerts: cardValue(raw, ['security_alerts', 'security_open', 'open_security_events', 'unresolved_security_events']),
   failed_logins: cardValue(raw, ['failed_logins']),
   password_resets: cardValue(raw, ['password_resets']),
   email_changes: cardValue(raw, ['email_changes']),

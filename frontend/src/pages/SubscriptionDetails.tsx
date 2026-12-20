@@ -4,6 +4,7 @@ import { subscriptionApi } from '../api/subscriptionApi';
 import { useToast } from '../context/ToastContext';
 import { Subscription } from '../types';
 import { formatCurrency, formatDate } from '../utils/formatters';
+import { subscriptionHistory } from '../utils/billingHistory';
 import { EditSubscriptionModal } from '../components/modals/EditSubscriptionModal';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
@@ -307,8 +308,8 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
             {/* Step 3: Renewed */}
             <div className="relative">
               <div className="absolute -left-[19px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#69DDC9] ring-4 ring-[#171E25]" />
-              <p className="text-xs font-bold text-white">Last Renewed</p>
-              <p className="text-[10px] text-[#B8B8AC]">2026-07-12</p>
+              <p className="text-xs font-bold text-white">Subscribed Since</p>
+              <p className="text-[10px] text-[#B8B8AC]">{formatDate(sub.purchased_date)}</p>
             </div>
 
             {/* Step 4: Next Renewal */}
@@ -333,19 +334,12 @@ export const SubscriptionDetails: React.FC<{ subscriptionId?: number }> = ({ sub
           </div>
 
           <div className="h-40 flex items-end justify-between gap-3 pt-4 px-2">
-            {[
-              { month: 'Jan', cost: sub.cost },
-              { month: 'Feb', cost: sub.cost },
-              { month: 'Mar', cost: sub.cost },
-              { month: 'Apr', cost: sub.cost },
-              { month: 'May', cost: sub.cost },
-              { month: 'Jun', cost: sub.cost },
-            ].map((bar, idx) => (
+            {subscriptionHistory(sub).map((bar, idx) => (
               <div key={idx} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
                 <span className="text-[9px] font-bold text-[#69DDC9] opacity-0 group-hover:opacity-100 transition">
-                  ${bar.cost}
+                  {bar.cost > 0 ? `$${bar.cost}` : '—'}
                 </span>
-                <div className="w-full max-w-[24px] h-[70%] rounded-t-lg bg-gradient-to-t from-[#0D8F81] via-[#4FC1B7] to-[#8AEADB] shadow-md group-hover:brightness-125 transition" />
+                <div className="w-full max-w-[24px] rounded-t-lg bg-gradient-to-t from-[#0D8F81] via-[#4FC1B7] to-[#8AEADB] shadow-md group-hover:brightness-125 transition" style={{ height: `${bar.pct}%` }} />
                 <span className="text-[10px] font-semibold text-[#B8B8AC]">{bar.month}</span>
               </div>
             ))}

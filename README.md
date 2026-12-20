@@ -1,222 +1,202 @@
-# PayPulse — Smart Subscription Tracker & Management Platform
+# PAY-PULSE — Advanced Subscription Management Intelligence
 
-[![Backend](https://img.shields.io/badge/backend-FastAPI%202.0-009688?logo=fastapi&logoColor=white)](#tech-stack)
-[![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-61dafb?logo=react&logoColor=white)](#tech-stack)
-[![Database](https://img.shields.io/badge/database-SQLite%20%2B%20PostgreSQL%2016-003b57?logo=postgresql&logoColor=white)](#tech-stack)
-[![Tests](https://img.shields.io/badge/backend%20tests-29%2F29%20passing-brightgreen)](#testing)
-[![CI](https://github.com/iamiash/PAY-PULSE/actions/workflows/ci.yml/badge.svg)](https://github.com/iamiash/PAY-PULSE/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-blue)](#license)
+PAY-PULSE is a full-stack subscription management platform: users track recurring
+services, budgets, and payment instruments on a realtime dashboard, and
+administrators operate the whole tenant from a role-gated operations suite. The
+backend is FastAPI (Python) with SQLAlchemy and Pydantic v2; the frontend is
+React 18 + TypeScript on Vite with a Tailwind-based dark glass design system.
 
-PayPulse is a full-stack, enterprise-grade web application designed to help users track, manage, and audit digital subscriptions, recurring billing cycles, and saved financial instruments in one unified dashboard — with realtime UI updates, per-category budgets, and a full admin operations suite.
+## Contents
 
----
-
-## Table of Contents
-
-- [Core System Capabilities](#core-system-capabilities)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
+- [Architecture](#architecture)
+- [Security](#security)
+- [REST API](#rest-api)
+- [Validation](#validation)
 - [Quickstart](#quickstart)
-- [Environment Variables](#environment-variables)
+- [Environment variables](#environment-variables)
 - [Testing](#testing)
-- [Documentation Index](#documentation-index)
-- [Screenshots](#screenshots)
-- [Contributing & Workflow](#contributing--workflow)
-- [Roadmap](#roadmap)
+- [Documentation index](#documentation-index)
+- [License](#license)
 
----
-
-## Core System Capabilities
-
-1. **Subscription Lifecycle Management**: Log plan details, billing frequencies (Monthly/Yearly/Semi-Annual), auto-renewal states, active tenure month counters, next billing dates, and associated user email/phone contacts.
-
-2. **Encrypted Financial Wallet**: Store Bank Accounts, Payment Cards (Visa, Mastercard, Amex, Nexus), and Mobile Banking channels (bKash, Nagad, Rocket) with server-side AES Fernet encryption on CVCs and account numbers.
-
-3. **Dynamic Payment Association**: Directly map subscriptions to saved wallet accounts with inline modal creation (`+ Add New`) that preserves form state.
-
-4. **Interactive Analytics & Universal Search**: Clickable dashboard metric cards for rapid list filtering, live auto-complete search with modal inspection, and an automated 7-day renewal notification engine.
-
-5. **Advanced PDF Export Suite**: Export 4 customizable ReportLab PDF reports (Full Complete Summary, Specific Subscription History, Monthly Audit, and Advanced Date-Range Filtered Exports) with server-side filter enforcement.
-
-6. **User Account Security**: Custom avatar uploads/deletions, profile menu popovers with sign-out confirmation modals, and strict Date of Birth (DOB) immutability after registration.
-
-7. **Realtime UI (v2.0)**: WebSocket broadcast layer + `useRealtimeRefresh` hook — every data page (dashboard, subscriptions, wallet, budgets, analytics, admin views) reflects mutations instantly without manual reloads.
-
-8. **Budgets Module (v2.0)**: Per-category spending limits with threshold alerts, progress tracking, and renewal-aware projections.
-
-9. **Admin Operations Suite (v2.0)**: Live system settings editor with type-aware controls, category taxonomy CRUD with usage mapping, broadcast composer with audience targeting & scheduling, security audit tables, and user management with detail modals.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Backend** | Python 3.11+, FastAPI, SQLAlchemy ORM, Pydantic v2, ReportLab (PDF), Cryptography (AES Fernet), Bcrypt, PyJWT |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Axios (with DevTools interceptors), React Router 7 |
-| **Database** | SQLite (dev default) · PostgreSQL 16 via psycopg (production profile) |
-| **Auth** | Stateless JWT Bearer tokens with protected React routes + admin-gated routes |
-| **Realtime** | WebSocket broadcast (backend) + `useRealtimeRefresh` (frontend) |
-
----
-
-## Project Structure
+## Architecture
 
 ```
-PayPulse/
+PAY-PULSE/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # 148 REST endpoints + WebSocket hub
-│   │   ├── core/           # config, security, JWT, encryption
-│   │   ├── db/             # models, session, migrations
-│   │   ├── services/       # business logic (reports, budgets, broadcast, seed)
-│   │   └── main.py
-│   ├── alembic/            # DB migrations
-│   ├── scripts/            # generate_keys.py, ensure_super_admin.py
-│   ├── tests/              # pytest suite (29 tests)
-│   ├── requirements.txt
-│   └── .env.example
+│   │   ├── api/           # FastAPI routers (v1), dependency guards
+│   │   ├── core/          # config, JWT/security helpers, rate limiter, events
+│   │   ├── db/            # models, schemas (Pydantic), migrations (Alembic)
+│   │   ├── services/      # auth, e-mail, analytics, budgets, audit, scheduler
+│   │   └── main.py        # app factory, middleware, router mounting
+│   ├── tests/             # pytest suite (SQLite by default, PostgreSQL optional)
+│   ├── scripts/           # generate_keys.py, ensure_super_admin.py
+│   └── requirements.txt / requirements-dev.txt
 ├── frontend/
-│   ├── src/
-│   │   ├── api/            # axios clients per domain
-│   │   ├── components/     # admin, wallet, subscriptions, modals, icons
-│   │   ├── pages/          # 25+ routes incl. Budgets, AdminBroadcasts
-│   │   ├── hooks/          # useRealtimeRefresh
-│   │   └── context/        # Auth, Notifications, Toasts
-│   ├── package.json
-│   └── .env.example
-├── docs/                   # 22 design & requirements documents
-└── README.md
+│   └── src/
+│       ├── pages/         # routed views (dashboard, analytics, admin, settings)
+│       ├── components/    # UI, modals, sidebars, subscription widgets
+│       ├── api/           # typed axios client, per-domain API modules
+│       ├── context/       # auth session, toasts, websocket refresh
+│       └── styles/        # design-system CSS (glass, buttons, inputs)
+├── docs/                  # 22 design & requirements documents (see index below)
+└── .github/workflows/     # CI: backend lint/type/test + frontend lint/test/build
 ```
 
----
+Data flow is synchronous REST plus a WebSocket channel: mutations publish
+domain events (`subscription.deleted`, `settings.changed`, …) that push live
+refreshes to open dashboards. Reports render server-side (PDF via ReportLab,
+spreadsheets via openpyxl). E-mail goes out over real SMTP when configured;
+with `SMTP_HOST` empty, messages are captured to `backend/static/outbox/` for
+local inspection (see Security for how they are redacted).
+
+Databases: SQLite out of the box, PostgreSQL 16 for production and CI (the
+workflow runs the suite against both).
+
+## Security
+
+The controls below are enforced in code and covered by the test suite:
+
+- **Passwords** are hashed with bcrypt. Registration, password reset, and
+  admin-forced resets all reject passwords longer than 72 bytes (bcrypt's
+  input limit) in addition to strength rules — a longer password must never
+  silently verify against a truncated hash.
+- **E-mail verification is enforced**, not decorative. The platform setting
+  `auth.require_email_verification` (default on) blocks login in
+  `ensure_status_allows_login` and blocks every protected route in the token
+  loader; unverified users cannot obtain usable access. Administrators are
+  exempt so operations are never locked out.
+- **Sessions are server-side.** Access tokens are JWTs, but every request is
+  checked against a refresh-session row that can be revoked; logout revokes
+  the session on the server, and admin actions can force-revoke all of a
+  user's sessions.
+- **Role-based access with peer protection.** Roles are `USER`, `ADMIN`,
+  `SUPER_ADMIN`. Admin endpoints guard the actor/target relationship: nobody
+  acts on themselves, only super-admins act on other super-admins or on
+  administrators — and the rule applies to reads (detail, sessions,
+  drill-downs) as well as writes.
+- **No account enumeration.** `POST /auth/forgot-password` returns an
+  identical generic response for known and unknown addresses (same status,
+  same message), so it cannot be used as an account-existence oracle.
+- **Outbox redaction.** Captured e-mails store metadata only (recipient,
+  subject, timestamp, template name); the rendered body is withheld because
+  reset links, verification codes and temporary passwords must never sit on
+  disk as an alternate secret store. Full bodies are delivered over SMTP only.
+- **Rate limiting** on sensitive endpoints (login, register, forgot/reset
+  password, verification sends) via a FastAPI dependency-based limiter.
+- **Account protection**: failed-login lockout with a timed unlock,
+  suspended/banned/deactivated states checked on every request, and
+  maintenance mode that blocks non-admins.
+- **Wallet secrets** (card numbers, CVCs, account numbers) are encrypted
+  server-side with AES Fernet; API responses expose masked values only.
+- **Account deletion** is a verified soft delete: current password plus an
+  explicit typed confirmation, after which the address is erased and the
+  account is excluded from login and queries.
+- **Input handling** is Pydantic-first: typed request bodies, length bounds,
+  enum validation, date logic, and an error envelope that never leaks
+  internals (stable `error.code` + `request_id`).
+
+## REST API
+
+All application routes are served under `/api/v1` — **179 endpoints** in
+total. Interactive OpenAPI docs are at `/docs` (Swagger) and `/redoc`.
+
+| Group | Prefix | Highlights |
+| --- | --- | --- |
+| Auth | `/auth` | register (e-mail code verification), login (user id or e-mail), admin login, refresh, logout, forgot/reset password, change password, MFA |
+| Users | `/users` | profile read/update, password/e-mail change, avatar, account summary, verified credential deletion |
+| Subscriptions | `/subscriptions` | CRUD, status transitions, trash/restore, payment-source rebinding, search, PDF export variants |
+| Wallet | `/wallet` | encrypted cards/banks/mobile channels, reveal-on-demand, masked listing |
+| Budgets & analytics | `/budgets`, `/analytics`, `/reports` | per-category budgets, aggregates, spending charts, smart-savings opportunities |
+| Notifications | `/notifications` | in-app feed, read state, preferences |
+| Admin | `/admin` | user list/detail with full drill-downs (subscriptions, wallet, sessions, audit, security), status/password/session actions, broadcasts, categories, system health, settings, outbox, security & audit views |
+| Public | `/public` | platform settings and category catalogue without auth |
+
+Counting method: FastAPI route decorators across `backend/app/api` (the
+number moves with real route changes; recompute with
+`grep -rhoE '@[a-z_]+\.(get|post|patch|put|delete)' --include='*.py' app | wc -l`).
+
+## Validation
+
+- **Password fields** (`register`, `reset-password`, admin create/set
+  password): minimum 8 characters, strength policy, confirmation match, and
+  the 72-byte bcrypt cap described above. Login identifiers accept e-mail or
+  public user id.
+- **E-mail fields**: writable addresses are validated as e-mail and
+  lower-cased; serialized user rows type the address as plain `str` because
+  deleted accounts carry an erased value that must not break response
+  models.
+- **Subscriptions**: name bounds, cost ≥ 0, billing-cycle and status enums
+  (serialized to backend casing), purchase/next-billing date relationships,
+  category resolution (create may default; updates only touch the field when
+  the caller supplied it — a status-only PATCH cannot reset price or dates).
+- **Admin operations**: self-action blocked, cross-role guard as described,
+  forced password changes flagged for next login, session revocation
+  validated against live sessions.
+- **Errors**: validation failures return HTTP 422 with field locations;
+  domain failures use a single envelope (`error.code`, `error.message`,
+  `request_id`).
 
 ## Quickstart
 
-### Prerequisites
-- Python **3.11+**
-- Node.js **18+** & npm
-- Docker Desktop with Compose (optional — containerized full stack)
-
-### 1. Backend
+Backend (Python 3.11+):
 
 ```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS/Linux
-
-python -m pip install -r requirements.txt
-
-# generate fresh secrets + admin password candidates
-python scripts/generate_keys.py
-# → copy the printed values into backend/.env (see Environment Variables)
-
-# create database + super admin
-python scripts/ensure_super_admin.py
-
-# run
-uvicorn app.main:app --reload
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+python scripts/generate_keys.py                     # writes SECRET_KEY / ENCRYPTION_KEY
+cp .env.example .env                                # then edit values
+python -m uvicorn app.main:app --reload             # http://127.0.0.1:8000
 ```
 
-Backend: `http://localhost:8000` · Interactive API docs: `http://localhost:8000/docs`
-
-### 2. Frontend
+Frontend (Node 20+):
 
 ```bash
 cd frontend
-npm install
-npm run dev
+npm ci
+npm run dev                                         # http://localhost:3000, proxies /api -> :8000
 ```
 
-App: **http://localhost:3000**
+The seed step creates the super-admin account from `SUPER_ADMIN_*` variables
+on first boot; sign in through the admin login with those credentials.
+For PostgreSQL, point `DATABASE_URL` at your instance and run
+`alembic upgrade head` before starting the API.
 
-Log in with the `SUPER_ADMIN_EMAIL` / `SUPER_ADMIN_PASSWORD` from your `backend/.env` to reach the admin dashboard — or register a regular account for the member experience.
+## Environment variables
 
-### 3. Docker (full stack)
+Set these in `backend/.env` (see `backend/.env.example` for the full list):
 
-```bash
-docker compose up --build
-```
-
-- App: **http://localhost:3000** · API: **http://localhost:8000** (`/docs`)
-- PostgreSQL 16 runs inside the stack; `DATABASE_URL` is set by the compose file
-- First login: `admin@paypulse.app` / `ChangeMe!Admin2026` (dev defaults — override via env)
-- Stop: `docker compose down` (add `-v` to also drop the database volume)
-
----
-
-## Environment Variables
-
-Secrets live **only** in local `.env` files (git-ignored). Templates are committed:
-
-| File | Copy from | Key entries |
-|---|---|---|
-| `backend/.env` | `backend/.env.example` | `SECRET_KEY`, `ENCRYPTION_KEY` (from `generate_keys.py`), `DATABASE_URL` (SQLite default; `postgresql+psycopg://user:pass@localhost:5432/paypulse` for PostgreSQL), `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME`, SMTP_* (leave `SMTP_HOST` empty in dev → emails render to `backend/static/outbox/*.html`) |
-| `frontend/.env` | `frontend/.env.example` | `VITE_API_BASE_URL=/api/v1` |
-
-> ⚠️ Never commit `.env`. The repo's `.gitignore` enforces this.
-
----
+| Variable | Purpose |
+| --- | --- |
+| `SECRET_KEY` | JWT signing key — generate with `scripts/generate_keys.py` |
+| `ENCRYPTION_KEY` | AES Fernet key for wallet secrets — same script |
+| `DATABASE_URL` | `sqlite` default; `postgresql+psycopg://user:pass@localhost:5432/paypulse` for PostgreSQL |
+| `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME` | seeded super-admin |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | real e-mail delivery; empty `SMTP_HOST` → outbox capture |
+| `SCHEDULER_ENABLED` | background jobs (renewal reminders, notification engine) |
 
 ## Testing
 
-```bash
-# backend — 29 tests (auth, subscriptions, wallet, admin)
-cd backend
-python -m pytest
+- **Backend — 38 tests** across four files: auth & verification (13),
+  subscriptions/wallet (8), admin operations & guards (11), e-mail flows
+  including enumeration parity and outbox redaction (6). Run with
+  `python -m pytest` inside `backend/` (SQLite, no external services). CI
+  additionally runs the suite against PostgreSQL 16.
+- **Frontend — 5 tests** (Vitest, formatters/utilities). Run with
+  `npm test` inside `frontend/`.
+- **CI** (GitHub Actions, every push/PR): backend Ruff (required), MyPy
+  (advisory while the codebase is being typed incrementally), pytest on
+  SQLite (required) and PostgreSQL (advisory); frontend lint, tests,
+  typecheck, and production build (all required).
 
-# frontend — type safety + production build
-cd frontend
-npm run typecheck
-npm run build
-```
+## Documentation index
 
----
+Design and requirements documents live in [`docs/`](./docs/00-index.md):
 
-## Documentation Index
-
-Comprehensive system design, requirements, database schemas, and API specifications are in the [`/docs`](./docs/00-index.md) folder:
-
-* **Product Requirements**: [PRD](./docs/08-prd.md) | [User Journey](./docs/10-user-journey.md) | [User Stories](./docs/11-user-stories.md) | [Acceptance Criteria](./docs/12-acceptance-criteria.md)
-* **Software Specifications**: [SRS Summary](./docs/17-srs.md) | [Functional Requirements](./docs/13-functional-requirements.md) | [Non-Functional Requirements](./docs/14-non-functional-requirements.md)
-* **Technical Design**: [System Architecture](./docs/19-system-design.md) | [TDD](./docs/20-tdd.md) | [ERD Diagram](./docs/18-erd.md) | [DFD Diagrams](./docs/16-dfd.md) | [Use Cases](./docs/15-use-cases.md)
-* **Data & API Layer**: [Database Design](./docs/21-database-design.md) | [REST API Specs](./docs/22-api-design.md)
-
----
-
-## Screenshots
-
-| Dashboard | Subscriptions | Wallet |
-|---|---|---|
-| *(add screenshot)* | *(add screenshot)* | *(add screenshot)* |
-
-| Admin Dashboard | Budgets | Broadcasts |
-|---|---|---|
-| *(add screenshot)* | *(add screenshot)* | *(add screenshot)* |
-
----
-
-## Contributing & Workflow
-
-This repo follows a standard issue-driven flow — no direct commits to `main`:
-
-1. **Issue** — every change starts as a ticket (type: Feature / Bug / Task).
-2. **Branch** — `feature/…`, `fix/…`, `docs/…`, `chore/…` off `main`.
-3. **Commit** — Conventional Commits: `feat(scope): …`, `fix(scope): …`.
-4. **Pull Request** — body links the issue (`Closes #N`), review the diff, squash-merge.
-5. **Cleanup** — delete branch, board card auto-moves to Done.
-
----
-
-## Roadmap
-
-- [x] v2.0.0 — audit fixes, realtime refresh, budgets, admin broadcasts, system settings, category taxonomy
-- [ ] v2.1.0 — email/SMS renewal reminders via SMTP, CSV import/export
-- [ ] v2.2.0 — multi-currency support, shared family workspaces
-- [ ] v3.0.0 — PostgreSQL deployment profile, GitHub Actions CI/CD, Docker compose stack
-
----
+- Product: [PRD](./docs/08-prd.md) · [User journey](./docs/10-user-journey.md) · [User stories](./docs/11-user-stories.md) · [Acceptance criteria](./docs/12-acceptance-criteria.md)
+- Specifications: [SRS](./docs/17-srs.md) · [Functional requirements](./docs/13-functional-requirements.md) · [Non-functional requirements](./docs/14-non-functional-requirements.md)
+- Technical design: [System design](./docs/19-system-design.md) · [TDD](./docs/20-tdd.md) · [ERD](./docs/18-erd.md) · [DFD](./docs/16-dfd.md) · [Use cases](./docs/15-use-cases.md)
 
 ## License
 

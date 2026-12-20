@@ -18,9 +18,6 @@ import { AdminMetricCard } from '../components/admin/AdminMetricCard';
 import { AdminDashboardMetrics, AdminDashboardCharts, AdminUserListItem } from '../types';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
 
-const countStatus = (users: AdminUserListItem[], status: string) =>
-  users.filter((u) => String(u.account_status || '').toUpperCase() === status).length;
-
 export const AdminDashboard: React.FC = () => {
   const navigate = useNavigate();
   const [metrics, setMetrics] = useState<AdminDashboardMetrics | null>(null);
@@ -32,24 +29,16 @@ export const AdminDashboard: React.FC = () => {
   const dynamicMetrics = useMemo<AdminDashboardMetrics | null>(() => {
     if (!metrics) return null;
 
-    const totalUsers = users.length || metrics.total_users || 0;
-    const activeUsers = countStatus(users, 'ACTIVE');
-    const suspendedUsers = countStatus(users, 'SUSPENDED');
-    const bannedUsers = countStatus(users, 'BANNED');
-    const pendingUsers = users.filter((u) => ['PENDING', 'PENDING_VERIFICATION'].includes(String(u.account_status || '').toUpperCase())).length;
-    const inactiveUsers = users.filter((u) => {
-      const status = String(u.account_status || '').toUpperCase();
-      return ['INACTIVE', 'DEACTIVATED'].includes(status);
-    }).length;
-
+    // Platform-wide counts come from the backend metrics endpoint; the user
+    // list is page-capped and must never be used to derive totals.
     return {
       ...metrics,
-      total_users: totalUsers,
-      active_users: users.length ? activeUsers : metrics.active_users,
-      inactive_users: users.length ? inactiveUsers : metrics.inactive_users,
-      suspended_users: users.length ? suspendedUsers : metrics.suspended_users,
-      banned_users: users.length ? bannedUsers : metrics.banned_users,
-      new_users: users.length ? pendingUsers : metrics.new_users,
+      total_users: metrics.total_users ?? users.length,
+      active_users: metrics.active_users ?? 0,
+      inactive_users: metrics.inactive_users ?? 0,
+      suspended_users: metrics.suspended_users ?? 0,
+      banned_users: metrics.banned_users ?? 0,
+      new_users: metrics.new_users ?? 0,
     };
   }, [metrics, users]);
 

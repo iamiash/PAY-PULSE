@@ -54,6 +54,15 @@ def _load_user(db: Session, token: str | None, request: Request) -> User:
     if user.account_status == AccountStatus.DEACTIVATED:
         raise ForbiddenError("Your account is deactivated.", code="account_deactivated")
 
+    # e-mail verification gate: pending addresses cannot touch any protected
+    # route while the platform setting requires verification (admins exempt)
+    if (
+        not user.is_admin
+        and not user.email_verified
+        and bool(settings_service.get(db, "auth.require_email_verification"))
+    ):
+        raise ForbiddenError("Please verify your e-mail address to continue.", code="email_unverified")
+
     # maintenance mode blocks non-admins
     if not user.is_admin and bool(settings_service.get(db, "platform.maintenance_mode")):
         raise AppError(str(settings_service.get(db, "platform.maintenance_message")), code="maintenance", status_code=503)

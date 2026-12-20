@@ -396,18 +396,20 @@ def resend_user_id(request: Request, body: ResendUserIdReq, db: Session = Depend
     dependencies=[Depends(rate_limit("3/minute", scope="auth.forgot_password"))],
 )
 def forgot_password(request: Request, body: ForgotPasswordReq, db: Session = Depends(get_db)):
+    minutes = max(1, int(settings.PASSWORD_RESET_TOKEN_HOURS * 60))
+    # Identical response for known and unknown addresses: this endpoint must
+    # not act as an account-enumeration oracle.
+    generic = Message(message=f"If an account exists with that e-mail address, a reset link has been sent. It expires in {minutes} minutes.")
     user = db.query(User).filter(User.email == body.email.lower(), User.deleted_at.is_(None)).first()
     if not user or user.account_status in (AccountStatus.BANNED, AccountStatus.DELETED):
-        # Accurate response: the client named a specific address, so tell it the truth.
-        raise AppError("No account found with that e-mail address.", code="email_not_found", status_code=404)
+        return generic
     raw = _issue_email_token(db, user, EmailTokenPurpose.PASSWORD_RESET, settings.PASSWORD_RESET_TOKEN_HOURS, None, request)
     email_service.send_password_reset(user.email, user.full_name, raw)
     auth_service.record_security_event(db, event_type="PASSWORD_RESET_REQUESTED", severity=SecuritySeverity.LOW,
                                        description="Password reset link requested.", user=user, request=request)
     record_audit(db, action="PASSWORD_RESET_REQUESTED", resource_type="USER", actor=user, request=request)
     db.commit()
-    minutes = max(1, int(settings.PASSWORD_RESET_TOKEN_HOURS * 60))
-    return Message(message=f"Reset link sent. It expires in {minutes} minutes.")
+    return generic
 
 
 @router.post(

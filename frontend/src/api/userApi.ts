@@ -18,7 +18,7 @@ export const userApi = {
   mfaEnable: (code: string) => client.post<{ enabled: boolean; backup_codes: string[] }>('/users/me/mfa/enable', { code }),
   mfaDisable: (current_password: string, code?: string) => client.post<{ message: string }>('/users/me/mfa/disable', { current_password, code }),
   deactivate: (data: VerifyCredentialsReq) => client.post<{ message: string }>('/users/me/deactivate', data),
-  deleteAccount: (data?: any) => client.delete<{ message: string }>('/users/me', { data }),
+  deleteAccount: (data: { current_password: string; confirmation: string }) => client.delete<{ message: string }>('/users/me', { data }),
 };
 
 export default userApi;

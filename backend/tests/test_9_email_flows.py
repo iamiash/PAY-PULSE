@@ -5,6 +5,7 @@ from app.core.security import generate_opaque_token, hash_token, utcnow
 from app.db.database import SessionLocal
 from app.db.models import EmailToken, User
 from app.db.models.user import EmailTokenPurpose
+from app.services.email_service import email_service
 from tests.conftest import USER_PW
 
 
@@ -47,15 +48,36 @@ def test_register_email_code_verifies_account(client):
 
 
 def test_forgot_password_reports_unknown_email(client):
+    # Generic response: unknown addresses must look identical to known ones.
     r = client.post("/api/v1/auth/forgot-password", json={"email": "ghost-never-registered@example.com"})
-    assert r.status_code == 404, r.text
-    assert "No account found" in r.json()["error"]["message"]
+    assert r.status_code == 200, r.text
+    assert "If an account exists" in r.json()["message"]
 
 
 def test_forgot_password_states_three_minute_window(client):
     r = client.post("/api/v1/auth/forgot-password", json={"email": "user@example.com"})
     assert r.status_code == 200, r.text
+    assert "If an account exists" in r.json()["message"]
     assert "3 minutes" in r.json()["message"]
+
+
+def test_forgot_password_identical_response_for_unknown_address(client):
+    known = client.post("/api/v1/auth/forgot-password", json={"email": "user@example.com"})
+    unknown = client.post("/api/v1/auth/forgot-password", json={"email": "ghost-never-registered@example.com"})
+    assert known.status_code == unknown.status_code == 200
+    assert known.json() == unknown.json()
+
+
+def test_outbox_capture_never_stores_message_body(client):
+    r = client.post("/api/v1/auth/forgot-password", json={"email": "user@example.com"})
+    assert r.status_code == 200, r.text
+    files = sorted(email_service.outbox.glob("*.html"), key=lambda p: p.stat().st_mtime)
+    assert files, "forgot-password should capture an outbox entry"
+    content = files[-1].read_text(encoding="utf-8")
+    assert "withheld" in content
+    assert "http" not in content  # no reset link may exist on disk
+    meta = (email_service.outbox / (files[-1].name + ".json")).read_text(encoding="utf-8")
+    assert '"template": "redacted"' in meta
 
 
 def test_reset_token_expiry_window(client):

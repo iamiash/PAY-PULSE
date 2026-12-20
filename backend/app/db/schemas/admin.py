@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Any, Dict, List, Literal
+from typing import Annotated, Any, Dict, List, Literal
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import AfterValidator, BaseModel, EmailStr, Field, field_validator
 
 from app.core.security import validate_password_strength
 from app.db.schemas.auth import UserOut
-from app.db.schemas.common import ORMModel
+from app.db.schemas.common import ORMModel, bcrypt_byte_limit
 
 
 # ------------------------------------------------------------- dashboard
@@ -53,7 +53,8 @@ class AdminUserRow(ORMModel):
     id: int
     user_id: str = Field(alias="public_id")
     full_name: str
-    email: EmailStr
+    # str, not EmailStr: erased accounts hold addresses that no longer parse.
+    email: str
     role: str
     account_status: str
     email_verified: bool
@@ -96,7 +97,7 @@ class AdminUserUpdate(BaseModel):
 class AdminUserCreate(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=120)
     email: EmailStr
-    password: str = Field(..., min_length=8)
+    password: Annotated[str, AfterValidator(bcrypt_byte_limit)] = Field(..., min_length=8)
     role: Literal["USER", "ADMIN", "SUPER_ADMIN"] = "USER"
     send_welcome_email: bool = True
     must_change_password: bool = True
@@ -134,7 +135,7 @@ class AdminBulkUserActionReq(BaseModel):
 
 
 class AdminSetPasswordReq(BaseModel):
-    new_password: str = Field(..., min_length=8)
+    new_password: Annotated[str, AfterValidator(bcrypt_byte_limit)] = Field(..., min_length=8)
     must_change_password: bool = True
     logout_all_sessions: bool = True
 

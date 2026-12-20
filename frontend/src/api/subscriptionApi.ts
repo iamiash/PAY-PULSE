@@ -139,6 +139,46 @@ const toBackendPayload = async (data: Partial<Subscription>) => {
   return payload;
 };
 
+const toUpdatePayload = async (data: Partial<Subscription>) => {
+  // PATCH carries only the fields the caller actually supplied — never
+  // create-time defaults (today's dates, cost 0, first category), so a
+  // status-only update cannot silently reset billing or pricing fields.
+  const payload: any = {};
+  const put = (key: string, value: unknown) => {
+    if (value !== undefined) payload[key] = value;
+  };
+  if (data.name !== undefined) put('name', data.name.trim());
+  put('provider', data.provider?.trim() || undefined);
+  put('logo_url', data.logo_url?.trim() || undefined);
+  put('website', data.website?.trim() || undefined);
+  if (data.category !== undefined || (data as any).category_id !== undefined) {
+    const category_id = (data as any).category_id ?? await resolveCategoryId(data.category);
+    if (category_id != null) payload.category_id = category_id;
+  }
+  put('account_type', data.account_type !== undefined ? normalizeAccountType(data.account_type) : undefined);
+  put('associated_email', data.associated_email?.trim() || undefined);
+  put('username', data.username?.trim() || undefined);
+  put('associated_contact', data.associated_contact?.trim() || undefined);
+  put('account_reference', data.account_reference?.trim() || undefined);
+  put('notes', data.notes?.trim() || undefined);
+  put('plan_type', data.plan_type?.trim() || undefined);
+  put('cost', data.cost !== undefined ? Number(data.cost) : undefined);
+  put('currency', data.currency !== undefined ? String(data.currency).toUpperCase() : undefined);
+  put('billing_cycle', data.billing_cycle !== undefined ? toBackendCycle(data.billing_cycle) : undefined);
+  put('purchased_date', data.purchased_date || undefined);
+  put('next_billing_date', data.next_billing_date || undefined);
+  put('is_trial', data.trial_period !== undefined ? data.trial_period : undefined);
+  put('auto_renewal', data.auto_renewal);
+  put('reminder_enabled', data.reminder_enabled);
+  put('reminder_days', data.reminder_days !== undefined ? normalizeReminderDays(data.reminder_days) : undefined);
+  if ('payment_method_id' in data || 'card_id' in data || 'bank_id' in data || 'mobile_id' in data) {
+    payload.payment_method_id = (data as any).payment_method_id ?? data.card_id ?? data.bank_id ?? data.mobile_id ?? null;
+  }
+  put('status', data.status || undefined);
+  Object.keys(payload).forEach((k) => (payload[k] === undefined || payload[k] === '') && delete payload[k]);
+  return payload;
+};
+
 const getSubscriptions = async (params?: any): Promise<{ data: Subscription[] }> => {
   const res = await client.get<any[] | { items?: any[] }>('/subscriptions', { params });
   return { ...res, data: unwrap(res.data).map(mapSubscription) };
@@ -156,7 +196,7 @@ const createSubscription = async (data: Partial<Subscription>): Promise<{ data: 
 };
 
 const updateSubscription = async (id: number, data: Partial<Subscription>): Promise<{ data: Subscription }> => {
-  const res = await client.patch<any>(`/subscriptions/${id}`, await toBackendPayload(data));
+  const res = await client.patch<any>(`/subscriptions/${id}`, await toUpdatePayload(data));
   return { ...res, data: mapSubscription(res.data) };
 };
 

@@ -1,3 +1,22 @@
+import pytest
+
+from app.api.v1.endpoints.admin.users import _guard_target
+from app.core.exceptions import ForbiddenError
+from app.db.models.user import User, UserRole
+
+
+def test_guard_target_peer_admin_rule():
+    admin_actor = User(id=101, role=UserRole.ADMIN)
+    admin_target = User(id=102, role=UserRole.ADMIN)
+    with pytest.raises(ForbiddenError):
+        _guard_target(admin_actor, admin_target)
+    # a super-admin may act on administrators
+    _guard_target(User(id=103, role=UserRole.SUPER_ADMIN), admin_target)
+    # nobody acts on themselves, regardless of role
+    with pytest.raises(ForbiddenError):
+        _guard_target(admin_actor, admin_actor)
+
+
 def test_user_cannot_access_admin(client, user):
     assert client.get("/api/v1/admin/users", headers=user["headers"]).status_code == 403
 

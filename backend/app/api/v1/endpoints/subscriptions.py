@@ -336,19 +336,14 @@ def mark_used(sub_id: int, request: Request, rating: int | None = Query(None, ge
 
 # ----------------------------------------------------------------- delete
 @router.delete("/{sub_id}", response_model=Message)
-def delete_subscription(sub_id: int, request: Request, hard: bool = False, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def delete_subscription(sub_id: int, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     s = _get_or_404(db, user, sub_id)
     name = s.name
-    if hard:
-        db.delete(s)
-        action = "SUBSCRIPTION_HARD_DELETED"
-    else:
-        s.deleted_at = utcnow()
-        action = "SUBSCRIPTION_DELETED"
-    record_audit(db, action=action, resource_type="SUBSCRIPTION", actor=user, resource_id=sub_id, request=request, before={"name": name})
+    s.deleted_at = utcnow()
+    record_audit(db, action="SUBSCRIPTION_DELETED", resource_type="SUBSCRIPTION", actor=user, resource_id=sub_id, request=request, before={"name": name})
     db.commit()
-    publish("subscription.deleted", user_id=user.id, payload={"id": sub_id, "name": name, "restorable": not hard}, actor_user_id=user.id)
-    return Message(message=f"{name} deleted." + ("" if hard else " You can restore it from Trash within 30 days."))
+    publish("subscription.deleted", user_id=user.id, payload={"id": sub_id, "name": name, "restorable": True}, actor_user_id=user.id)
+    return Message(message=f"{name} deleted. You can restore it from Trash within 30 days.")
 
 
 @router.get("/trash/list", response_model=List[SubscriptionOut])

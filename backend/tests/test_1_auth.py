@@ -13,6 +13,22 @@ def test_register_rejects_weak_password(client):
     assert r.json()["error"]["code"] == "validation_error"
 
 
+def test_register_rejects_password_over_bcrypt_byte_limit(client):
+    long_pw = "a" * 73
+    r = client.post("/api/v1/auth/register", json={"full_name": "Long PW", "email": "longpw@example.com", "password": long_pw, "confirm_password": long_pw, "accept_terms": True})
+    assert r.status_code == 422, r.text
+
+
+def test_email_verification_gate_blocks_pending_users(client, admin):
+    # Register a fresh, never-verified account while the platform default
+    # (verification required) is active: login must be refused until confirmed.
+    r = client.post("/api/v1/auth/register", json={"full_name": "Pending Gate", "email": "pending-gate@example.com", "password": USER_PW, "confirm_password": USER_PW, "accept_terms": True})
+    assert r.status_code == 201, r.text
+    r2 = client.post("/api/v1/auth/login", json={"identifier": "pending-gate@example.com", "password": USER_PW})
+    assert r2.status_code == 403, r2.text
+    assert r2.json()["error"]["code"] == "email_unverified"
+
+
 def test_register_duplicate_email_conflict(client, user):
     r = client.post("/api/v1/auth/register", json={"full_name": "Dup", "email": user["email"], "password": USER_PW, "confirm_password": USER_PW, "accept_terms": True})
     assert r.status_code in (409, 422)

@@ -99,11 +99,30 @@ class EmailService:
             return EmailResult(False, "failed", self.last_error)
 
     def _write_outbox(self, to: str, subject: str, html_body: str, failed: bool = False) -> EmailResult:
+        """Persist an outbox entry with metadata only.
+
+        Outbound mail routinely carries single-use reset/verification tokens, OTPs
+        and temporary passwords; the on-disk copy (Admin -> System Health ->
+        Outbox) must never become an alternate secret store, so the rendered
+        body is withheld. Full bodies are only delivered over SMTP.
+        """
         ts = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
         safe_to = "".join(c if c.isalnum() else "_" for c in to)[:40]
         name = f"{ts}_{'FAILED_' if failed else ''}{safe_to}.html"
-        (self.outbox / name).write_text(html_body, encoding="utf-8")
-        meta = {"to": to, "subject": subject, "at": ts, "failed": failed}
+        preview = (
+            "<!doctype html><html><head><meta charset=\"utf-8\"><title>"
+            + html.escape(subject)
+            + "</title></head><body style=\"font-family:sans-serif;background:#0b1220;color:#e2e8f0;padding:24px\">"
+            + f"<h2 style=\"margin:0 0 8px\">{html.escape(subject)}</h2>"
+            + f"<p style=\"margin:0 0 4px\">To: {html.escape(to)}</p>"
+            + f"<p style=\"margin:0 0 16px;color:#94a3b8\">Captured {ts} (failed={failed})</p>"
+            + "<p style=\"border:1px solid #334155;padding:12px;border-radius:8px\">"
+            + "Message body withheld from the outbox: outbound mail may contain "
+            + "single-use tokens, one-time codes or temporary passwords. "
+            + "Full bodies are only delivered over SMTP.</p></body></html>"
+        )
+        (self.outbox / name).write_text(preview, encoding="utf-8")
+        meta = {"to": to, "subject": subject, "at": ts, "failed": failed, "template": "redacted"}
         (self.outbox / (name + ".json")).write_text(json.dumps(meta), encoding="utf-8")
         log.info("[OUTBOX] %s → %s (%s)", subject, to, name)
         return EmailResult(True, "outbox", name)

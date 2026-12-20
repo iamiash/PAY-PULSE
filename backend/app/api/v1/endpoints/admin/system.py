@@ -63,13 +63,13 @@ def ws_stats():
 
 
 # ==================================================================== OUTBOX
-@router.get("/system/outbox")
+@router.get("/system/outbox", dependencies=[Depends(require_super_admin)])
 def outbox_list(limit: int = 30):
     """E-mails captured on disk while SMTP is unconfigured (or as delivery fallback)."""
     return {"items": email_service.list_outbox(limit=min(max(limit, 1), 100))}
 
 
-@router.get("/system/outbox/{name}")
+@router.get("/system/outbox/{name}", dependencies=[Depends(require_super_admin)])
 def outbox_read(name: str):
     if "/" in name or "\\" in name or ".." in name or not name.endswith(".html"):
         raise AppError("Invalid outbox file name.", code="invalid_name", status_code=400)
