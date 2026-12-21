@@ -187,22 +187,23 @@ Set these in `backend/.env` (see `backend/.env.example` for the full list):
 | `SECRET_KEY` | JWT signing key — generate with `scripts/generate_keys.py` |
 | `ENCRYPTION_KEY` | AES Fernet key for wallet secrets — same script |
 | `DATABASE_URL` | `sqlite` default; `postgresql+psycopg://user:pass@localhost:5432/paypulse` for PostgreSQL |
+| `TRUSTED_PROXY_CIDRS` | Comma-separated reverse-proxy IP/CIDR allowlist for forwarded client-IP headers; empty by default means forwarded headers are ignored. Keep Uvicorn proxy-header rewriting disabled so this application can validate the actual peer first. |
 | `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME` | seeded super-admin |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | real e-mail delivery; empty `SMTP_HOST` → outbox capture |
 | `SCHEDULER_ENABLED` | background jobs (renewal reminders, notification engine) |
 
 ## Testing
 
-- **Backend — 40 tests** across four files, covering auth & verification,
-  subscription/wallet flows, admin operations/guards, and e-mail flows
+- **Backend — 45 tests** across five files, covering auth & verification,
+  subscription/wallet flows, admin operations/guards, e-mail flows, and trusted-proxy IP handling
   including enumeration parity and outbox redaction. Run with
   `python -m pytest` inside `backend/` (SQLite, no external services). CI
-  additionally runs the suite against PostgreSQL 16.
+  requires an Alembic upgrade and the full suite against PostgreSQL 16.
 - **Frontend — 5 tests** (Vitest, formatters/utilities). Run with
   `npm test` inside `frontend/`.
-- **CI** (GitHub Actions, every push/PR): backend Ruff, MyPy, and SQLite
-  pytest are required gates; PostgreSQL pytest remains advisory. Frontend lint, tests,
-  typecheck, and production build (all required).
+- **CI** (GitHub Actions, every push/PR): backend Ruff, MyPy, SQLite pytest,
+  PostgreSQL Alembic upgrade, and PostgreSQL pytest are required gates. Frontend
+  lint, tests, typecheck, and production build are also required.
 
 ## Documentation index
 

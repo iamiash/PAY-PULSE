@@ -48,11 +48,14 @@ jobs:
         run: python -m mypy app
       - name: Pytest (SQLite)
         run: python -m pytest -q
+      - name: Alembic upgrade (PostgreSQL)
+        env:
+          DATABASE_URL: postgresql+psycopg://paypulse:paypulse@localhost:5432/paypulse_test
+        run: alembic upgrade head
       - name: Pytest (PostgreSQL)
         env:
           TEST_DATABASE_URL: postgresql+psycopg://paypulse:paypulse@localhost:5432/paypulse_test
         run: python -m pytest -q
-        continue-on-error: true
 
   frontend:
     name: Frontend (type-check, build)
