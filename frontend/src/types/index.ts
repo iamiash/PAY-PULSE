@@ -189,7 +189,7 @@ export interface AnalyticsMetrics {
     name: string;
     cost: number;
     category: string;
-  };
+  } | null;
   active_subscriptions_count: number;
   potential_savings: number;
 }
@@ -198,12 +198,12 @@ export interface SmartSavingsData {
   similar_subscriptions: {
     category: string;
     items: string[];
-  };
+  } | null;
   high_cost_subscriptions: {
     top_count: number;
     percentage_of_total: number;
     top_names: string[];
-  };
+  } | null;
   annual_billing_opportunity: {
     estimated_annual_savings: number;
   };
@@ -224,8 +224,8 @@ export interface AnalyticsResponse {
 
 // Normalised analytics response returned by the reportApi adapter.
 export interface ReportApiResponse {
-  data: AnalyticsResponse & { raw?: { analytics: any; savings: any } };
-  [key: string]: any;
+  data: AnalyticsResponse & { raw?: { analytics: unknown; savings: unknown } };
+  [key: string]: unknown;
 }
 
 export interface PdfReportFilterPayload {
@@ -495,7 +495,7 @@ export interface LoginResponse {
   token_type?: string;
   expires_in?: number;
   session_id?: string;
-  user: User;
+  user: import('../api/types').UserOut;
   mfa_required?: boolean;
   message?: string;
 }

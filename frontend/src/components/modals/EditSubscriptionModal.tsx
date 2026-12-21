@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { subscriptionApi } from '../../api/subscriptionApi';
+import { getApiErrorMessage } from '../../api/errors';
 import { walletApi } from '../../api/walletApi';
 import { Subscription, WalletBank, WalletCard, WalletMobile } from '../../types';
 import { useToast } from '../../context/ToastContext';
@@ -88,7 +89,7 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
         setBanks(bRes.data);
         setMobiles(mRes.data);
       }).catch(console.error);
-      subscriptionApi.categories().then((cats) => setCategoryOptions((cats as any[]).filter((c) => c.is_active !== false))).catch(() => {});
+      subscriptionApi.categories().then((cats) => setCategoryOptions((cats as { id: number; name: string; is_active?: boolean }[]).filter((category) => category.is_active !== false))).catch(() => {});
       subscriptionApi.currencies().then(setCurrencyOptions).catch(() => {});
     }
   }, [isOpen, subscription]);
@@ -149,8 +150,8 @@ export const EditSubscriptionModal: React.FC<EditSubscriptionModalProps> = ({
       onSuccess();
       onClose();
       setShowConfirm(false);
-    } catch (err: any) {
-      setErrorMessage(err.response?.data?.detail || 'Failed to update subscription');
+    } catch (err: unknown) {
+      setErrorMessage(getApiErrorMessage(err, 'Failed to update subscription'));
       setShowConfirm(false);
     }
   };

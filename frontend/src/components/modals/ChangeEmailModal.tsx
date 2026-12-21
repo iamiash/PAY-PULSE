@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Lock, Mail } from 'lucide-react';
 import { userApi } from '../../api/userApi';
+import { getApiErrorMessage } from '../../api/errors';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -50,8 +51,8 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({ isOpen, onCl
       setCurrentPassword('');
       setNewEmail('');
       setConfirmNewEmail('');
-    } catch (err: any) {
-      showToast(err.response?.data?.detail || 'Failed to update email address', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err, 'Failed to update email address'), 'error');
     } finally {
       setIsSubmitting(false);
     }

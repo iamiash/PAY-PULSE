@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { walletApi } from '../../api/walletApi';
+import { getApiErrorMessage } from '../../api/errors';
 import { useToast } from '../../context/ToastContext';
 import { ConfirmModal } from '../common/ConfirmModal';
 import { X, Landmark, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -41,15 +42,8 @@ export const AddBankModal: React.FC<{ isOpen: boolean; onClose: () => void; onSu
       onSuccess();
       onClose();
       setShowConfirm(false);
-    } catch (err: any) {
-      const detail = err.response?.data?.detail;
-      if (typeof detail === 'string') {
-        setErrorMessage(detail);
-      } else if (Array.isArray(detail)) {
-        setErrorMessage(detail.map((d: any) => d.msg || JSON.stringify(d)).join(' | '));
-      } else {
-        setErrorMessage('Failed to save bank account');
-      }
+    } catch (err: unknown) {
+      setErrorMessage(getApiErrorMessage(err, 'Failed to save bank account'));
       setShowConfirm(false);
     }
   };

@@ -16,7 +16,7 @@ const MONTH_LABEL = (y: number, m: number) =>
 export const Renewals: React.FC = () => {
   const today = new Date();
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
-  const [summary, setSummary] = useState<Record<string, any> | null>(null);
+  const [summary, setSummary] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [year, setYear] = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth());
@@ -31,7 +31,7 @@ export const Renewals: React.FC = () => {
         userApi.summary().catch(() => null),
       ]);
       setSubscriptions(subsRes.data);
-      setSummary((summaryRes as any)?.data ?? null);
+      setSummary(summaryRes?.data ?? null);
     } catch (err) {
       console.error('Failed to load renewals data', err);
     } finally {
@@ -43,7 +43,7 @@ export const Renewals: React.FC = () => {
   useRealtimeRefresh(fetchRenewals, /subscription|wallet|billing/i);
 
   // KPI figures — all from live endpoints, converted to the viewer's currency.
-  const currency = summary?.currency || 'BDT';
+  const currency = typeof summary?.currency === 'string' ? summary.currency : 'BDT';
   const dueThisWeekTotal = Number(summary?.upcoming_7d_amount ?? 0);
   const dueThisMonthTotal = Number(summary?.monthly_spend ?? 0);
   const next30DaysCount = useMemo(() => {

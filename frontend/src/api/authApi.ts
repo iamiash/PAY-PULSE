@@ -41,7 +41,7 @@ export const authApi = {
     if (res.data?.access_token) {
       tokenStorage.setAuth({
         accessToken: res.data.access_token,
-        user: res.data.user as any,
+        user: res.data.user,
       });
     }
     return res;
@@ -50,7 +50,7 @@ export const authApi = {
   adminLogin: async (data: LoginPayload) => {
     const res = await client.post<LoginResponse>('/auth/admin/login', normalizeLoginPayload(data));
     if (res.data?.access_token) {
-      tokenStorage.setAuth({ accessToken: res.data.access_token, user: res.data.user as any });
+      tokenStorage.setAuth({ accessToken: res.data.access_token, user: res.data.user });
     }
     return res;
   },

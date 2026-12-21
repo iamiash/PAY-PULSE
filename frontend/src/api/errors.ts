@@ -25,13 +25,29 @@ export const getApiErrorCode = (error: unknown): string | undefined => {
   return undefined;
 };
 
+interface ValidationIssue {
+  msg?: unknown;
+  message?: unknown;
+  loc?: unknown;
+  field?: unknown;
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+const asValidationIssue = (value: unknown): ValidationIssue =>
+  isRecord(value) ? value : {};
+
 export const getApiErrorMessage = (error: unknown, fallback = 'Something went wrong. Please try again.'): string => {
   if (axios.isAxiosError(error)) {
     const data = error.response?.data;
     if (isApiErrorEnvelope(data)) return data.error.message || fallback;
     if (typeof data?.detail === 'string') return data.detail;
     if (Array.isArray(data?.detail)) {
-      return data.detail.map((d: any) => d?.msg || d?.message).filter(Boolean).join('\n') || fallback;
+      return data.detail.map((value: unknown) => {
+        const issue = asValidationIssue(value);
+        return typeof issue.msg === 'string' ? issue.msg : typeof issue.message === 'string' ? issue.message : '';
+      }).filter(Boolean).join('\n') || fallback;
     }
     if (typeof data?.message === 'string') return data.message;
     if (error.message) return error.message;
@@ -56,9 +72,12 @@ export const getApiValidationErrors = (error: unknown): Record<string, string> =
   }
 
   if (Array.isArray(data?.detail)) {
-    data.detail.forEach((d: any) => {
-      const key = Array.isArray(d.loc) ? d.loc[d.loc.length - 1] : d.field;
-      if (key) out[String(key)] = d.msg || d.message || 'Invalid value';
+    data.detail.forEach((value: unknown) => {
+      const issue = asValidationIssue(value);
+      const location = Array.isArray(issue.loc) ? issue.loc : [];
+      const key = location.length > 0 ? location[location.length - 1] : issue.field;
+      const message = typeof issue.msg === 'string' ? issue.msg : typeof issue.message === 'string' ? issue.message : 'Invalid value';
+      if (key !== undefined && key !== null) out[String(key)] = message;
     });
   }
   return out;
