@@ -36,27 +36,27 @@ export const Analytics: React.FC = () => {
   useRealtimeRefresh(() => { fetchAnalytics(); }, /subscription|analytics|wallet/i);
 
   // Neutral placeholders while data loads — never fabricated figures.
-  const metrics = analyticsData?.metrics || ({
+  const metrics: AnalyticsResponse['metrics'] = analyticsData?.metrics ?? {
     total_spending: 0,
     average_monthly_spending: 0,
     highest_subscription: null,
     active_subscriptions_count: 0,
-    potential_savings: 0
-  } as any);
+    potential_savings: 0,
+  };
 
-  const charts = analyticsData?.charts || ({
+  const charts: AnalyticsResponse['charts'] = analyticsData?.charts ?? {
     spending_over_time: [],
     spending_by_category: [],
     billing_cycle_distribution: [],
-    payment_source_distribution: []
-  } as any);
+    payment_source_distribution: [],
+  };
 
-  const smartSavings = analyticsData?.smart_savings || ({
+  const smartSavings: AnalyticsResponse['smart_savings'] = analyticsData?.smart_savings ?? {
     similar_subscriptions: null,
     high_cost_subscriptions: null,
     annual_billing_opportunity: { estimated_annual_savings: 0 },
-    upcoming_spending_30_days: 0
-  } as any);
+    upcoming_spending_30_days: 0,
+  };
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 text-[#F1F5F9] page-transition pb-12">

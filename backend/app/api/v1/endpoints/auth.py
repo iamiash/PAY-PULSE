@@ -33,7 +33,6 @@ from app.db.schemas import (
     Message,
     PasswordStrengthOut,
     PasswordStrengthReq,
-    RefreshRequest,
     RegistrationResponse,
     ResendUserIdReq,
     ResendVerificationReq,
@@ -56,18 +55,24 @@ router = APIRouter()
 def _set_refresh_cookie(response: Response, token: str) -> None:
     response.set_cookie(
         key=settings.REFRESH_COOKIE_NAME, value=token, httponly=True, secure=settings.COOKIE_SECURE,
-        samesite=settings.COOKIE_SAMESITE, max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400, path=f"{settings.API_V1_STR}/auth",
+        samesite=settings.COOKIE_SAMESITE, max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400, path=settings.API_V1_STR,
     )
 
 
 def _clear_refresh_cookie(response: Response) -> None:
-    response.delete_cookie(settings.REFRESH_COOKIE_NAME, path=f"{settings.API_V1_STR}/auth")
+    response.delete_cookie(settings.REFRESH_COOKIE_NAME, path=settings.API_V1_STR)
+
+
+def _validate_cookie_request_origin(request: Request) -> None:
+    origin = request.headers.get("origin")
+    if origin and origin not in settings.cors_origins:
+        raise ForbiddenError("Request origin is not allowed.", code="origin_not_allowed")
 
 
 def _token_pair(access: str, refresh: str, sess: RefreshSession, user: User, response: Response) -> TokenPair:
     _set_refresh_cookie(response, refresh)
     return TokenPair(
-        access_token=access, expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60, refresh_token=refresh,
+        access_token=access, expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         session_id=sess.session_id, user=UserOut.model_validate(user),
     )
 
@@ -174,7 +179,8 @@ def password_strength(body: PasswordStrengthReq):
     dependencies=[Depends(rate_limit(AUTH_LIMIT, scope="auth.login"))],
 )
 def login(request: Request, response: Response, body: LoginRequest, db: Session = Depends(get_db)):
-    user = auth_service.authenticate(db, body.identifier, body.password, request)
+    identifier = body.identifier or body.user_id or body.email or ""
+    user = auth_service.authenticate(db, identifier, body.password, request)
     auth_service.verify_mfa_if_required(db, user, body.mfa_code)
     auth_service.ensure_preferences(db, user)
     access, refresh, sess = auth_service.create_session(db, user, request, body.device_label)
@@ -192,15 +198,16 @@ def login(request: Request, response: Response, body: LoginRequest, db: Session 
 )
 def admin_login(request: Request, response: Response, body: LoginRequest, db: Session = Depends(get_db)):
     """Isolated admin sign-in: rejects non-admins before password verification leaks anything."""
-    user = auth_service.find_user_by_identifier(db, body.identifier)
+    identifier = body.identifier or body.user_id or body.email or ""
+    user = auth_service.find_user_by_identifier(db, identifier)
     if not user or not user.is_admin:
         auth_service.record_security_event(
             db, event_type="ADMIN_LOGIN_DENIED", severity=SecuritySeverity.MEDIUM,
-            description="Admin console sign-in attempted with a non-admin identifier.", identifier=body.identifier[:254], request=request,
+            description="Admin console sign-in attempted with a non-admin identifier.", identifier=identifier[:254], request=request,
         )
         db.commit()
         raise UnauthorizedError("Invalid administrator credentials.", code="invalid_credentials")
-    user = auth_service.authenticate(db, body.identifier, body.password, request)
+    user = auth_service.authenticate(db, identifier, body.password, request)
     auth_service.verify_mfa_if_required(db, user, body.mfa_code)
     auth_service.ensure_preferences(db, user)
     access, refresh, sess = auth_service.create_session(db, user, request, body.device_label or "Admin console")
@@ -224,8 +231,9 @@ def oauth_token(request: Request, response: Response, form: OAuth2PasswordReques
 
 # ----------------------------------------------------------------- refresh
 @router.post("/refresh", response_model=TokenPair)
-def refresh(request: Request, response: Response, body: RefreshRequest | None = None, db: Session = Depends(get_db)):
-    raw = (body.refresh_token if body and body.refresh_token else None) or request.cookies.get(settings.REFRESH_COOKIE_NAME)
+def refresh(request: Request, response: Response, db: Session = Depends(get_db)):
+    _validate_cookie_request_origin(request)
+    raw = request.cookies.get(settings.REFRESH_COOKIE_NAME)
     if not raw:
         raise UnauthorizedError("No refresh token.", code="refresh_missing")
     access, new_raw, user, sess = auth_service.rotate_refresh(db, raw, request)

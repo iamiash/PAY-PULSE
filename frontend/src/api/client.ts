@@ -1,4 +1,4 @@
-import axios, { AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, AxiosHeaders, AxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
 import tokenStorage from './tokenStorage';
 import type { TokenPair } from './types';
 
@@ -37,17 +37,11 @@ let refreshPromise: Promise<TokenPair> | null = null;
 
 const refreshAccessToken = async (): Promise<TokenPair> => {
   if (!refreshPromise) {
-    const refreshToken = tokenStorage.getRefreshToken();
     refreshPromise = api
-      .post<TokenPair>('/auth/refresh', refreshToken ? { refresh_token: refreshToken } : {}, { _skipAuthRefresh: true } as AxiosRequestConfig)
+      .post<TokenPair>('/auth/refresh', {}, { _skipAuthRefresh: true } as AxiosRequestConfig)
       .then((res) => {
         const data = res.data;
-        tokenStorage.setAuth({
-          accessToken: data.access_token,
-          refreshToken: data.refresh_token,
-          sessionId: data.session_id,
-          user: data.user,
-        });
+        tokenStorage.setAuth({ accessToken: data.access_token, user: data.user });
         window.dispatchEvent(new CustomEvent('paypulse:auth-refreshed', { detail: data }));
         return data;
       })
@@ -75,13 +69,13 @@ api.interceptors.response.use(
 
     if (
       status === 401 && original && !original._retry && !original._skipAuthRefresh &&
-      !isAuthRefreshRequest(url) && !isAuthBootstrapRequest(url) && tokenStorage.getRefreshToken()
+      !isAuthRefreshRequest(url) && !isAuthBootstrapRequest(url)
     ) {
       original._retry = true;
       try {
         const pair = await refreshAccessToken();
-        (original.headers as any) = original.headers || {};
-        (original.headers as any).Authorization = `Bearer ${pair.access_token}`;
+        original.headers = AxiosHeaders.from(original.headers);
+        original.headers.set('Authorization', `Bearer ${pair.access_token}`);
         return api(original);
       } catch (refreshError) {
         tokenStorage.clear();

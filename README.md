@@ -67,8 +67,9 @@ The controls below are enforced in code and covered by the test suite:
   `ensure_status_allows_login` and blocks every protected route in the token
   loader; unverified users cannot obtain usable access. Administrators are
   exempt so operations are never locked out.
-- **Sessions are server-side.** Access tokens are JWTs, but every request is
-  checked against a refresh-session row that can be revoked; logout revokes
+- **Sessions are server-side.** Access tokens are short-lived JWTs held in
+  browser memory; refresh tokens are set only in an HttpOnly cookie. Protected
+  requests are checked against a revocable refresh-session row; logout revokes
   the session on the server, and admin actions can force-revoke all of a
   user's sessions.
 - **Role-based access with peer protection.** Roles are `USER`, `ADMIN`,
@@ -99,8 +100,11 @@ The controls below are enforced in code and covered by the test suite:
 
 ## REST API
 
-All application routes are served under `/api/v1` — **179 endpoints** in
-total. Interactive OpenAPI docs are at `/docs` (Swagger) and `/redoc`.
+Application HTTP operations are served under `/api/v1`. The current generated
+OpenAPI schema contains **150 HTTP operations across 126 paths**; this count
+excludes the realtime WebSocket channel and schema-hidden helpers. Generate the
+count from the running app with `python scripts/count_api_operations.py`.
+Interactive OpenAPI docs are at `/docs` (Swagger) and `/redoc`.
 
 | Group | Prefix | Highlights |
 | --- | --- | --- |
@@ -151,7 +155,7 @@ cp .env.example .env                                # then edit values
 python -m uvicorn app.main:app --reload             # http://127.0.0.1:8000
 ```
 
-Frontend (Node 20+):
+Frontend (Node 22.12+; matches the Vitest runtime requirement):
 
 ```bash
 cd frontend
@@ -183,23 +187,23 @@ Set these in `backend/.env` (see `backend/.env.example` for the full list):
 | `SECRET_KEY` | JWT signing key — generate with `scripts/generate_keys.py` |
 | `ENCRYPTION_KEY` | AES Fernet key for wallet secrets — same script |
 | `DATABASE_URL` | `sqlite` default; `postgresql+psycopg://user:pass@localhost:5432/paypulse` for PostgreSQL |
+| `TRUSTED_PROXY_CIDRS` | Comma-separated reverse-proxy IP/CIDR allowlist for forwarded client-IP headers; empty by default means forwarded headers are ignored. Keep Uvicorn proxy-header rewriting disabled so this application can validate the actual peer first. |
 | `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME` | seeded super-admin |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | real e-mail delivery; empty `SMTP_HOST` → outbox capture |
 | `SCHEDULER_ENABLED` | background jobs (renewal reminders, notification engine) |
 
 ## Testing
 
-- **Backend — 38 tests** across four files: auth & verification (13),
-  subscriptions/wallet (8), admin operations & guards (11), e-mail flows
-  including enumeration parity and outbox redaction (6). Run with
+- **Backend — 45 tests** across five files, covering auth & verification,
+  subscription/wallet flows, admin operations/guards, e-mail flows, and trusted-proxy IP handling
+  including enumeration parity and outbox redaction. Run with
   `python -m pytest` inside `backend/` (SQLite, no external services). CI
-  additionally runs the suite against PostgreSQL 16.
+  requires an Alembic upgrade and the full suite against PostgreSQL 16.
 - **Frontend — 5 tests** (Vitest, formatters/utilities). Run with
   `npm test` inside `frontend/`.
-- **CI** (GitHub Actions, every push/PR): backend Ruff (required), MyPy
-  (advisory while the codebase is being typed incrementally), pytest on
-  SQLite (required) and PostgreSQL (advisory); frontend lint, tests,
-  typecheck, and production build (all required).
+- **CI** (GitHub Actions, every push/PR): backend Ruff, MyPy, SQLite pytest,
+  PostgreSQL Alembic upgrade, and PostgreSQL pytest are required gates. Frontend
+  lint, tests, typecheck, and production build are also required.
 
 ## Documentation index
 

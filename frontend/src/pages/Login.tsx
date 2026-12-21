@@ -48,7 +48,7 @@ export const Login: React.FC = () => {
         res = await authApi.login(payload);
       }
 
-      login(res.data.access_token, res.data.user, res.data.refresh_token, res.data.session_id);
+      login(res.data.access_token, res.data.user);
       showToast('Signed in successfully!', 'success');
       const role = String(res.data.user.role || '').toUpperCase();
       navigate(role === 'ADMIN' || role === 'SUPER_ADMIN' ? '/admin/dashboard' : '/dashboard', { replace: true });

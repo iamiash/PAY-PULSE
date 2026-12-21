@@ -163,7 +163,6 @@ class TokenPair(BaseModel):
     access_token: str
     token_type: str = "bearer"
     expires_in: int  # seconds
-    refresh_token: str | None = None  # also set as httpOnly cookie
     session_id: str
     user: UserOut
     mfa_required: bool = False
@@ -173,10 +172,6 @@ class MfaChallenge(BaseModel):
     mfa_required: bool = True
     challenge_token: str
     message: str = "Enter the 6-digit code from your authenticator app."
-
-
-class RefreshRequest(BaseModel):
-    refresh_token: str | None = None  # falls back to cookie
 
 
 class ForgotPasswordReq(BaseModel):

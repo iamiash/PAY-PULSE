@@ -82,7 +82,7 @@ def build_dataset(db: Session, user: User, report_type: str = "summary", period:
     if subscription_id:
         eq = eq.filter_by(subscription_id=subscription_id)
     events = eq.order_by(BillingEvent.billed_on.desc()).all()
-    tx = [{"date": e.billed_on, "subscription": e.subscription.name if e.subscription else "", "type": e.event_type.value, "amount": float(e.amount), "currency": e.currency,
+    tx: List[Dict[str, Any]] = [{"date": e.billed_on, "subscription": e.subscription.name if e.subscription else "", "type": e.event_type.value, "amount": float(e.amount), "currency": e.currency,
            "converted": round(conv(e.amount, e.currency), 2), "source": e.source, "note": e.note or "", "payment": e.subscription.payment_method.label if e.subscription and e.subscription.payment_method else ""} for e in events]
     analytics = an.user_analytics(db, user, period, start, end)
     live = [r for r in rows if r["status"] in ("ACTIVE", "TRIAL")]
@@ -90,7 +90,7 @@ def build_dataset(db: Session, user: User, report_type: str = "summary", period:
     return {"report_type": report_type, "period": label, "start": p_start, "end": p_end, "currency": cur, "generated_at": _now_local(user), "user": user,
             "subscriptions": rows, "transactions": tx, "analytics": analytics, "upcoming": upcoming,
             "totals": {"count": len(rows), "active": len(live), "monthly": round(sum(r["monthly"] for r in live), 2), "yearly": round(sum(r["monthly"] for r in live) * 12, 2),
-                       "period_spend": round(sum(t["converted"] for t in tx if t["type"] in ("CHARGE", "RENEWAL", "TRIAL_CONVERTED")), 2)}}
+                       "period_spend": round(sum(float(t["converted"]) for t in tx if str(t["type"]) in {event.value for event in an.PAID}), 2)}}
 
 
 # -------------------------------------------------------------------- PDF
@@ -241,7 +241,10 @@ def render_xlsx(ds: Dict[str, Any]) -> bytes:
         ws.auto_filter.ref = ws.dimensions
 
     ws = wb.active
-    ws.title = "Summary"
+    if ws is None:
+        ws = wb.create_sheet("Summary")
+    else:
+        ws.title = "Summary"
     k = ds["analytics"]["kpis"]
     ws.append(["PAY-PULSE report", ds["report_type"].title()])
     ws.append(["User", f"{ds['user'].full_name} ({ds['user'].public_id})"])

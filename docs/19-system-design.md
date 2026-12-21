@@ -12,13 +12,15 @@
 Access tokens are short-lived JWTs carrying the session id (`sid`); refresh tokens rotate on `/auth/refresh`. Every protected request resolves the token to a live `RefreshSession` row — revoked, expired, or force-logged-out sessions fail immediately regardless of JWT validity. Account status (banned/suspended/deactivated), failed-login lockout, maintenance mode, and the `auth.require_email_verification` gate are all enforced in the same dependency. Roles are `USER` / `ADMIN` / `SUPER_ADMIN`; admin endpoints additionally guard the actor/target pair on reads and writes.
 
 ### Realtime
-Mutations publish domain events (`subscription.*`, `notification.*`, `settings.changed`, …) over a WebSocket channel; the React client debounces them into table/chart refreshes through `useRealtimeRefresh`.
+Mutations publish domain events (`subscription.*`, `notification.*`, `settings.changed`, …) over `/api/v1/ws`; the React client refreshes affected views and retains a polling fallback for notifications. The WebSocket authenticates with the HttpOnly refresh-session cookie and never accepts a bearer token in the URL. The cookie path covers the versioned API so it is sent on the socket handshake. Pending/unverified, revoked, expired, and disabled accounts are rejected.
+
+**Deployment topology constraint:** APScheduler and WebSocket connection fan-out are process-local. Until a shared scheduler lease/job worker and event broker are added, deploy exactly one API process/replica; adding workers or replicas can duplicate scheduled jobs and split live event delivery. The Docker image therefore starts one Uvicorn worker. Horizontal scaling requires a separate tested architecture change.
 
 ### Persistence
-SQLAlchemy ORM with Alembic migrations. SQLite by default for development and the required CI job; PostgreSQL 16 (compose service `db`, plus a dedicated CI service container) for production and the advisory second pytest run.
+SQLAlchemy ORM with Alembic migrations. SQLite is used for development and a required CI suite. PostgreSQL 16 is used for production and a required CI migration-upgrade and pytest suite.
 
 ### CI (GitHub Actions — `.github/workflows/ci.yml`)
-On every push to `main` and every pull request: **Backend** — Ruff (hard gate), MyPy (advisory while typing is incremental), pytest on SQLite (hard gate), pytest on PostgreSQL (advisory). **Frontend** — lint, Vitest, `tsc --noEmit`, production build (all hard gates).
+On every push to `main` and every pull request: **Backend** — Ruff, MyPy, pytest on SQLite, Alembic upgrade on PostgreSQL, and pytest on PostgreSQL are hard gates. **Frontend** — lint, Vitest, `tsc --noEmit`, and production build are hard gates.
 
 ### Docker (`docker-compose.yml`)
 Three services: `db` (postgres:16-alpine with healthcheck), `backend` (builds `backend/Dockerfile`, runs `alembic upgrade head` then uvicorn on :8000, `DATABASE_URL` pointed at `db`), `frontend` (builds `frontend/Dockerfile`, Vite dev server on :3000 proxying `/api` to the backend container). `docker compose up --build` brings the whole stack up.

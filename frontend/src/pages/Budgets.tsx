@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Target, Plus, Pencil, Trash2, AlertTriangle, Wallet as WalletIcon, TrendingUp, X } from 'lucide-react';
 import { budgetApi } from '../api/budgetApi';
+import { getApiErrorMessage } from '../api/errors';
 import { subscriptionApi } from '../api/subscriptionApi';
 import { userApi } from '../api/userApi';
 import type { BudgetOut, CategoryOut } from '../api/types';
@@ -40,7 +41,8 @@ export const Budgets: React.FC = () => {
       ]);
       setBudgets(b);
       setCategories(cats as CategoryOut[]);
-      if ((prefs as any)?.data?.currency) setCurrency((prefs as any).data.currency);
+      const preferredCurrency = prefs?.data?.currency;
+      if (typeof preferredCurrency === 'string') setCurrency(preferredCurrency);
     } catch {
       showToast('Could not load budgets.', 'error');
     } finally {
@@ -93,8 +95,8 @@ export const Budgets: React.FC = () => {
       }
       setModalOpen(false);
       await load();
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Could not save budget.', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err, 'Could not save budget.'), 'error');
     } finally {
       setSaving(false);
     }

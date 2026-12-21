@@ -36,9 +36,9 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
   const [currencyFilter, setCurrencyFilter] = useState<string>('All');
   const [autoRenewalFilter, setAutoRenewalFilter] = useState<string>('All');
 
-  const [sortBy, setSortBy] = useState<
-    'newest' | 'oldest' | 'highest_cost' | 'lowest_cost' | 'nearest_renewal' | 'alphabetical'
-  >('nearest_renewal');
+  const sortOptions = ['newest', 'oldest', 'highest_cost', 'lowest_cost', 'nearest_renewal', 'alphabetical'] as const;
+  type SortOption = (typeof sortOptions)[number];
+  const [sortBy, setSortBy] = useState<SortOption>('nearest_renewal');
 
   const fetchSubscriptions = async () => {
     try {
@@ -211,7 +211,10 @@ export const Subscriptions: React.FC<{ selectedSearchSub?: Subscription | null }
           <div className="relative">
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (sortOptions.some((option) => option === value)) setSortBy(value as SortOption);
+              }}
               className="bg-[#171E25] border border-[#4FC1B7]/30 rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#69DDC9] appearance-none cursor-pointer"
             >
               <option value="nearest_renewal">Sort: Nearest Renewal</option>

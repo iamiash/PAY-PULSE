@@ -51,7 +51,8 @@ def test_admin_actions_audit_and_force_logout(client, admin, user):
     assert logs["meta"]["total"] >= 1
     r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": "Str0ng!Pass2026"})
     user["headers"] = {"Authorization": f"Bearer {r.json()['access_token']}"}
-    user["refresh"] = r.json()["refresh_token"]
+    from tests.conftest import refresh_cookie_value
+    user["refresh"] = refresh_cookie_value(client)
     # suspend blocks login
     client.post(f"/api/v1/admin/users/{uid}/action", json={"action": "SUSPEND", "reason": "test"}, headers=h)
     assert client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": "Str0ng!Pass2026"}).status_code in (401, 403)
@@ -59,7 +60,8 @@ def test_admin_actions_audit_and_force_logout(client, admin, user):
     r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": "Str0ng!Pass2026"})
     assert r.status_code == 200
     user["headers"] = {"Authorization": f"Bearer {r.json()['access_token']}"}
-    user["refresh"] = r.json()["refresh_token"]
+    from tests.conftest import refresh_cookie_value
+    user["refresh"] = refresh_cookie_value(client)
 
 
 def test_admin_cannot_act_on_self(client, admin):

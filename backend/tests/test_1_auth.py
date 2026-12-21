@@ -1,4 +1,4 @@
-from tests.conftest import USER_PW
+from tests.conftest import USER_PW, refresh_cookie_value
 
 
 def test_public_settings_no_auth(client):
@@ -54,31 +54,85 @@ def test_user_cannot_use_admin_login(client, user):
 
 
 def test_refresh_rotates_and_detects_reuse(client, user):
-    refresh = user["refresh"]
-    r1 = client.post("/api/v1/auth/refresh", json={"refresh_token": refresh})
+    from app.core.config import settings
+
+    old_refresh = user["refresh"]
+    client.cookies.clear()
+    client.cookies.set(settings.REFRESH_COOKIE_NAME, old_refresh, domain="testserver.local", path=settings.API_V1_STR)
+    r1 = client.post("/api/v1/auth/refresh", json={})
     assert r1.status_code == 200, r1.text
-    new_refresh = r1.json()["refresh_token"]
-    assert new_refresh != refresh
-    # replaying the old one must fail (rotation) and revoke the family
-    r2 = client.post("/api/v1/auth/refresh", json={"refresh_token": refresh})
+    assert "refresh_token" not in r1.json()
+    new_refresh = refresh_cookie_value(client)
+    assert new_refresh and new_refresh != old_refresh
+
+    # Replaying a rotated cookie must revoke the session family.
+    client.cookies.clear()
+    client.cookies.set(settings.REFRESH_COOKIE_NAME, old_refresh, domain="testserver.local", path=settings.API_V1_STR)
+    r2 = client.post("/api/v1/auth/refresh", json={})
     assert r2.status_code == 401
-    r3 = client.post("/api/v1/auth/refresh", json={"refresh_token": new_refresh})
-    assert r3.status_code == 401  # family revoked after reuse
-    # re-login for the rest of the suite
+    client.cookies.clear()
+    client.cookies.set(settings.REFRESH_COOKIE_NAME, new_refresh, domain="testserver.local", path=settings.API_V1_STR)
+    r3 = client.post("/api/v1/auth/refresh", json={})
+    assert r3.status_code == 401
+
+    # Re-login for the rest of the suite.
     r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": USER_PW})
     user["headers"] = {"Authorization": f"Bearer {r.json()['access_token']}"}
-    user["refresh"] = r.json()["refresh_token"]
+    user["refresh"] = refresh_cookie_value(client)
 
 
 def test_me_requires_token(client):
     assert client.get("/api/v1/auth/me").status_code == 401
 
 
+def test_refresh_rejects_untrusted_browser_origin(client, user):
+    response = client.post("/api/v1/auth/refresh", json={}, headers={"Origin": "https://attacker.invalid"})
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "origin_not_allowed"
+
+
+def test_websocket_requires_refresh_cookie_and_rejects_query_token(client, user):
+    import pytest
+    from fastapi import WebSocketDisconnect
+
+    from app.core.config import settings
+
+    client.cookies.clear()
+    with pytest.raises(WebSocketDisconnect) as exc:
+        with client.websocket_connect("/api/v1/ws?token=ignored"):
+            pass
+    assert exc.value.code == 4401
+
+    client.cookies.set(settings.REFRESH_COOKIE_NAME, user["refresh"], domain="testserver.local", path=settings.API_V1_STR)
+    from app.api.v1.endpoints.ws import _resolve
+    assert _resolve(user["refresh"]) is not None
+    with pytest.raises(WebSocketDisconnect) as origin_error:
+        with client.websocket_connect("/api/v1/ws", headers={"origin": "https://attacker.invalid"}):
+            pass
+    assert origin_error.value.code == 4403
+
+    from app.db.database import SessionLocal
+    from app.db.models import User as UserModel
+
+    db = SessionLocal()
+    try:
+        db.query(UserModel).filter(UserModel.email == user["email"]).update({"email_verified": False})
+        db.commit()
+        assert _resolve(user["refresh"]) is None
+        db.query(UserModel).filter(UserModel.email == user["email"]).update({"email_verified": True})
+        db.commit()
+    finally:
+        db.close()
+
+    with client.websocket_connect("/api/v1/ws") as websocket:
+        assert '"event":"connected"' in websocket.receive_text()
+
+
 def test_sessions_list_and_logout(client, user):
     r = client.post("/api/v1/auth/login", json={"identifier": user["email"], "password": USER_PW})
     h = {"Authorization": f"Bearer {r.json()['access_token']}"}
     assert client.get("/api/v1/auth/sessions", headers=h).status_code == 200
-    assert client.post("/api/v1/auth/logout", headers=h, json={"refresh_token": r.json()["refresh_token"]}).status_code == 200
+    assert client.post("/api/v1/auth/logout", headers=h, json={}).status_code == 200
     assert client.get("/api/v1/auth/me", headers=h).status_code == 401
 
 

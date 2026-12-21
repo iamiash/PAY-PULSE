@@ -161,7 +161,7 @@ export const AddCardModal: React.FC<{
       setExpiry('');
       setCurrency('BDT');
       setIsDefault(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setErrorMessage(getApiErrorMessage(err, 'Failed to save payment card.'));
       setShowConfirm(false);
     } finally {

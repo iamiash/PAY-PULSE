@@ -20,7 +20,13 @@ router = APIRouter(dependencies=[Depends(require_admin)])
 # ================================================================ CATEGORIES
 @router.get("/categories", response_model=List[CategoryOut])
 def admin_categories(db: Session = Depends(get_db)):
-    counts = dict(db.query(Subscription.category_id, func.count(Subscription.id)).filter(Subscription.deleted_at.is_(None)).group_by(Subscription.category_id).all())
+    counts: dict[int | None, int] = {
+        category_id: int(count)
+        for category_id, count in db.query(Subscription.category_id, func.count(Subscription.id))
+        .filter(Subscription.deleted_at.is_(None))
+        .group_by(Subscription.category_id)
+        .all()
+    }
     out = []
     for c in db.query(Category).order_by(Category.sort_order, Category.name).all():
         o = CategoryOut.model_validate(c)

@@ -87,7 +87,6 @@ export interface TokenPair {
   access_token: string;
   token_type: 'bearer' | string;
   expires_in: number;
-  refresh_token: string;
   session_id: string;
   user: UserOut;
   mfa_required?: boolean;
@@ -272,10 +271,10 @@ export interface SubscriptionDetailOut extends SubscriptionOut { price_history: 
 
 export interface SubscriptionStats {
   total: number; active: number; trial: number; paused: number; expired: number; cancelled: number;
-  monthly_total: number; yearly_total: number; by_category: any[]; by_cycle: any[]; by_payment_kind: any[]; currency: string;
+  monthly_total: number; yearly_total: number; by_category: unknown[]; by_cycle: unknown[]; by_payment_kind: unknown[]; currency: string;
 }
 
-export interface CalendarOut { month: string; currency: string; total: number; days: { date: string; total: number; items: any[] }[]; }
+export interface CalendarOut { month: string; currency: string; total: number; days: { date: string; total: number; items: unknown[] }[]; }
 
 export interface BudgetOut { id: number; category_id?: number | null; category?: CategoryOut | null; period: 'monthly' | 'yearly' | string; limit_amount: number; currency: string; alert_threshold_pct: number; is_active: boolean; spent: number; used_pct: number; remaining: number; status: string; }
 export interface BudgetCreate { category_id?: number | null; period?: 'monthly' | 'yearly'; limit_amount: number; currency?: string; alert_threshold_pct?: number; }
@@ -291,7 +290,7 @@ export interface CardOut extends PaymentMethodBase { network: string; card_categ
 export interface MobileCreate { label?: string | null; provider: string; account_type?: 'Personal' | 'Merchant' | 'Agent'; mobile_number: string; is_default?: boolean; color_hex?: string | null; }
 export type MobileUpdate = Partial<Pick<MobileCreate, 'label' | 'account_type' | 'is_default' | 'color_hex'>>;
 export interface MobileOut extends PaymentMethodBase { provider: string; account_type: string; }
-export interface WalletOverview { banks: BankOut[]; cards: CardOut[]; mobile: MobileOut[]; total_methods: number; default_method_id?: number | null; monthly_by_method: any[]; }
+export interface WalletOverview { banks: BankOut[]; cards: CardOut[]; mobile: MobileOut[]; total_methods: number; default_method_id?: number | null; monthly_by_method: unknown[]; }
 export interface RevealOut { kind: string; full_identifier: string; expires_in_seconds: number; }
 
 export interface NotificationOut { id: number; subscription_id?: number | null; category: string; priority: string; title: string; message: string; action_url?: string | null; is_read: boolean; read_at?: string | null; created_at: string; }
@@ -299,14 +298,14 @@ export interface UnreadSummary { total_unread: number; by_category: Record<strin
 export interface BroadcastOut { id: number; title: string; message: string; audience?: string; severity: string; action_url?: string | null; send_email?: boolean; scheduled_for?: string | null; sent_at?: string | null; expires_at?: string | null; is_pinned?: boolean; recipient_count?: number; read_count?: number; created_at: string; created_by_name?: string | null; }
 
 export interface ReportFilters { report_type?: string; format?: 'pdf' | 'csv' | 'xlsx' | 'json' | string; period?: string; start?: string; end?: string; status?: string; category_id?: number; subscription_id?: number; payment_kind?: string; currency?: string; }
-export interface AnalyticsResponse { period: string; currency: string; kpis: Record<string, any>; spending_over_time?: any[]; spending_by_category?: any[]; billing_cycle_distribution?: any[]; payment_source_distribution?: any[]; [key: string]: any; }
-export interface SmartSavingsResponse { [key: string]: any; }
+export interface AnalyticsResponse { period: string; currency: string; kpis: Record<string, unknown>; spending_over_time?: unknown[]; spending_by_category?: unknown[]; billing_cycle_distribution?: unknown[]; payment_source_distribution?: unknown[]; [key: string]: unknown; }
+export interface SmartSavingsResponse { [key: string]: unknown; }
 
 export interface MetricCard { key: string; label: string; value: number | string; delta_pct?: number | null; trend?: string | null; format: 'int' | 'money' | 'pct' | string; }
-export interface AdminDashboardMetrics { generated_at: string; currency: string; cards: MetricCard[]; totals: Record<string, any>; }
-export interface AdminDashboardCharts { user_growth: any[]; user_growth_daily?: any[]; user_growth_weekly?: any[]; user_growth_monthly?: any[]; active_users_trend?: { dau: number; wau: number; mau: number; history: any[] }; subscription_growth: any[]; revenue_tracked: any[]; category_distribution: any[]; payment_kind_distribution: any[]; status_distribution: any[]; security_by_day: any[]; top_services: any[]; }
+export interface AdminDashboardMetrics { generated_at: string; currency: string; cards: MetricCard[]; totals: Record<string, unknown>; }
+export interface AdminDashboardCharts { user_growth: unknown[]; user_growth_daily?: unknown[]; user_growth_weekly?: unknown[]; user_growth_monthly?: unknown[]; active_users_trend?: { dau: number; wau: number; mau: number; history: unknown[] }; subscription_growth: unknown[]; revenue_tracked: unknown[]; category_distribution: unknown[]; payment_kind_distribution: unknown[]; status_distribution: unknown[]; security_by_day: unknown[]; top_services: unknown[]; }
 export interface AdminUserRow { id: number; user_id: string; full_name: string; email: string; role: string; account_status: string; email_verified: boolean; mfa_enabled: boolean; country?: string | null; avatar_url?: string | null; created_at: string; last_login_at?: string | null; last_seen_at?: string | null; subscriptions_count: number; monthly_spend: number; payment_methods_count: number; active_sessions: number; failed_login_attempts: number; is_locked: boolean; }
-export interface AdminUserDetail { user: UserOut; stats: Record<string, any>; subscriptions: SubscriptionDetailOut[]; payment_methods: PaymentMethodBrief[] | any[]; sessions: SessionOut[]; recent_notifications: NotificationOut[]; recent_audit: AuditLogOut[]; security_events: SecurityEventOut[]; budgets: BudgetOut[]; }
+export interface AdminUserDetail { user: UserOut; stats: Record<string, unknown>; subscriptions: SubscriptionDetailOut[]; payment_methods: PaymentMethodBrief[] | unknown[]; sessions: SessionOut[]; recent_notifications: NotificationOut[]; recent_audit: AuditLogOut[]; security_events: SecurityEventOut[]; budgets: BudgetOut[]; }
 export interface AdminUserCreate { full_name: string; email: string; password: string; role?: 'USER' | 'ADMIN' | 'SUPER_ADMIN'; send_welcome_email?: boolean; must_change_password?: boolean; }
 export interface AdminUserUpdate { full_name?: string; email?: string; contact_no?: string | null; address?: string | null; country?: string | null; dob?: string | null; email_verified?: boolean; }
 export interface AdminUserActionReq { action: string; reason?: string; notify_user?: boolean; }
@@ -316,10 +315,10 @@ export interface AdminSetPasswordReq { new_password: string; must_change_passwor
 export interface AdminSubscriptionRow { id: number; name: string; provider?: string | null; category: string; category_color?: string | null; status: string; cost: number; currency: string; monthly_cost: number; billing_cycle: string; next_billing_date: string; is_trial: boolean; auto_renewal: boolean; payment_kind?: string | null; payment_masked?: string | null; created_at: string; owner_id: number; owner_user_id: string; owner_name: string; owner_email_masked: string; }
 export interface AdminWalletRow { id: number; kind: string; label: string; masked_identifier: string; detail?: string | null; is_default: boolean; is_active: boolean; subscriptions_count: number; created_at: string; owner_id: number; owner_user_id: string; owner_name: string; owner_email_masked: string; }
 export interface SecurityEventOut { id: number; user_id?: number | null; identifier_attempted?: string | null; event_type: string; severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | string; description: string; ip_address?: string | null; user_agent?: string | null; attempt_count: number; resolved: boolean; resolved_at?: string | null; resolution_note?: string | null; created_at: string; user_email_masked?: string | null; user_public_id?: string | null; }
-export interface SecurityMetrics { open_events: number; critical_open: number; failed_logins_24h: number; locked_accounts: number; suspended_accounts: number; banned_accounts: number; active_sessions: number; mfa_enabled_admins: number; admins_total: number; top_ips: any[]; by_type: any[]; }
-export interface AuditLogOut { id: number; request_id?: string | null; actor_user_id?: number | null; actor_role?: string | null; target_user_id?: number | null; action: string; resource_type?: string | null; resource_id?: string | null; status: string; ip_address?: string | null; user_agent?: string | null; http_method?: string | null; path?: string | null; before_json?: any; after_json?: any; metadata_json?: any; created_at: string; actor_public_id?: string | null; actor_name?: string | null; target_public_id?: string | null; target_name?: string | null; }
-export interface SystemSettingOut { key: string; value: any; value_type: string; group: string; label: string; description?: string | null; is_public: boolean; is_editable: boolean; updated_at?: string | null; }
-export interface SystemSettingsUpdate { values: Record<string, any>; }
+export interface SecurityMetrics { open_events: number; critical_open: number; failed_logins_24h: number; locked_accounts: number; suspended_accounts: number; banned_accounts: number; active_sessions: number; mfa_enabled_admins: number; admins_total: number; top_ips: unknown[]; by_type: unknown[]; }
+export interface AuditLogOut { id: number; request_id?: string | null; actor_user_id?: number | null; actor_role?: string | null; target_user_id?: number | null; action: string; resource_type?: string | null; resource_id?: string | null; status: string; ip_address?: string | null; user_agent?: string | null; http_method?: string | null; path?: string | null; before_json?: unknown; after_json?: unknown; metadata_json?: unknown; created_at: string; actor_public_id?: string | null; actor_name?: string | null; target_public_id?: string | null; target_name?: string | null; }
+export interface SystemSettingOut { key: string; value: unknown; value_type: string; group: string; label: string; description?: string | null; is_public: boolean; is_editable: boolean; updated_at?: string | null; }
+export interface SystemSettingsUpdate { values: Record<string, unknown>; }
 export interface BroadcastCreate { title: string; message: string; audience?: string; severity?: string; action_url?: string | null; send_email?: boolean; scheduled_for?: string | null; expires_at?: string | null; is_pinned?: boolean; }
-export interface SystemHealth { status: string; version: string; environment: string; uptime_seconds: number; database: any; scheduler: any; websocket: any; email: any; storage: any; errors_last_hour: number; checked_at: string; }
-export interface AdminAnalytics { period: string; currency: string; kpis: Record<string, any>; [key: string]: any; }
+export interface SystemHealth { status: string; version: string; environment: string; uptime_seconds: number; database: unknown; scheduler: unknown; websocket: unknown; email: unknown; storage: unknown; errors_last_hour: number; checked_at: string; }
+export interface AdminAnalytics { period: string; currency: string; kpis: Record<string, unknown>; [key: string]: unknown; }

@@ -6,3 +6,7 @@ exclude = ["alembic/versions"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["E731", "B008", "UP007", "UP035", "UP006", "B904", "E501", "UP042", "E402"]
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*"]
+ignore_missing_imports = true

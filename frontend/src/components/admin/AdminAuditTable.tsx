@@ -55,7 +55,7 @@ export const AdminAuditTable: React.FC<AdminAuditTableProps> = ({ logs, loading 
                     {log.user_id ? `PP-USR-${log.user_id}` : 'GLOBAL'}
                   </td>
                   <td className="py-3 px-4 font-mono text-slate-400 text-[11px]">
-                    {log.ip_address || '127.0.0.1'}
+                    {log.ip_address || 'Not captured'}
                   </td>
                   <td className="py-3 px-4 text-right">
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-black border uppercase bg-emerald-500/10 text-emerald-400 border-emerald-500/30">

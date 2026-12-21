@@ -73,7 +73,7 @@ export const AdminSecurityTable: React.FC<AdminSecurityTableProps> = ({ events, 
                     {e.description}
                   </td>
                   <td className="py-3 px-4 font-mono text-slate-400 text-[11px]">
-                    {e.ip_address || '127.0.0.1'}
+                    {e.ip_address || 'Not captured'}
                   </td>
                   <td className="py-3 px-4 text-center">
                     {e.resolved ? (

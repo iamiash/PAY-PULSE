@@ -70,7 +70,13 @@ def list_categories(include_inactive: bool = False, db: Session = Depends(get_db
     if not include_inactive:
         q = q.filter(Category.is_active.is_(True))
     cats = q.order_by(Category.sort_order, Category.name).all()
-    counts = dict(db.query(Subscription.category_id, func.count(Subscription.id)).filter(Subscription.user_id == user.id, Subscription.deleted_at.is_(None)).group_by(Subscription.category_id).all())
+    counts: dict[int | None, int] = {
+        category_id: int(count)
+        for category_id, count in db.query(Subscription.category_id, func.count(Subscription.id))
+        .filter(Subscription.user_id == user.id, Subscription.deleted_at.is_(None))
+        .group_by(Subscription.category_id)
+        .all()
+    }
     out = []
     for c in cats:
         o = CategoryOut.model_validate(c)
@@ -135,8 +141,8 @@ def stats(db: Session = Depends(get_db), user: User = Depends(get_current_user))
     subs = svc.base_query(db, user.id).all()
     live = [s for s in subs if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL)]
     monthly = sum(svc.to_user_currency(db, svc.monthly_cost_of(s), s.currency, cur) for s in live)
-    by_cycle = defaultdict(lambda: {"count": 0, "monthly": 0.0})
-    by_kind = defaultdict(lambda: {"count": 0, "monthly": 0.0})
+    by_cycle: defaultdict[str, dict[str, float | int]] = defaultdict(lambda: {"count": 0, "monthly": 0.0})
+    by_kind: defaultdict[str, dict[str, float | int]] = defaultdict(lambda: {"count": 0, "monthly": 0.0})
     for s in live:
         by_cycle[s.billing_cycle.value]["count"] += 1
         by_cycle[s.billing_cycle.value]["monthly"] += svc.to_user_currency(db, svc.monthly_cost_of(s), s.currency, cur)
@@ -391,6 +397,8 @@ def bulk(body: BulkActionReq, request: Request, db: Session = Depends(get_db), u
         elif body.action == "restore":
             s.deleted_at = None
         elif body.action == "set_category":
+            if body.category_id is None:
+                raise AppError("A category is required for this action.", code="category_required", status_code=400)
             s.category_id = body.category_id
         elif body.action == "set_payment_method":
             s.payment_method_id = body.payment_method_id

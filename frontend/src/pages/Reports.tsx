@@ -52,10 +52,10 @@ export const Reports: React.FC = () => {
     loadSubscriptions();
     Promise.all([subscriptionApi.categories(), subscriptionApi.currencies(), userApi.preferences()])
       .then(([cats, curs, prefs]) => {
-        setCategoryOptions((cats as any[]).filter((c) => c.is_active !== false));
-        setCurrencyOptions(curs as any[]);
-        const pref = (prefs as any)?.data?.currency;
-        if (pref) setCurrencyFilter(pref);
+        setCategoryOptions((cats as { id: number; name: string; is_active?: boolean }[]).filter((category) => category.is_active !== false));
+        setCurrencyOptions(curs);
+        const pref = prefs.data.currency;
+        if (typeof pref === 'string' && pref) setCurrencyFilter(pref);
       })
       .catch(() => {});
   }, []);

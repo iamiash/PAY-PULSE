@@ -118,8 +118,8 @@ def user_analytics(db: Session, user: User, period: str = "this_month", start: d
         r["amount"] = round(r["amount"], 2)
         r["percentage"] = round(r["amount"] / tot * 100, 1)
 
-    by_cycle = defaultdict(float)
-    by_pay = defaultdict(lambda: {"amount": 0.0, "count": 0})
+    by_cycle: defaultdict[str, float] = defaultdict(float)
+    by_pay: defaultdict[str, Dict[str, Any]] = defaultdict(lambda: {"amount": 0.0, "count": 0})
     for s in live:
         by_cycle[s.billing_cycle.value] += conv(monthly_cost_of(s), s.currency)
         k = (s.payment_method.label if s.payment_method else "Unassigned")
@@ -245,7 +245,13 @@ def platform_metrics(db: Session) -> Dict[str, Any]:
         d1 = d0 + timedelta(days=1)
         spark_users.append(U.filter(User.created_at >= d0, User.created_at < d1).count())
         spark_subs.append(S.filter(Subscription.created_at >= d0, Subscription.created_at < d1).count())
-    status_counts = dict(db.query(User.account_status, func.count(User.id)).filter(User.deleted_at.is_(None)).group_by(User.account_status).all())
+    status_counts: dict[AccountStatus, int] = {
+        status: int(count)
+        for status, count in db.query(User.account_status, func.count(User.id))
+        .filter(User.deleted_at.is_(None))
+        .group_by(User.account_status)
+        .all()
+    }
     sc = lambda st: status_counts.get(st, 0)  # noqa: E731
     cards = [
         {"key": "total_users", "label": "Total users", "value": total_users, "delta_pct": _pct_delta(new_30, new_prev), "trend": spark_users, "format": "int"},
@@ -285,15 +291,21 @@ def platform_charts(db: Session, months: int = 12) -> Dict[str, Any]:
         if k in rev:
             rev[k] += to_user_currency(db, float(e.amount), e.currency, "BDT")
     live = db.query(Subscription).options(joinedload(Subscription.category), joinedload(Subscription.payment_method)).filter(Subscription.deleted_at.is_(None), Subscription.status.in_([SubscriptionStatus.ACTIVE, SubscriptionStatus.TRIAL])).all()
-    cat = defaultdict(float)
-    kind = defaultdict(int)
-    top = defaultdict(lambda: {"count": 0, "monthly": 0.0})
+    cat: defaultdict[tuple[str, str | None], float] = defaultdict(float)
+    kind: defaultdict[str, int] = defaultdict(int)
+    top: defaultdict[str, Dict[str, Any]] = defaultdict(lambda: {"count": 0, "monthly": 0.0})
     for s in live:
         cat[(s.category.name, s.category.color_hex)] += to_user_currency(db, monthly_cost_of(s), s.currency, "BDT")
         kind[s.payment_method.kind.value if s.payment_method else "none"] += 1
         top[s.name.strip().title()]["count"] += 1
         top[s.name.strip().title()]["monthly"] += to_user_currency(db, monthly_cost_of(s), s.currency, "BDT")
-    st = dict(db.query(Subscription.status, func.count(Subscription.id)).filter(Subscription.deleted_at.is_(None)).group_by(Subscription.status).all())
+    st: dict[SubscriptionStatus, int] = {
+        status: int(count)
+        for status, count in db.query(Subscription.status, func.count(Subscription.id))
+        .filter(Subscription.deleted_at.is_(None))
+        .group_by(Subscription.status)
+        .all()
+    }
     sec = {}
     since = datetime.now(UTC) - timedelta(days=13)
     for i in range(14):
@@ -307,15 +319,15 @@ def platform_charts(db: Session, months: int = 12) -> Dict[str, Any]:
     ug_daily_map = {(today - timedelta(days=i)).isoformat(): 0 for i in range(29, -1, -1)}
     weeks: dict[str, int] = {}
     for w in range(11, -1, -1):
-        ws = today - timedelta(days=today.weekday()) - timedelta(weeks=w)
-        weeks[ws.strftime("%d %b")] = 0
+        week_start = today - timedelta(days=today.weekday()) - timedelta(weeks=w)
+        weeks[week_start.strftime("%d %b")] = 0
     for (ca,) in db.query(User.created_at).filter(User.deleted_at.is_(None), User.created_at >= datetime.combine(today - timedelta(days=90), datetime.min.time(), tzinfo=UTC)).all():
         d = ca.date()
         if d.isoformat() in ug_daily_map:
             ug_daily_map[d.isoformat()] += 1
-        ws = (d - timedelta(days=d.weekday())).strftime("%d %b")
-        if ws in weeks:
-            weeks[ws] += 1
+        week_key = (d - timedelta(days=d.weekday())).strftime("%d %b")
+        if week_key in weeks:
+            weeks[week_key] += 1
 
     def _session_users(since: datetime) -> int:
         return db.query(func.count(func.distinct(RefreshSession.user_id))).filter(RefreshSession.last_used_at >= since).scalar() or 0
@@ -374,7 +386,13 @@ def platform_analytics(db: Session, period: str = "last_12_months") -> Dict[str,
     trials_total = db.query(func.count(Subscription.id)).filter(Subscription.deleted_at.is_(None), Subscription.trial_end_date.isnot(None)).scalar() or 0
     trials_converted = db.query(func.count(BillingEvent.id)).filter(BillingEvent.event_type == BillingEventType.TRIAL_CONVERTED).scalar() or 0
     trials_live = db.query(func.count(Subscription.id)).filter(Subscription.deleted_at.is_(None), Subscription.is_trial.is_(True)).scalar() or 0
-    cyc = dict(db.query(Subscription.billing_cycle, func.count(Subscription.id)).filter(Subscription.deleted_at.is_(None)).group_by(Subscription.billing_cycle).all())
+    cyc: dict[BillingCycle, int] = {
+        cycle: int(count)
+        for cycle, count in db.query(Subscription.billing_cycle, func.count(Subscription.id))
+        .filter(Subscription.deleted_at.is_(None))
+        .group_by(Subscription.billing_cycle)
+        .all()
+    }
     return {
         "period": period, "currency": "BDT",
         "kpis": {**{c["key"]: c["value"] for c in metrics["cards"]}, "churned_users_30d": churned, "cancelled_subs_30d": cancelled,

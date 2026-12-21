@@ -14,6 +14,7 @@ from app.core.security import mask_email, utcnow
 from app.db.database import get_db
 from app.db.models import PaymentMethod, Subscription, User
 from app.db.models.notification import NotificationCategory, NotificationPriority
+from app.db.models.wallet import PaymentKind
 from app.db.schemas import AdminWalletRow, Message, Page, PageParams
 from app.services.audit_service import record_audit
 from app.services.notification_service import notify
@@ -35,7 +36,13 @@ def all_payment_methods(p: PageParams = Depends(page_params), kind: str | None =
         q = q.filter(or_(PaymentMethod.label.ilike(like), User.full_name.ilike(like), User.email.ilike(like), User.public_id.ilike(like), PaymentMethod.last4 == p.q))
     total = q.count()
     rows = q.order_by(PaymentMethod.created_at.desc()).offset(p.offset).limit(p.page_size).all()
-    counts = dict(db.query(Subscription.payment_method_id, func.count(Subscription.id)).filter(Subscription.payment_method_id.in_([r.id for r in rows] or [0]), Subscription.deleted_at.is_(None)).group_by(Subscription.payment_method_id).all())
+    counts: dict[int | None, int] = {
+        payment_method_id: int(count)
+        for payment_method_id, count in db.query(Subscription.payment_method_id, func.count(Subscription.id))
+        .filter(Subscription.payment_method_id.in_([r.id for r in rows] or [0]), Subscription.deleted_at.is_(None))
+        .group_by(Subscription.payment_method_id)
+        .all()
+    }
     out = []
     for pm in rows:
         detail = pm.bank.bank_name if pm.bank else (f"{pm.card.network} {pm.card.card_category}" if pm.card else (pm.mobile.provider.title() if pm.mobile else ""))
@@ -46,7 +53,13 @@ def all_payment_methods(p: PageParams = Depends(page_params), kind: str | None =
 
 @router.get("/wallet/summary")
 def wallet_summary(db: Session = Depends(get_db)):
-    kinds = dict(db.query(PaymentMethod.kind, func.count(PaymentMethod.id)).filter(PaymentMethod.deleted_at.is_(None)).group_by(PaymentMethod.kind).all())
+    kinds: dict[PaymentKind, int] = {
+        kind: int(count)
+        for kind, count in db.query(PaymentMethod.kind, func.count(PaymentMethod.id))
+        .filter(PaymentMethod.deleted_at.is_(None))
+        .group_by(PaymentMethod.kind)
+        .all()
+    }
     from app.db.models import PaymentCardDetail, PaymentMobileDetail
     networks = db.query(PaymentCardDetail.network, func.count(PaymentCardDetail.id)).join(PaymentMethod).filter(PaymentMethod.deleted_at.is_(None)).group_by(PaymentCardDetail.network).all()
     providers = db.query(PaymentMobileDetail.provider, func.count(PaymentMobileDetail.id)).join(PaymentMethod).filter(PaymentMethod.deleted_at.is_(None)).group_by(PaymentMobileDetail.provider).all()

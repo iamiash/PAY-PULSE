@@ -75,5 +75,5 @@ def snapshot(obj: Any, fields: tuple) -> Dict[str, Any]:
     out = {}
     for f in fields:
         v = getattr(obj, f, None)
-        out[f] = v.value if hasattr(v, "value") else v
+        out[f] = v.value if v is not None and hasattr(v, "value") else v
     return out

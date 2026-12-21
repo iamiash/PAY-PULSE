@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ipaddress
 import logging
 import time
 import uuid
@@ -14,13 +15,41 @@ log = logging.getLogger("paypulse.http")
 
 
 def client_ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
+    """Return a client address without trusting spoofable forwarding headers.
+
+    Forwarding headers are honored only when the immediate peer belongs to an
+    explicitly configured trusted proxy network. Walk X-Forwarded-For from
+    right to left so trusted proxy hops are skipped before selecting the client.
+    """
+    peer = request.client.host if request.client else "0.0.0.0"
+    try:
+        peer_ip = ipaddress.ip_address(peer)
+    except ValueError:
+        return peer
+
+    trusted_networks = settings.trusted_proxy_networks
+    if not any(peer_ip in network for network in trusted_networks):
+        return str(peer_ip)
+
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        try:
+            chain = [ipaddress.ip_address(value.strip()) for value in forwarded.split(",")]
+        except ValueError:
+            return str(peer_ip)
+        chain.append(peer_ip)
+        for address in reversed(chain):
+            if not any(address in network for network in trusted_networks):
+                return str(address)
+        return str(chain[0])
+
     real = request.headers.get("x-real-ip")
     if real:
-        return real
-    return request.client.host if request.client else "0.0.0.0"
+        try:
+            return str(ipaddress.ip_address(real.strip()))
+        except ValueError:
+            return str(peer_ip)
+    return str(peer_ip)
 
 
 class RequestContextMiddleware(BaseHTTPMiddleware):
