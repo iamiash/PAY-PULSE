@@ -1,4 +1,3 @@
-
 import client from './client';
 import {
   AdminDashboardMetrics,
@@ -7,47 +6,69 @@ import {
   AdminGlobalSubscriptionItem,
   AdminSubscriptionFilterParams,
   AdminSecurityMetrics,
+  AdminAuditLogItem,
+  AdminSecurityEventItem,
+  AdminUserListItem,
 } from '../types';
 
-const unwrap = <T,>(payload: T[] | { items?: T[]; data?: T[]; results?: T[] }): T[] => {
-  if (Array.isArray(payload)) return payload;
-  return payload?.items || payload?.data || payload?.results || [];
+type ApiRecord = Record<string, unknown>;
+
+const asRecord = (value: unknown): ApiRecord =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as ApiRecord)
+    : {};
+
+const asRecords = (value: unknown): ApiRecord[] =>
+  Array.isArray(value) ? value.map(asRecord) : [];
+
+const firstValue = (...values: unknown[]): unknown =>
+  values.find((value) => value !== undefined && value !== null && value !== '') ?? '';
+
+const asText = (value: unknown, fallback = ''): string =>
+  String(value || fallback);
+
+const unwrap = (payload: unknown): ApiRecord[] => {
+  if (Array.isArray(payload)) return asRecords(payload);
+  const record = asRecord(payload);
+  return asRecords(record.items ?? record.data ?? record.results);
 };
 
-const asNumber = (value: any, fallback = 0) => {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : fallback;
+const asNumber = (value: unknown, fallback = 0): number => {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
 };
 
-const formatDateLike = (value: any) => {
+const formatDateLike = (value: unknown): string => {
   if (!value) return 'N/A';
   try {
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return String(value);
-    return d.toLocaleString();
+    const dateValue = typeof value === 'string' || typeof value === 'number' ? value : String(value);
+    const date = new Date(dateValue);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString();
   } catch {
     return String(value);
   }
 };
 
-const cardValue = (raw: any, keys: string[]) => {
-  if (!raw) return 0;
+const cardValue = (rawValue: unknown, keys: string[]): number => {
+  const raw = asRecord(rawValue);
+  if (!rawValue) return 0;
+  const totals = asRecord(raw.totals);
   for (const key of keys) {
     if (raw[key] !== undefined) return asNumber(raw[key]);
-    if (raw.totals?.[key] !== undefined) return asNumber(raw.totals[key]);
+    if (totals[key] !== undefined) return asNumber(totals[key]);
   }
 
-  const cards = Array.isArray(raw.cards) ? raw.cards : [];
-  const found = cards.find((card: any) => {
-    const key = String(card.key || '').toLowerCase();
-    const label = String(card.label || '').toLowerCase().replace(/\s+/g, '_');
+  const cards = asRecords(raw.cards);
+  const found = cards.find((card) => {
+    const key = asText(card.key).toLowerCase();
+    const label = asText(card.label).toLowerCase().replace(/\s+/g, '_');
     return keys.some((wanted) => wanted.toLowerCase() === key || wanted.toLowerCase() === label);
   });
-
   return asNumber(found?.value);
 };
 
-const normalizeMetrics = (raw: any): AdminDashboardMetrics => ({
+const normalizeMetrics = (raw: unknown): AdminDashboardMetrics => ({
   total_users: cardValue(raw, ['total_users', 'users_total', 'users']),
   active_users: cardValue(raw, ['active_users', 'users_active', 'active_accounts']),
   inactive_users: cardValue(raw, ['inactive_users', 'users_inactive', 'inactive_accounts']),
@@ -63,66 +84,136 @@ const normalizeMetrics = (raw: any): AdminDashboardMetrics => ({
   locked_accounts: cardValue(raw, ['locked_accounts']),
 });
 
-const points = (arr: any[] = []) =>
-  arr.map((x, i) => ({
-    label: String(x.label || x.period || x.date || x.month || x.key || i + 1),
-    value: asNumber(x.value ?? x.count ?? x.total ?? x.users ?? x.subscriptions ?? 0),
+type ChartPoint = { label: string; value: number };
+const points = (value: unknown): ChartPoint[] =>
+  asRecords(value).map((point, index) => ({
+    label: asText(firstValue(point.label, point.period, point.date, point.month, point.key, index + 1)),
+    value: asNumber(firstValue(point.value, point.count, point.total, point.users, point.subscriptions, 0)),
   }));
 
-const normalizeCharts = (raw: any): AdminDashboardCharts => ({
-  user_growth: raw?.user_growth?.daily
-    ? raw.user_growth
-    : {
-        // Real per-bucket series from the backend (no more triplicating monthly).
-        daily: points(raw?.user_growth_daily || raw?.user_growth),
-        weekly: points(raw?.user_growth_weekly || raw?.user_growth),
-        monthly: points(raw?.user_growth_monthly || raw?.user_growth),
-      },
-  active_users_trend: raw?.active_users_trend || {
-    dau: 0,
-    wau: 0,
-    mau: 0,
-    history: points(raw?.user_growth).map((p) => ({ period: p.label, dau: p.value, wau: p.value, mau: p.value })),
-  },
-  account_status_distribution: (raw?.account_status_distribution || raw?.status_distribution || []).map((x: any) => ({
-    status: String(x.status || x.label || x.key || 'Unknown'),
-    count: asNumber(x.count ?? x.value),
-    color: x.color || x.color_hex || '#69DDC9',
-  })),
-  subscription_growth: (() => {
-    const subPoints = points(raw?.subscription_growth);
-    const revPoints = points(raw?.revenue_tracked);
-    // Subscription counts and revenue are separate backend series; pair by label.
-    const revByLabel = new Map(revPoints.map((p) => [p.label.toLowerCase(), p.value]));
-    return subPoints.map((x) => ({
-      period: x.label,
-      subscriptions: x.value,
-      revenue: revByLabel.get(x.label.toLowerCase()) ?? 0,
-    }));
-  })(),
-});
+const normalizeCharts = (rawValue: unknown): AdminDashboardCharts => {
+  const raw = asRecord(rawValue);
+  const userGrowth = asRecord(raw.user_growth);
+  const activeTrend = asRecord(raw.active_users_trend);
+  const distribution = asRecords(raw.account_status_distribution ?? raw.status_distribution);
+  const revenuePoints = points(raw.revenue_tracked);
+  const revenueByLabel = new Map(revenuePoints.map((point) => [point.label.toLowerCase(), point.value]));
+  const subscriptionPoints = points(raw.subscription_growth);
 
-const normalizeAction = (statusOrAction: string) => {
-  const v = String(statusOrAction || '').toUpperCase();
-  if (v === 'ACTIVE') return 'REACTIVATE';
-  if (v === 'SUSPENDED') return 'SUSPEND';
-  if (v === 'BANNED') return 'BAN';
-  return v;
+  return {
+    user_growth: {
+      daily: points(userGrowth.daily ?? raw.user_growth_daily ?? raw.user_growth),
+      weekly: points(userGrowth.weekly ?? raw.user_growth_weekly ?? raw.user_growth),
+      monthly: points(userGrowth.monthly ?? raw.user_growth_monthly ?? raw.user_growth),
+    },
+    active_users_trend: {
+      dau: asNumber(activeTrend.dau),
+      wau: asNumber(activeTrend.wau),
+      mau: asNumber(activeTrend.mau),
+      history: asRecords(activeTrend.history).map((point) => ({
+        period: asText(point.period),
+        dau: asNumber(point.dau),
+        wau: asNumber(point.wau),
+        mau: asNumber(point.mau),
+      })).length > 0
+        ? asRecords(activeTrend.history).map((point) => ({
+            period: asText(point.period),
+            dau: asNumber(point.dau),
+            wau: asNumber(point.wau),
+            mau: asNumber(point.mau),
+          }))
+        : points(raw.user_growth).map((point) => ({
+            period: point.label,
+            dau: point.value,
+            wau: point.value,
+            mau: point.value,
+          })),
+    },
+    account_status_distribution: distribution.map((item) => ({
+      status: asText(firstValue(item.status, item.label, item.key), 'Unknown'),
+      count: asNumber(firstValue(item.count, item.value)),
+      color: asText(firstValue(item.color, item.color_hex), '#69DDC9'),
+    })),
+    subscription_growth: subscriptionPoints.map((point) => ({
+      period: point.label,
+      subscriptions: point.value,
+      revenue: revenueByLabel.get(point.label.toLowerCase()) ?? 0,
+    })),
+  };
 };
 
-const normalizeUser = (u: any) => ({
-  ...u,
-  id: asNumber(u?.id),
-  user_id: u?.user_id || u?.public_id || u?.uid || 'N/A',
-  full_name: u?.full_name || u?.name || 'Unnamed User',
-  email: u?.email || u?.masked_email || 'N/A',
-  role: String(u?.role || 'USER'),
-  account_status: String(u?.account_status || u?.status || 'ACTIVE'),
-  email_verified: Boolean(u?.email_verified),
-  subscriptions_count: asNumber(u?.subscriptions_count),
-  payment_methods_count: asNumber(u?.payment_methods_count),
-  active_sessions: asNumber(u?.active_sessions),
-});
+const normalizeAction = (statusOrAction: string): string => {
+  const value = statusOrAction.toUpperCase();
+  if (value === 'ACTIVE') return 'REACTIVATE';
+  if (value === 'SUSPENDED') return 'SUSPEND';
+  if (value === 'BANNED') return 'BAN';
+  return value;
+};
+
+const normalizeUser = (userValue: unknown): AdminUserListItem => {
+  const user = asRecord(userValue);
+  return {
+    id: asNumber(user.id),
+    user_id: asText(firstValue(user.user_id, user.public_id, user.uid), 'N/A'),
+    full_name: asText(firstValue(user.full_name, user.name), 'Unnamed User'),
+    email: asText(firstValue(user.email, user.masked_email), 'N/A'),
+    role: asText(user.role, 'USER'),
+    account_status: asText(firstValue(user.account_status, user.status), 'ACTIVE'),
+    email_verified: Boolean(user.email_verified),
+    contact_no: typeof user.contact_no === 'string' ? user.contact_no : undefined,
+    created_at: formatDateLike(user.created_at),
+    last_login_at: typeof user.last_login_at === 'string' ? user.last_login_at : undefined,
+    last_seen_at: typeof user.last_seen_at === 'string' ? user.last_seen_at : undefined,
+    subscriptions_count: asNumber(user.subscriptions_count),
+  };
+};
+
+const normalizeSecurityEvent = (eventValue: unknown): AdminSecurityEventItem => {
+  const event = asRecord(eventValue);
+  return {
+    id: asNumber(event.id),
+    severity: asText(event.severity, 'LOW'),
+    event_type: asText(firstValue(event.event_type, event.type), 'Security Event'),
+    description: asText(firstValue(event.description, event.message), 'No description'),
+    user_email: typeof event.user_email === 'string' ? event.user_email : undefined,
+    ip_address: typeof event.ip_address === 'string' ? event.ip_address : undefined,
+    timestamp: formatDateLike(firstValue(event.timestamp, event.created_at)),
+    resolved: Boolean(event.resolved),
+  };
+};
+
+const normalizeAuditLog = (entryValue: unknown): AdminAuditLogItem => {
+  const entry = asRecord(entryValue);
+  return {
+    id: asNumber(entry.id),
+    user_id: entry.user_id === undefined ? undefined : asNumber(entry.user_id),
+    user_email: typeof entry.user_email === 'string' ? entry.user_email : undefined,
+    action: asText(entry.action, 'AUDIT_EVENT'),
+    ip_address: typeof (entry.ip_address ?? entry.ip) === 'string' ? String(entry.ip_address ?? entry.ip) : undefined,
+    user_agent: typeof entry.user_agent === 'string' ? entry.user_agent : undefined,
+    timestamp: formatDateLike(firstValue(entry.timestamp, entry.created_at)),
+    details: typeof entry.details === 'string' ? entry.details : undefined,
+  };
+};
+
+const normalizeGlobalSubscription = (value: unknown): AdminGlobalSubscriptionItem => {
+  const item = asRecord(value);
+  return {
+    id: asNumber(item.id),
+    user_id: asText(firstValue(item.user_id, item.public_user_id), 'N/A'),
+    user_name: asText(firstValue(item.user_name, item.full_name), 'Unknown User'),
+    service: asText(firstValue(item.service, item.name), 'Subscription'),
+    plan: asText(firstValue(item.plan, item.plan_type), 'Standard'),
+    amount: asNumber(firstValue(item.amount, item.cost)),
+    currency: asText(item.currency, 'BDT'),
+    next_billing_date: asText(item.next_billing_date, 'N/A'),
+    status: asText(item.status, 'Active'),
+    payment_type: asText(firstValue(item.payment_type, item.payment_method_type), 'N/A'),
+    category: typeof item.category === 'string' ? item.category : asText(asRecord(item.category).name, 'Uncategorized'),
+    billing_cycle: asText(firstValue(item.billing_cycle, item.interval), 'Monthly'),
+    created_at: formatDateLike(item.created_at),
+  };
+};
 
 export type NormalizedAdminWalletItem = {
   id: number;
@@ -137,178 +228,201 @@ export type NormalizedAdminWalletItem = {
   subscriptions_count?: number;
 };
 
-const normalizeWalletItem = (item: any): NormalizedAdminWalletItem => {
-  const kind = String(item?.type || item?.kind || item?.payment_type || 'card').toLowerCase();
-  const label = item?.provider || item?.label || item?.detail || item?.network || item?.bank_name || 'Payment Method';
-  const isDefault = Boolean(item?.is_default || item?.is_primary);
-  const isActive = item?.is_active !== false && item?.status !== 'INACTIVE';
+const normalizeWalletItem = (itemValue: unknown): NormalizedAdminWalletItem => {
+  const item = asRecord(itemValue);
+  const owner = asRecord(item.owner);
+  const kind = asText(firstValue(item.type, item.kind, item.payment_type), 'card').toLowerCase();
+  const label = firstValue(item.provider, item.label, item.detail, item.network, item.bank_name);
+  const isDefault = Boolean(item.is_default || item.is_primary);
+  const isActive = item.is_active !== false && item.status !== 'INACTIVE';
 
   return {
-    id: asNumber(item?.id),
-    user_id: item?.user_id || item?.owner_user_id || item?.public_id || item?.owner?.public_id || 'N/A',
-    user_name: item?.user_name || item?.owner_name || item?.owner?.full_name || 'Unknown User',
+    id: asNumber(item.id),
+    user_id: asText(firstValue(item.user_id, item.owner_user_id, item.public_id, owner.public_id), 'N/A'),
+    user_name: asText(firstValue(item.user_name, item.owner_name, owner.full_name), 'Unknown User'),
     type: kind === 'mobile' || kind === 'mfs' ? 'mobile_banking' : kind,
-    provider: String(label || 'Payment Method'),
-    masked_identifier: String(item?.masked_identifier || item?.masked_card || item?.masked_account || item?.mobile_number || item?.last4 || '••••'),
-    status: isDefault ? 'DEFAULT' : isActive ? 'ACTIVE' : String(item?.status || 'INACTIVE'),
-    created_at: item?.created_at || new Date().toISOString(),
-    updated_at: item?.updated_at,
-    subscriptions_count: asNumber(item?.subscriptions_count),
+    provider: asText(label, 'Payment Method'),
+    masked_identifier: asText(firstValue(item.masked_identifier, item.masked_card, item.masked_account, item.mobile_number, item.last4), '••••'),
+    status: isDefault ? 'DEFAULT' : isActive ? 'ACTIVE' : asText(item.status, 'INACTIVE'),
+    created_at: asText(item.created_at, new Date().toISOString()),
+    updated_at: typeof item.updated_at === 'string' ? item.updated_at : undefined,
+    subscriptions_count: asNumber(item.subscriptions_count),
   };
 };
 
-const normalizeUserDetail = (raw: any): AdminUserDetailResponse => {
-  const user = raw?.overview || raw?.user || raw || {};
-  const paymentMethods = Array.isArray(raw?.payment_methods) ? raw.payment_methods : [];
+const normalizeUserDetail = (rawValue: unknown): AdminUserDetailResponse => {
+  const raw = asRecord(rawValue);
+  const overview = asRecord(raw.overview);
+  const user = asRecord(firstValue(raw.overview, raw.user, raw));
+  const stats = asRecord(raw.stats);
+  const paymentMethods = asRecords(raw.payment_methods);
 
   const banks = paymentMethods
-    .filter((pm: any) => String(pm.kind || pm.type || '').toLowerCase().includes('bank') && !String(pm.kind || pm.type || '').toLowerCase().includes('mobile'))
-    .map((pm: any) => ({
-      id: asNumber(pm.id),
-      bank_name: pm.bank_name || pm.label || pm.detail || 'Bank Account',
-      masked_account: pm.masked_account || pm.masked_identifier || pm.last4 || '••••',
+    .filter((method) => {
+      const kind = asText(firstValue(method.kind, method.type)).toLowerCase();
+      return kind.includes('bank') && !kind.includes('mobile');
+    })
+    .map((method) => ({
+      id: asNumber(method.id),
+      bank_name: asText(firstValue(method.bank_name, method.label, method.detail), 'Bank Account'),
+      masked_account: asText(firstValue(method.masked_account, method.masked_identifier, method.last4), '••••'),
     }));
 
   const cards = paymentMethods
-    .filter((pm: any) => String(pm.kind || pm.type || '').toLowerCase().includes('card'))
-    .map((pm: any) => ({
-      id: asNumber(pm.id),
-      card_title: pm.card_title || pm.label || pm.detail || 'Payment Card',
-      masked_card: pm.masked_card || pm.masked_identifier || pm.last4 || '••••',
-      type: pm.network || pm.kind || pm.type || 'Card',
+    .filter((method) => asText(firstValue(method.kind, method.type)).toLowerCase().includes('card'))
+    .map((method) => ({
+      id: asNumber(method.id),
+      card_title: asText(firstValue(method.card_title, method.label, method.detail), 'Payment Card'),
+      masked_card: asText(firstValue(method.masked_card, method.masked_identifier, method.last4), '••••'),
+      type: asText(firstValue(method.network, method.kind, method.type), 'Card'),
     }));
 
   const mobiles = paymentMethods
-    .filter((pm: any) => {
-      const k = String(pm.kind || pm.type || '').toLowerCase();
-      return k.includes('mobile') || k.includes('mfs');
+    .filter((method) => {
+      const kind = asText(firstValue(method.kind, method.type)).toLowerCase();
+      return kind.includes('mobile') || kind.includes('mfs');
     })
-    .map((pm: any) => ({
-      id: asNumber(pm.id),
-      provider: pm.provider || pm.label || pm.detail || 'Mobile Banking',
-      mobile_number: pm.mobile_number || pm.masked_identifier || pm.last4 || '••••',
+    .map((method) => ({
+      id: asNumber(method.id),
+      provider: asText(firstValue(method.provider, method.label, method.detail), 'Mobile Banking'),
+      mobile_number: asText(firstValue(method.mobile_number, method.masked_identifier, method.last4), '••••'),
     }));
+
+  const subscriptions = unwrap(raw.subscriptions).map((subscription) => {
+    const category = asRecord(subscription.category);
+    return {
+      id: asNumber(subscription.id),
+      name: asText(subscription.name, 'Subscription'),
+      category: typeof subscription.category === 'object' && subscription.category !== null
+        ? asText(category.name, 'Uncategorized')
+        : asText(subscription.category, 'Uncategorized'),
+      plan_type: asText(firstValue(subscription.plan_type, subscription.plan), 'Standard'),
+      cost: asNumber(subscription.cost),
+      currency: asText(subscription.currency, 'BDT'),
+      billing_cycle: asText(subscription.billing_cycle, 'Monthly'),
+      status: asText(subscription.status, 'Active'),
+      next_billing_date: asText(subscription.next_billing_date, 'N/A'),
+    };
+  });
+
+  const activity = unwrap(raw.recent_audit ?? raw.activity).map((entry) => ({
+    event: asText(firstValue(entry.action, entry.event), 'Activity'),
+    timestamp: formatDateLike(firstValue(entry.timestamp, entry.created_at)),
+    ip: asText(firstValue(entry.ip, entry.ip_address), 'N/A'),
+  }));
+  const security = unwrap(raw.security_events ?? raw.security).map((event) => ({
+    id: asNumber(event.id),
+    event_type: asText(firstValue(event.event_type, event.type), 'Security Event'),
+    severity: asText(event.severity, 'LOW'),
+    description: asText(firstValue(event.description, event.message), 'No description'),
+    timestamp: formatDateLike(firstValue(event.timestamp, event.created_at)),
+  }));
+  const audit = unwrap(raw.recent_audit ?? raw.audit).map((entry) => ({
+    id: asNumber(entry.id),
+    action: asText(entry.action, 'AUDIT_EVENT'),
+    resource_type: asText(firstValue(entry.resource_type, entry.resource), 'SYSTEM'),
+    timestamp: formatDateLike(firstValue(entry.timestamp, entry.created_at)),
+    status: asText(entry.status, 'RECORDED'),
+  }));
 
   return {
     overview: {
-      user_id: user.user_id || user.public_id || 'N/A',
-      full_name: user.full_name || user.name || 'User Account',
-      masked_email: raw?.overview?.masked_email || user.masked_email || user.email || 'N/A',
-      masked_contact: raw?.overview?.masked_contact || user.masked_contact || user.contact_no || 'N/A',
-      account_status: user.account_status || user.status || 'ACTIVE',
-      role: user.role || 'USER',
+      user_id: asText(firstValue(user.user_id, user.public_id), 'N/A'),
+      full_name: asText(firstValue(user.full_name, user.name), 'User Account'),
+      masked_email: asText(firstValue(overview.masked_email, user.masked_email, user.email), 'N/A'),
+      masked_contact: asText(firstValue(overview.masked_contact, user.masked_contact, user.contact_no), 'N/A'),
+      account_status: asText(firstValue(user.account_status, user.status), 'ACTIVE'),
+      role: asText(user.role, 'USER'),
       created_at: formatDateLike(user.created_at),
-      last_login: formatDateLike(user.last_login_at || user.last_login),
-      last_active: formatDateLike(user.last_seen_at || raw?.stats?.last_activity || user.last_active),
+      last_login: formatDateLike(firstValue(user.last_login_at, user.last_login)),
+      last_active: formatDateLike(firstValue(user.last_seen_at, stats.last_activity, user.last_active)),
       email_verified: Boolean(user.email_verified),
     },
-    subscriptions: unwrap<any>(raw?.subscriptions).map((s: any) => ({
-      id: asNumber(s.id),
-      name: s.name || 'Subscription',
-      category: typeof s.category === 'object' ? s.category?.name : s.category || 'Uncategorized',
-      plan_type: s.plan_type || s.plan || 'Standard',
-      cost: asNumber(s.cost),
-      currency: s.currency || 'BDT',
-      billing_cycle: s.billing_cycle || 'Monthly',
-      status: s.status || 'Active',
-      next_billing_date: s.next_billing_date || 'N/A',
-    })),
-    wallet: {
-      banks,
-      cards,
-      mobiles,
-    },
-    activity: unwrap<any>(raw?.recent_audit || raw?.activity).map((a: any) => ({
-      event: a.action || a.event || 'Activity',
-      timestamp: formatDateLike(a.timestamp || a.created_at),
-      ip: a.ip || a.ip_address || 'N/A',
-    })),
-    security: unwrap<any>(raw?.security_events || raw?.security).map((e: any) => ({
-      id: asNumber(e.id),
-      event_type: e.event_type || e.type || 'Security Event',
-      severity: e.severity || 'LOW',
-      description: e.description || e.message || 'No description',
-      timestamp: formatDateLike(e.timestamp || e.created_at),
-    })),
-    audit: unwrap<any>(raw?.recent_audit || raw?.audit).map((a: any) => ({
-      id: asNumber(a.id),
-      action: a.action || 'AUDIT_EVENT',
-      resource_type: a.resource_type || a.resource || 'SYSTEM',
-      timestamp: formatDateLike(a.timestamp || a.created_at),
-      status: a.status || 'RECORDED',
-    })),
+    subscriptions,
+    wallet: { banks, cards, mobiles },
+    activity,
+    security,
+    audit,
   };
 };
 
 export const adminApi = {
   getMetrics: async () => {
-    const res = await client.get<any>('/admin/dashboard/metrics');
+    const res = await client.get<unknown>('/admin/dashboard/metrics');
     return { ...res, data: normalizeMetrics(res.data) };
   },
 
   getSecurityMetrics: async () => client.get<AdminSecurityMetrics>('/admin/security/metrics'),
 
   getCharts: async () => {
-    const res = await client.get<any>('/admin/dashboard/charts');
+    const res = await client.get<unknown>('/admin/dashboard/charts');
     return { ...res, data: normalizeCharts(res.data) };
   },
 
   getUsers: async (params?: { search?: string; status?: string; page?: number }) => {
     const status = params?.status && !['ALL', 'VERIFIED', 'UNVERIFIED'].includes(params.status) ? params.status : undefined;
     const verified = params?.status === 'VERIFIED' ? true : params?.status === 'UNVERIFIED' ? false : undefined;
-    const res = await client.get<any>('/admin/users', {
+    const res = await client.get<unknown>('/admin/users', {
       params: { page_size: 200, ...params, status, verified, q: params?.search || undefined },
     });
-    return { ...res, data: unwrap<any>(res.data).map(normalizeUser) };
+    return { ...res, data: unwrap(res.data).map(normalizeUser) };
   },
 
-  updateUserStatus: async (userId: number, status: string, reason?: string) => {
-    return client.post(`/admin/users/${userId}/action`, {
+  updateUserStatus: async (userId: number, status: string, reason?: string) =>
+    client.post(`/admin/users/${userId}/action`, {
       action: normalizeAction(status),
       reason: reason || '',
       notify_user: true,
-    });
-  },
+    }),
 
   getUserDetails: async (userId: number) => {
-    const res = await client.get<any>(`/admin/users/${userId}`);
+    const res = await client.get<unknown>(`/admin/users/${userId}`);
     return { ...res, data: normalizeUserDetail(res.data) };
   },
 
-  getSubscriptions: async (params?: AdminSubscriptionFilterParams | Record<string, any>) => {
-    const res = await client.get<any>('/admin/subscriptions', {
-      params: { page_size: 200, ...params, q: (params as any)?.user || (params as any)?.service },
+  getSubscriptions: async (params?: AdminSubscriptionFilterParams | Record<string, unknown>) => {
+    const filter = params ?? {};
+    const res = await client.get<unknown>('/admin/subscriptions', {
+      params: {
+        page_size: 200,
+        ...filter,
+        q: ('user' in filter ? filter.user : undefined) || ('service' in filter ? filter.service : undefined),
+      },
     });
-    return { ...res, data: unwrap<AdminGlobalSubscriptionItem>(res.data) };
+    return { ...res, data: unwrap(res.data).map(normalizeGlobalSubscription) };
   },
 
   getWallet: async (params?: { search?: string; type?: string; user_id?: number }) => {
     const kind = params?.type && params.type !== 'ALL' ? params.type : undefined;
-    const res = await client.get<any>('/admin/wallet', {
-      // page_size is capped at le=200 by the backend PageParams; 300 returns 422.
+    const res = await client.get<unknown>('/admin/wallet', {
       params: { page: 1, page_size: 200, q: params?.search || undefined, kind, user_id: params?.user_id },
     });
-    return { ...res, data: unwrap<any>(res.data).map(normalizeWalletItem) };
+    return { ...res, data: unwrap(res.data).map(normalizeWalletItem) };
   },
 
   getSecurityEvents: async () => {
-    const res = await client.get<any>('/admin/security/events');
-    return { ...res, data: unwrap<any>(res.data) };
+    const res = await client.get<unknown>('/admin/security/events');
+    return { ...res, data: unwrap(res.data).map(normalizeSecurityEvent) };
   },
 
   getAuditLogs: async () => {
-    const res = await client.get<any>('/admin/audit-logs');
-    return { ...res, data: unwrap<any>(res.data) };
+    const res = await client.get<unknown>('/admin/audit-logs');
+    return { ...res, data: unwrap(res.data).map(normalizeAuditLog) };
   },
 
   getSettings: async () => client.get('/admin/settings'),
-  updateSettings: async (payload: any) => client.patch('/admin/settings', 'values' in payload ? payload : { values: payload }),
+  updateSettings: async (payload: unknown) => {
+    const values = asRecord(payload);
+    return client.patch('/admin/settings', 'values' in values ? payload : { values: payload });
+  },
   getCategories: async () => client.get('/admin/categories'),
-  createCategory: async (data: { name: string; description?: string; color?: string; icon?: string }) => client.post('/admin/categories', { ...data, color_hex: data.color }),
-  updateCategory: async (id: number, data: { name?: string; description?: string; color?: string; icon?: string; is_active?: boolean }) => client.patch(`/admin/categories/${id}`, { ...data, color_hex: data.color }),
+  createCategory: async (data: { name: string; description?: string; color?: string; icon?: string }) =>
+    client.post('/admin/categories', { ...data, color_hex: data.color }),
+  updateCategory: async (id: number, data: { name?: string; description?: string; color?: string; icon?: string; is_active?: boolean }) =>
+    client.patch(`/admin/categories/${id}`, { ...data, color_hex: data.color }),
   deleteCategory: async (id: number) => client.delete(`/admin/categories/${id}`),
   getBroadcasts: () => client.get('/admin/broadcasts'),
-  createBroadcast: (data: any) => client.post('/admin/broadcasts', data),
+  createBroadcast: (data: unknown) => client.post('/admin/broadcasts', data),
   audienceCount: (audience: string) => client.get('/admin/broadcasts/audience-count', { params: { audience } }),
   deleteBroadcast: (id: number) => client.delete(`/admin/broadcasts/${id}`),
   resetSetting: (key: string) => client.post(`/admin/settings/reset/${encodeURIComponent(key)}`),
