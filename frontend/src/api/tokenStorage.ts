@@ -1,3 +1,4 @@
+import type { User } from '../types';
 import type { UserOut } from './types';
 
 const USER_KEY = 'paypulse_user';
@@ -5,7 +6,7 @@ let accessToken: string | null = null;
 
 export interface StoredAuthState {
   accessToken: string | null;
-  user: UserOut | null;
+  user: UserOut | User | null;
 }
 
 const safeParse = <T>(raw: string | null): T | null => {
@@ -22,15 +23,15 @@ export const tokenStorage = {
     return accessToken;
   },
 
-  getUser(): UserOut | null {
-    return safeParse<UserOut>(localStorage.getItem(USER_KEY));
+  getUser<T extends UserOut | User = UserOut>(): T | null {
+    return safeParse<T>(localStorage.getItem(USER_KEY));
   },
 
   getState(): StoredAuthState {
     return { accessToken, user: this.getUser() };
   },
 
-  setAuth(input: { accessToken: string; user?: UserOut | null }) {
+  setAuth(input: { accessToken: string; user?: UserOut | User | null }) {
     accessToken = input.accessToken;
     if (input.user !== undefined && input.user !== null) {
       localStorage.setItem(USER_KEY, JSON.stringify(input.user));

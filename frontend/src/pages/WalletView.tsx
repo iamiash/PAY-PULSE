@@ -11,7 +11,10 @@ import { MobileBankingCard } from '../components/wallet/MobileBankingCard';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { useToast } from '../context/ToastContext';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
+import { getApiErrorMessage } from '../utils/apiError';
 import { Plus, CreditCard as CardHeaderIcon, Landmark, Smartphone, X, Trash2, Edit3, ShieldCheck, CheckCircle2, Wallet } from 'lucide-react';
+
+type WalletEditForm = Partial<WalletBank & WalletCard & WalletMobile> & Record<string, string | number | boolean | undefined>;
 
 export const WalletView: React.FC = () => {
   const [banks, setBanks] = useState<WalletBank[]>([]);
@@ -34,7 +37,7 @@ export const WalletView: React.FC = () => {
 
   // Edit states
   const [isEditing, setIsEditing] = useState(false);
-  const [editFormData, setEditFormData] = useState<any>({});
+  const [editFormData, setEditFormData] = useState<WalletEditForm>({});
 
   // Confirmations
   const [confirmDeleteModal, setConfirmDeleteModal] = useState<{ open: boolean; type: 'card' | 'bank' | 'mobile'; id: number } | null>(null);
@@ -85,7 +88,7 @@ export const WalletView: React.FC = () => {
     setEditFormData({});
   };
 
-  const handleStartEdit = (type: 'card' | 'bank' | 'mobile', item: any) => {
+  const handleStartEdit = (type: 'card' | 'bank' | 'mobile', item: WalletCard | WalletBank | WalletMobile) => {
     setIsEditing(true);
     setEditFormData({ ...item });
   };
@@ -105,8 +108,8 @@ export const WalletView: React.FC = () => {
       fetchWallet();
       closeDetailModals();
       setConfirmUpdateModal(false);
-    } catch (err: any) {
-      showToast(err.response?.data?.detail || 'Failed to update payment method', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to update payment method', 'error');
     }
   };
 
@@ -126,8 +129,8 @@ export const WalletView: React.FC = () => {
       fetchWallet();
       closeDetailModals();
       setConfirmDeleteModal(null);
-    } catch (err: any) {
-      showToast(err.response?.data?.detail || 'Failed to delete payment method', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to delete payment method', 'error');
     }
   };
 
@@ -229,7 +232,7 @@ export const WalletView: React.FC = () => {
           ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
+              onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`flex-1 sm:flex-initial px-4 py-1.5 rounded-xl transition flex items-center justify-center gap-1.5 ${
                 activeTab === tab.id
                   ? 'bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] font-black shadow-md'

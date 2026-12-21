@@ -7,8 +7,10 @@ import { Skeleton } from '../components/common/Skeleton';
 import { useToast } from '../context/ToastContext';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
 import { BROADCAST_AUDIENCES, BROADCAST_SEVERITIES } from '../constants/backend';
+import { getApiErrorMessage } from '../utils/apiError';
+import type { LucideIcon } from 'lucide-react';
 
-const severityStyle: Record<string, { label: string; classes: string; icon: any }> = {
+const severityStyle: Record<string, { label: string; classes: string; icon: LucideIcon }> = {
   info: { label: 'Info', classes: 'bg-teal-500/15 text-teal-300', icon: Info },
   success: { label: 'Success', classes: 'bg-emerald-500/15 text-emerald-300', icon: CheckCircle },
   warning: { label: 'Warning', classes: 'bg-amber-500/15 text-amber-300', icon: AlertTriangle },
@@ -54,7 +56,11 @@ export const AdminBroadcasts: React.FC = () => {
   useEffect(() => {
     let alive = true;
     adminApi.audienceCount(form.audience)
-      .then((res) => { if (alive) setAudienceCount(Number((res.data as any)?.count ?? 0)); })
+      .then((res) => {
+        const data = res.data;
+        const count = typeof data === 'object' && data !== null && 'count' in data ? Number(data.count) : 0;
+        if (alive) setAudienceCount(count);
+      })
       .catch(() => alive && setAudienceCount(null));
     return () => { alive = false; };
   }, [form.audience]);
@@ -78,8 +84,8 @@ export const AdminBroadcasts: React.FC = () => {
       showToast(form.scheduled_for ? 'Broadcast scheduled.' : 'Broadcast sent.');
       setForm({ ...emptyForm });
       await load();
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Could not send broadcast.', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Could not send broadcast.', 'error');
     } finally {
       setSending(false);
       setConfirmSend(false);

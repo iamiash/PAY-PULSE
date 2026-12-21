@@ -3,7 +3,8 @@ import { useAuth } from '../../context/AuthContext';
 import { walletApi } from '../../api/walletApi';
 import { subscriptionApi } from '../../api/subscriptionApi';
 import { useToast } from '../../context/ToastContext';
-import { WalletBank, WalletCard, WalletMobile } from '../../types';
+import { getApiErrorMessage } from '../../utils/apiError';
+import { WalletBank, WalletCard, WalletMobile, Subscription } from '../../types';
 import { BILLING_CYCLE_OPTIONS } from '../../constants/backend';
 import { 
   Plus, X, AlertCircle, CreditCard, Landmark, Smartphone, 
@@ -100,7 +101,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
       loadPaymentMethods();
       // Dropdowns come from the server, never from a hardcoded list.
       subscriptionApi.categories().then((cats) => {
-        const active = (cats as any[]).filter((c) => c.is_active !== false);
+        const active = cats.filter((c) => !('is_active' in c) || c.is_active !== false);
         setCategoryOptions(active);
         if (active.length && !category) setCategory(active[0].name);
       }).catch(() => {});
@@ -165,8 +166,8 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
         await loadPaymentMethods();
         return { type: 'mobile_banking', id: res.data.id };
       }
-    } catch (err: any) {
-      setErrorMessage(err.response?.data?.detail || 'Failed to create payment source in wallet.');
+    } catch (err: unknown) {
+      setErrorMessage(getApiErrorMessage(err) || 'Failed to create payment source in wallet.');
     }
     return null;
   };
@@ -212,7 +213,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
     }
 
     try {
-      const payload: any = {
+      const payload: Partial<Subscription> = {
         name,
         category,
         plan_type: planType,
@@ -224,7 +225,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
         purchased_date: purchasedDate || new Date().toISOString().split('T')[0],
         next_billing_date: nextBillingDate || new Date().toISOString().split('T')[0],
         auto_renewal: autoRenewal,
-        payment_type: activePaymentType,
+        payment_type: activePaymentType ?? undefined,
         bank_id: activePaymentType === 'bank' ? activePaymentId : null,
         card_id: activePaymentType === 'card' ? activePaymentId : null,
         mobile_id: activePaymentType === 'mobile_banking' ? activePaymentId : null,
@@ -244,8 +245,8 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
       showToast('Subscription added successfully!', 'success');
       onSuccess();
       onClose();
-    } catch (err: any) {
-      setErrorMessage(err.response?.data?.detail || 'Failed to create subscription.');
+    } catch (err: unknown) {
+      setErrorMessage(getApiErrorMessage(err) || 'Failed to create subscription.');
     }
   };
 
@@ -485,7 +486,7 @@ export const AddSubscriptionModal: React.FC<{ isOpen: boolean; onClose: () => vo
                     <button
                       key={opt.id}
                       type="button"
-                      onClick={() => handleSelectPaymentType(opt.id as any)}
+                      onClick={() => handleSelectPaymentType(opt.id as 'bank' | 'card' | 'mobile_banking' | 'add_new')}
                       className={`p-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 border ${
                         isSelected
                           ? 'bg-[#69DDC9] text-[#171E25] border-[#69DDC9] shadow-md'

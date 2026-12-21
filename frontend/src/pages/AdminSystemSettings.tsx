@@ -3,8 +3,10 @@ import { Shield, Bell, Save, CheckCircle, RefreshCcw, Loader2, Globe, CreditCard
 import { adminApi } from '../api/adminApi';
 import type { SystemSettingOut } from '../api/types';
 import { useToast } from '../context/ToastContext';
+import { getApiErrorMessage } from '../utils/apiError';
+import type { LucideIcon } from 'lucide-react';
 
-const GROUP_TABS: { id: string; label: string; icon: any }[] = [
+const GROUP_TABS: { id: string; label: string; icon: LucideIcon }[] = [
   { id: 'general', label: 'General', icon: Globe },
   { id: 'security', label: 'Security', icon: Shield },
   { id: 'billing', label: 'Billing', icon: CreditCard },
@@ -17,7 +19,7 @@ const GROUP_TABS: { id: string; label: string; icon: any }[] = [
 export const AdminSystemSettingsPage: React.FC = () => {
   const { showToast } = useToast();
   const [items, setItems] = useState<SystemSettingOut[]>([]);
-  const [draft, setDraft] = useState<Record<string, any>>({});
+  const [draft, setDraft] = useState<Record<string, unknown>>({});
   const [activeTab, setActiveTab] = useState('general');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -55,7 +57,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
     [items, draft],
   );
 
-  const setVal = (key: string, value: any) => setDraft((d) => ({ ...d, [key]: value }));
+  const setVal = (key: string, value: unknown) => setDraft((d) => ({ ...d, [key]: value }));
 
   const handleSave = async () => {
     if (!changed.length) return;
@@ -68,8 +70,8 @@ export const AdminSystemSettingsPage: React.FC = () => {
       setDraft(Object.fromEntries(list.map((s) => [s.key, s.value])));
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Could not save settings.', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Could not save settings.', 'error');
     } finally {
       setSaving(false);
     }
@@ -81,8 +83,8 @@ export const AdminSystemSettingsPage: React.FC = () => {
       await adminApi.resetSetting(key);
       await load();
       showToast(`${byKey[key]?.label || key} reset to default.`);
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Reset failed (super-admin only).', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Reset failed (super-admin only).', 'error');
     } finally {
       setResettingKey(null);
     }
@@ -92,9 +94,14 @@ export const AdminSystemSettingsPage: React.FC = () => {
     setTestingEmail(true);
     try {
       const res = await adminApi.testEmail();
-      showToast((res.data as any)?.message || 'Test e-mail sent.');
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Test e-mail failed.', 'error');
+      const responseData = res.data;
+      const message = typeof responseData === 'object' && responseData !== null &&
+        'message' in responseData && typeof responseData.message === 'string'
+        ? responseData.message
+        : 'Test e-mail sent.';
+      showToast(message);
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Test e-mail failed.', 'error');
     } finally {
       setTestingEmail(false);
     }
@@ -102,7 +109,9 @@ export const AdminSystemSettingsPage: React.FC = () => {
 
   const renderField = (s: SystemSettingOut) => {
     const value = draft[s.key] ?? s.value;
-    const isOverridden = s.updated_at != null || (s as any).overridden === true;
+    const booleanValue = Boolean(value);
+    const inputValue = typeof value === 'string' || typeof value === 'number' ? value : '';
+    const isOverridden = s.updated_at != null || ('overridden' in s && s.overridden === true);
     const isDirty = draft[s.key] !== undefined && draft[s.key] !== s.value;
 
     let control: React.ReactNode;
@@ -110,17 +119,17 @@ export const AdminSystemSettingsPage: React.FC = () => {
       control = (
         <button
           onClick={() => setVal(s.key, !value)}
-          className={`relative w-12 h-6.5 h-7 rounded-full transition border ${value ? 'bg-[#69DDC9]/90 border-[#69DDC9]' : 'bg-[#0F1118] border-[#4FC1B7]/30'}`}
-          aria-pressed={value}
+          className={`relative w-12 h-6.5 h-7 rounded-full transition border ${booleanValue ? 'bg-[#69DDC9]/90 border-[#69DDC9]' : 'bg-[#0F1118] border-[#4FC1B7]/30'}`}
+          aria-pressed={booleanValue}
         >
-          <span className={`absolute top-0.5 w-5.5 w-[22px] h-[22px] rounded-full bg-white shadow transition-all ${value ? 'left-[calc(100%-26px)]' : 'left-0.5'}`} />
+          <span className={`absolute top-0.5 w-5.5 w-[22px] h-[22px] rounded-full bg-white shadow transition-all ${booleanValue ? 'left-[calc(100%-26px)]' : 'left-0.5'}`} />
         </button>
       );
     } else if (s.value_type === 'int' || typeof s.value === 'number') {
       control = (
         <input
           type="number"
-          value={value ?? ''}
+          value={inputValue}
           onChange={(e) => setVal(s.key, e.target.value === '' ? null : Number(e.target.value))}
           className="w-32 bg-[#0F1118] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#69DDC9]/70 outline-none"
         />
@@ -128,7 +137,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
     } else if (String(s.value ?? '').length > 60) {
       control = (
         <textarea
-          value={value ?? ''}
+          value={inputValue}
           onChange={(e) => setVal(s.key, e.target.value)}
           rows={2}
           className="w-full max-w-lg bg-[#0F1118] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#69DDC9]/70 outline-none"
@@ -138,7 +147,7 @@ export const AdminSystemSettingsPage: React.FC = () => {
       control = (
         <input
           type="text"
-          value={value ?? ''}
+          value={inputValue}
           onChange={(e) => setVal(s.key, e.target.value)}
           className="w-full max-w-lg bg-[#0F1118] border border-[#4FC1B7]/30 rounded-xl px-3 py-2 text-xs text-white focus:border-[#69DDC9]/70 outline-none"
         />

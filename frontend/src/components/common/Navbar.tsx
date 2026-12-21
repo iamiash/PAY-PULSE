@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Search, Bell, CheckCircle, X, Sparkles, SearchX, CreditCard as SubIcon, Wallet as WalletIcon, FileText, CheckCheck, RefreshCw, ShieldCheck, UserCheck, Cpu } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { subscriptionApi } from '../../api/subscriptionApi';
 import { walletApi } from '../../api/walletApi';
 import { useNotifications } from '../../context/NotificationContext';
@@ -12,7 +13,7 @@ const STATIC_REPORTS = [
   { name: 'Annual Subscription Analytics', path: '/reports', subtext: 'Financial Year Breakdown' },
 ];
 
-const NOTIF_CATEGORIES: { id: string; label: string; icon: any }[] = [
+const NOTIF_CATEGORIES: { id: string; label: string; icon: LucideIcon }[] = [
   { id: 'All', label: 'All', icon: Sparkles },
   { id: 'Renewal', label: 'Renewal', icon: RefreshCw },
   { id: 'Payment', label: 'Payment', icon: SubIcon },
@@ -97,7 +98,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
       }
 
       try {
-        const getMobileMethod = (walletApi as any).getMobiles ? (walletApi as any).getMobiles() : (walletApi as any).getMobile();
+        const getMobileMethod = walletApi.getMobile();
         const [cardsRes, banksRes, mobilesRes] = await Promise.all([
           walletApi.getCards().catch(() => ({ data: [] })),
           walletApi.getBanks().catch(() => ({ data: [] })),
@@ -108,7 +109,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
         const banks = banksRes.data || [];
         const mobiles = mobilesRes.data || [];
 
-        cards.forEach((card: any) => {
+        cards.forEach((card) => {
           if (card.card_title?.toLowerCase().includes(q) || card.card_type?.toLowerCase().includes(q) || q.includes('card')) {
             results.push({
               id: `card-${card.id}`,
@@ -121,7 +122,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
           }
         });
 
-        banks.forEach((bank: any) => {
+        banks.forEach((bank) => {
           if (bank.bank_name?.toLowerCase().includes(q) || q.includes('bank')) {
             results.push({
               id: `bank-${bank.id}`,
@@ -134,7 +135,7 @@ export const Navbar: React.FC<{ onSelectSubscription?: (sub: Subscription) => vo
           }
         });
 
-        mobiles.forEach((mob: any) => {
+        mobiles.forEach((mob) => {
           if (mob.provider?.toLowerCase().includes(q) || q.includes('bkash') || q.includes('mobile')) {
             results.push({
               id: `mob-${mob.id}`,
