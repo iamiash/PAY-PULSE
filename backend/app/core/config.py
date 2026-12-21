@@ -6,6 +6,7 @@ application REFUSES to start if a required secret is missing or weak.
 """
 from __future__ import annotations
 
+import ipaddress
 import os
 import secrets
 from functools import lru_cache
@@ -37,6 +38,7 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = "http://localhost:3000"
     BACKEND_URL: str = "http://localhost:8000"
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173"
+    TRUSTED_PROXY_CIDRS: str = ""
 
     # ------------------------------------------------------------- database
     # SQLite by default. Switch to PostgreSQL by setting DATABASE_URL in .env:
@@ -124,6 +126,24 @@ class Settings(BaseSettings):
         return keys
 
     # ========================================================== validation
+    @field_validator("TRUSTED_PROXY_CIDRS")
+    @classmethod
+    def _validate_trusted_proxy_cidrs(cls, value: str) -> str:
+        entries = [entry.strip() for entry in value.split(",") if entry.strip()]
+        try:
+            normalized = [str(ipaddress.ip_network(entry, strict=False)) for entry in entries]
+        except ValueError as exc:
+            raise ValueError("TRUSTED_PROXY_CIDRS must be a comma-separated list of valid IP networks") from exc
+        return ",".join(normalized)
+
+    @property
+    def trusted_proxy_networks(self) -> tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ...]:
+        return tuple(
+            ipaddress.ip_network(entry)
+            for entry in self.TRUSTED_PROXY_CIDRS.split(",")
+            if entry
+        )
+
     @field_validator("ENCRYPTION_KEY")
     @classmethod
     def _validate_fernet(cls, v: str) -> str:
