@@ -3,11 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { userApi } from '../api/userApi';
 import { useToast } from '../context/ToastContext';
+import { getApiErrorMessage } from '../utils/apiError';
 import { ChangeEmailModal } from '../components/modals/ChangeEmailModal';
 import { 
   User, Bell, Shield, Database, Camera, Trash2, 
   Lock, AlertTriangle, ShieldAlert, CheckCircle2, KeyRound, Mail
 } from 'lucide-react';
+
+type NotificationPreferences = Record<string, unknown>;
+const asRecord = (value: unknown): NotificationPreferences =>
+  typeof value === 'object' && value !== null ? value as NotificationPreferences : {};
 
 export const AccountSettings: React.FC = () => {
   const { user, updateUser, logout } = useAuth();
@@ -47,10 +52,12 @@ export const AccountSettings: React.FC = () => {
   useEffect(() => {
     userApi.notificationPreferences()
       .then((res) => {
-        const d = res.data as any;
-        if (d) setNotifCategories((prev) => {
+        const preferences = asRecord(res.data);
+        setNotifCategories((prev) => {
           const next = { ...prev };
-          Object.keys(next).forEach((k) => { if (k in d) next[k] = Boolean(d[k]); });
+          Object.keys(next).forEach((key) => {
+            if (key in preferences) next[key] = Boolean(preferences[key]);
+          });
           return next;
         });
       })
@@ -98,7 +105,7 @@ export const AccountSettings: React.FC = () => {
 
   const executeProfileUpdate = async () => {
     try {
-      const payload: any = {
+      const payload = {
         full_name: fullName.trim(),
         contact_no: contactNo.trim(),
       };
@@ -106,8 +113,8 @@ export const AccountSettings: React.FC = () => {
       updateUser(res.data);
       showToast('Profile details updated successfully!', 'success');
       setEnabledFields({ fullName: false, contactNo: false, address: false });
-    } catch (err: any) {
-      showToast(err.response?.data?.detail || 'Failed to update profile details', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to update profile details', 'error');
     } finally {
       setShowProfileSaveConfirm(false);
     }
@@ -129,8 +136,8 @@ export const AccountSettings: React.FC = () => {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmNewPassword('');
-    } catch (err: any) {
-      showToast(err.response?.data?.detail || 'Failed to update password', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to update password', 'error');
     } finally {
       setShowPasswordChangeConfirm(false);
     }
@@ -223,7 +230,7 @@ export const AccountSettings: React.FC = () => {
           return (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
+              onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 isActive
                   ? 'bg-gradient-to-r from-[#8AEADB] to-[#69DDC9] text-[#171E25] font-black shadow-md'
@@ -454,7 +461,7 @@ export const AccountSettings: React.FC = () => {
                 <input
                   type="checkbox"
                   disabled={!notifLoaded || notifSaving === item.key}
-                  checked={(notifCategories as any)[item.key]}
+                  checked={notifCategories[item.key as keyof typeof notifCategories]}
                   onChange={(e) => handleNotifToggle(item.key, e.target.checked)}
                   className="w-4 h-4 rounded border-[#4FC1B7] text-[#69DDC9] focus:ring-0 cursor-pointer accent-[#69DDC9] disabled:opacity-50"
                 />

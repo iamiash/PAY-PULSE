@@ -7,6 +7,7 @@ import { adminApi } from '../api/adminApi';
 import type { CategoryOut } from '../api/types';
 import { useToast } from '../context/ToastContext';
 import { useRealtimeRefresh } from '../hooks/useRealtimeRefresh';
+import { getApiErrorMessage } from '../utils/apiError';
 
 const getCategoryIcon = (icon: string) => {
   const v = String(icon || '').toLowerCase();
@@ -83,8 +84,8 @@ export const AdminCategories: React.FC = () => {
       setIsEditModalOpen(false);
       setEditingCategory(null);
       await fetchCategories();
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Failed to save category.', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to save category.', 'error');
     } finally {
       setSaving(false);
     }
@@ -96,10 +97,10 @@ export const AdminCategories: React.FC = () => {
     }
     setTogglingId(cat.id);
     try {
-      await adminApi.updateCategory(cat.id, { is_active: !cat.is_active } as any);
+      await adminApi.updateCategory(cat.id, { is_active: !cat.is_active });
       await fetchCategories();
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Could not toggle category.', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Could not toggle category.', 'error');
     } finally {
       setTogglingId(null);
     }
@@ -113,8 +114,8 @@ export const AdminCategories: React.FC = () => {
       showToast(`Category "${deletingCategory.name}" removed.`, 'info');
       setIsDeleteModalOpen(false);
       setDeletingCategory(null);
-    } catch (err: any) {
-      showToast(err?.response?.data?.error?.message || 'Failed to delete category.', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to delete category.', 'error');
     }
   };
 

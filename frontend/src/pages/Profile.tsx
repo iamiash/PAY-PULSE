@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { userApi } from '../api/userApi';
 import { useToast } from '../context/ToastContext';
+import { getApiErrorMessage } from '../utils/apiError';
 import { User, Mail, Phone, Calendar, Globe, DollarSign, Edit3, KeyRound, CheckCircle2, ShieldCheck, X } from 'lucide-react';
 
 export const Profile: React.FC = () => {
   const { user, updateUser } = useAuth();
+  const profileUser = user as (NonNullable<typeof user> & { country?: string; currency?: string }) | null;
   const { showToast } = useToast();
 
   const [isEditing, setIsEditing] = useState(false);
@@ -13,8 +15,8 @@ export const Profile: React.FC = () => {
   const [email, setEmail] = useState(user?.email || '');
   const [contactNo, setContactNo] = useState(user?.contact_no || '');
   const [dob, setDob] = useState(user?.dob || '');
-  const [country, setCountry] = useState((user as any)?.country || 'United States');
-  const [currency, setCurrency] = useState((user as any)?.currency || 'USD');
+  const [country, setCountry] = useState(profileUser?.country || 'United States');
+  const [currency, setCurrency] = useState(profileUser?.currency || 'USD');
 
   // Change password modal state
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -24,19 +26,20 @@ export const Profile: React.FC = () => {
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await userApi.updateProfile({
+      const payload: Parameters<typeof userApi.updateProfile>[0] & { dob?: string; country?: string; currency?: string } = {
         full_name: fullName,
         email,
         contact_no: contactNo,
         dob,
         country,
-        currency
-      } as any);
+        currency,
+      };
+      const res = await userApi.updateProfile(payload);
       updateUser(res.data);
       showToast('Profile updated successfully!', 'success');
       setIsEditing(false);
-    } catch (err: any) {
-      showToast(err.response?.data?.detail || 'Failed to update profile', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to update profile', 'error');
     }
   };
 
@@ -48,8 +51,8 @@ export const Profile: React.FC = () => {
       setShowPasswordModal(false);
       setCurrentPassword('');
       setNewPassword('');
-    } catch (err: any) {
-      showToast(err.response?.data?.detail || 'Failed to change password', 'error');
+    } catch (err: unknown) {
+      showToast(getApiErrorMessage(err) || 'Failed to change password', 'error');
     }
   };
 
@@ -127,12 +130,12 @@ export const Profile: React.FC = () => {
 
             <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
               <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><Globe className="w-3.5 h-3.5 text-[#69DDC9]" /> Country / Region</p>
-              <p className="text-sm font-black text-white">{(user as any)?.country || 'United States'}</p>
+              <p className="text-sm font-black text-white">{profileUser?.country || 'United States'}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#171E25] border border-[#4FC1B7]/20 space-y-1">
               <p className="text-[10px] uppercase font-bold text-[#B8B8AC] flex items-center gap-1.5"><DollarSign className="w-3.5 h-3.5 text-[#69DDC9]" /> Default Currency</p>
-              <p className="text-sm font-black text-[#69DDC9]">{(user as any)?.currency || 'USD ($)'}</p>
+              <p className="text-sm font-black text-[#69DDC9]">{profileUser?.currency || 'USD ($)'}</p>
             </div>
           </div>
         ) : (

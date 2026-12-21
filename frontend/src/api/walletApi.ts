@@ -9,7 +9,13 @@ import { WalletBank, WalletCard, WalletMobile } from '../types';
  * backend-synchronized fields.
  */
 
-type ApiRecord = Record<string, any>;
+type ApiRecord = Record<string, unknown>;
+
+const asRecord = (value: unknown): ApiRecord =>
+  typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as ApiRecord) : {};
+
+const asString = (value: unknown, fallback = ''): string =>
+  typeof value === 'string' ? value : fallback;
 
 type WalletBankCreatePayload = {
   bank_name: string;
@@ -82,12 +88,11 @@ type WalletMobileUpdatePayload = Partial<WalletMobile> & {
   color_hex?: string;
 };
 
-const unwrapList = <T = ApiRecord>(value: any): T[] => {
-  if (Array.isArray(value)) return value as T[];
-  if (Array.isArray(value?.items)) return value.items as T[];
-  if (Array.isArray(value?.data)) return value.data as T[];
-  if (Array.isArray(value?.results)) return value.results as T[];
-  return [];
+const unwrapList = (value: unknown): ApiRecord[] => {
+  if (Array.isArray(value)) return value.map(asRecord);
+  const response = asRecord(value);
+  const list = response.items ?? response.data ?? response.results;
+  return Array.isArray(list) ? list.map(asRecord) : [];
 };
 
 const normalizeNetwork = (network?: string) => {
@@ -124,48 +129,48 @@ const normalizeExpiry = (expiry?: string) => {
   return `${month}/${year}`;
 };
 
-const mapBank = (bank: any): WalletBank => {
-  const b = bank || {};
+const mapBank = (bankValue: unknown): WalletBank => {
+  const b = asRecord(bankValue);
   return {
     ...b,
     id: Number(b.id ?? b.wallet_id ?? 0),
-    bank_name: b.bank_name || b.label || b.name || 'Bank Account',
-    masked_account_number: b.masked_account_number || b.masked_identifier || b.masked_account || '',
-    branch_name: b.branch_name || b.branch || '',
-    routing_number: b.routing_number || b.masked_routing || b.routing || '',
+    bank_name: asString(b.bank_name ?? b.label ?? b.name, 'Bank Account'),
+    masked_account_number: asString(b.masked_account_number ?? b.masked_identifier ?? b.masked_account),
+    branch_name: asString(b.branch_name ?? b.branch),
+    routing_number: asString(b.routing_number ?? b.masked_routing ?? b.routing),
     is_primary: Boolean(b.is_primary ?? b.is_default ?? false),
-  };
+  } as WalletBank;
 };
 
-const mapCard = (card: any): WalletCard => {
-  const c = card || {};
+const mapCard = (cardValue: unknown): WalletCard => {
+  const c = asRecord(cardValue);
   return {
     ...c,
     id: Number(c.id ?? c.wallet_id ?? 0),
-    card_title: c.card_title || c.label || c.name || 'Payment Card',
-    card_type: normalizeNetwork(c.card_type || c.network),
-    card_category: c.card_category || c.category || 'Credit',
-    masked_card_number: c.masked_card_number || c.masked_identifier || c.masked_card || '',
-    expiry_date: c.expiry_date || c.expiry || '',
+    card_title: asString(c.card_title ?? c.label ?? c.name, 'Payment Card'),
+    card_type: normalizeNetwork(asString(c.card_type ?? c.network)),
+    card_category: asString(c.card_category ?? c.category, 'Credit'),
+    masked_card_number: asString(c.masked_card_number ?? c.masked_identifier ?? c.masked_card),
+    expiry_date: asString(c.expiry_date ?? c.expiry),
     is_default: Boolean(c.is_default ?? c.is_primary ?? false),
     is_primary: Boolean(c.is_primary ?? c.is_default ?? false),
-  };
+  } as WalletCard;
 };
 
-const mapMobile = (mobile: any): WalletMobile => {
-  const m = mobile || {};
+const mapMobile = (mobileValue: unknown): WalletMobile => {
+  const m = asRecord(mobileValue);
   return {
     ...m,
     id: Number(m.id ?? m.wallet_id ?? 0),
-    provider: normalizeProvider(m.provider || m.label),
-    mobile_number: m.mobile_number || m.masked_identifier || m.masked_mobile || '',
+    provider: normalizeProvider(asString(m.provider ?? m.label)),
+    mobile_number: asString(m.mobile_number ?? m.masked_identifier ?? m.masked_mobile),
     is_primary: Boolean(m.is_primary ?? m.is_default ?? false),
-  };
+  } as WalletMobile;
 };
 
 export const walletApi = {
   getBanks: async () => {
-    const response = await api.get<any[]>('/wallet/banks');
+    const response = await api.get<unknown>('/wallet/banks');
     return {
       ...response,
       data: unwrapList(response.data).map(mapBank),
@@ -184,7 +189,7 @@ export const walletApi = {
       color_hex: data.color_hex || '#14B8A6',
     };
 
-    const response = await api.post<any>('/wallet/banks', payload);
+    const response = await api.post<unknown>('/wallet/banks', payload);
     return {
       ...response,
       data: mapBank(response.data),
@@ -202,7 +207,7 @@ export const walletApi = {
       color_hex: data.color_hex,
     };
 
-    const response = await api.patch<any>(`/wallet/banks/${id}`, payload);
+    const response = await api.patch<unknown>(`/wallet/banks/${id}`, payload);
     return {
       ...response,
       data: mapBank(response.data),
@@ -214,7 +219,7 @@ export const walletApi = {
   },
 
   getCards: async () => {
-    const response = await api.get<any[]>('/wallet/cards');
+    const response = await api.get<unknown>('/wallet/cards');
     return {
       ...response,
       data: unwrapList(response.data).map(mapCard),
@@ -235,7 +240,7 @@ export const walletApi = {
       color_hex: data.color_hex || undefined,
     };
 
-    const response = await api.post<any>('/wallet/cards', payload);
+    const response = await api.post<unknown>('/wallet/cards', payload);
     return {
       ...response,
       data: mapCard(response.data),
@@ -254,7 +259,7 @@ export const walletApi = {
       color_hex: data.color_hex,
     };
 
-    const response = await api.patch<any>(`/wallet/cards/${id}`, payload);
+    const response = await api.patch<unknown>(`/wallet/cards/${id}`, payload);
     return {
       ...response,
       data: mapCard(response.data),
@@ -266,7 +271,7 @@ export const walletApi = {
   },
 
   getMobile: async () => {
-    const response = await api.get<any[]>('/wallet/mobile');
+    const response = await api.get<unknown>('/wallet/mobile');
     return {
       ...response,
       data: unwrapList(response.data).map(mapMobile),
@@ -284,7 +289,7 @@ export const walletApi = {
       color_hex: data.color_hex || undefined,
     };
 
-    const response = await api.post<any>('/wallet/mobile', payload);
+    const response = await api.post<unknown>('/wallet/mobile', payload);
     return {
       ...response,
       data: mapMobile(response.data),
@@ -302,7 +307,7 @@ export const walletApi = {
       color_hex: data.color_hex,
     };
 
-    const response = await api.patch<any>(`/wallet/mobile/${id}`, payload);
+    const response = await api.patch<unknown>(`/wallet/mobile/${id}`, payload);
     return {
       ...response,
       data: mapMobile(response.data),

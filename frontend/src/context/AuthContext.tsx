@@ -23,7 +23,7 @@ const AuthContext = createContext<AuthContextType>({
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>((tokenStorage.getUser() as any) || null);
+  const [user, setUser] = useState<User | null>(tokenStorage.getUser<User>() || null);
   const [token, setToken] = useState<string | null>(tokenStorage.getAccessToken());
   const [loading, setLoading] = useState(true);
 
@@ -52,7 +52,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             logout();
           } else {
             setUser(res.data);
-            tokenStorage.setAuth({ accessToken: token, user: res.data as any });
+            tokenStorage.setAuth({ accessToken: token, user: res.data });
           }
         })
         .catch(() => logout())
@@ -63,7 +63,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       authApi.refresh()
         .then((res) => {
           if (!active || !res.data.access_token) return;
-          tokenStorage.setAuth({ accessToken: res.data.access_token, user: res.data.user as any });
+          tokenStorage.setAuth({ accessToken: res.data.access_token, user: res.data.user });
           setUser(res.data.user);
           setToken(res.data.access_token);
         })
@@ -74,7 +74,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [token]);
 
   const login = (newToken: string, newUser: User) => {
-    tokenStorage.setAuth({ accessToken: newToken, user: newUser as any });
+    tokenStorage.setAuth({ accessToken: newToken, user: newUser });
     setToken(newToken);
     setUser(newUser);
   };
@@ -90,7 +90,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const updateUser = (updatedUser: User) => {
     setUser(updatedUser);
     const accessToken = tokenStorage.getAccessToken();
-    if (accessToken) tokenStorage.setAuth({ accessToken, user: updatedUser as any });
+    if (accessToken) tokenStorage.setAuth({ accessToken, user: updatedUser });
   };
 
   return (
