@@ -9,7 +9,6 @@ import {
   Loader2,
   LockKeyhole,
   Mail,
-  MapPin,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -63,7 +62,6 @@ export const Register: React.FC = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [contactNo, setContactNo] = useState('');
-  const [address, setAddress] = useState('');
   const [dob, setDob] = useState('');
   const [country, setCountry] = useState('Bangladesh');
   const [preferredCurrency, setPreferredCurrency] = useState('BDT');
@@ -136,7 +134,6 @@ export const Register: React.FC = () => {
         password,
         confirm_password: confirmPassword,
         contact_no: contactNo.trim() || undefined,
-        address: address.trim() || undefined,
         dob: normalizeDate(dob),
         country,
         preferred_currency: preferredCurrency,
@@ -167,7 +164,7 @@ export const Register: React.FC = () => {
   return (
     <AuthShell width="register" tone="red">
       <section className="ppa-panel" aria-labelledby="register-title">
-        <div className="ppa-panel__body ppa-scroll">
+        <div className="ppa-panel__body ppa-scroll ppa-register-body">
           <header className="ppa-panel__header">
             <h1 id="register-title" className="ppa-title">
               Create your account
@@ -240,16 +237,6 @@ export const Register: React.FC = () => {
                     </option>
                   ))}
                 </AuthSelect>
-                <div className="ppa-span-2">
-                  <AuthField
-                    id="reg-address"
-                    label="Address (optional)"
-                    value={address}
-                    onChange={setAddress}
-                    autoComplete="street-address"
-                    icon={<MapPin size={15} strokeWidth={2} />}
-                  />
-                </div>
               </div>
             </section>
 
