@@ -155,7 +155,7 @@ cp .env.example .env                                # then edit values
 python -m uvicorn app.main:app --reload             # http://127.0.0.1:8000
 ```
 
-Frontend (Node 20+):
+Frontend (Node 22.12+; matches the Vitest runtime requirement):
 
 ```bash
 cd frontend
