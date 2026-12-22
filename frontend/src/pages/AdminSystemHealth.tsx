@@ -104,6 +104,25 @@ const card = 'rounded-2xl bg-[#15171F] border border-[#4FC1B7]/20 p-5';
 const statValue = 'text-2xl font-black text-[#F1F5F9] tracking-tight';
 const label = 'text-[10px] uppercase tracking-[0.14em] font-bold text-[#8A8F9E]';
 
+
+function unwrapApiEnvelopes(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(unwrapApiEnvelopes);
+  }
+
+  if (value !== null && typeof value === 'object') {
+    const object = value as Record<string, unknown>;
+    if ('result' in object && ('ok' in object || 'at' in object)) {
+      return unwrapApiEnvelopes(object.result);
+    }
+    return Object.fromEntries(
+      Object.entries(object).map(([key, child]) => [key, unwrapApiEnvelopes(child)])
+    );
+  }
+
+  return value;
+}
+
 export const AdminSystemHealth = () => {
   const [health, setHealth] = useState<SystemHealth | null>(null);
   const [outbox, setOutbox] = useState<OutboxItem[]>([]);
@@ -115,12 +134,16 @@ export const AdminSystemHealth = () => {
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [h, o] = await Promise.all([
+      const [healthResponse, outboxResponse] = await Promise.all([
         client.get('/admin/health'),
         client.get('/admin/system/outbox', { params: { limit: 30 } }),
       ]);
-      setHealth(h.data as SystemHealth);
-      setOutbox((o.data?.items ?? []) as OutboxItem[]);
+
+      const healthPayload = unwrapApiEnvelopes(healthResponse.data);
+      const outboxPayload = unwrapApiEnvelopes(outboxResponse.data) as { items?: OutboxItem[] };
+
+      setHealth(healthPayload as SystemHealth);
+      setOutbox(outboxPayload.items ?? []);
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
@@ -141,7 +164,8 @@ export const AdminSystemHealth = () => {
   const openItem = async (name: string) => {
     try {
       const res = await client.get(`/admin/system/outbox/${encodeURIComponent(name)}`);
-      setViewer({ name: res.data.name as string, html: res.data.html as string });
+      const payload = unwrapApiEnvelopes(res.data) as { name: string; html: string };
+      setViewer({ name: payload.name, html: payload.html });
     } catch (err) {
       setError(getApiErrorMessage(err));
     }

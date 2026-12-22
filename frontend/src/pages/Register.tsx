@@ -63,8 +63,9 @@ export const Register: React.FC = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [contactNo, setContactNo] = useState('');
   const [dob, setDob] = useState('');
-  const [country, setCountry] = useState('Bangladesh');
-  const [preferredCurrency, setPreferredCurrency] = useState('BDT');
+  // Start unselected; user makes an explicit country and currency choice.
+  const [country, setCountry] = useState('');
+  const [preferredCurrency, setPreferredCurrency] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -108,6 +109,8 @@ export const Register: React.FC = () => {
     isEmailValid &&
     isPhoneValid &&
     isDobValid &&
+    Boolean(country) &&
+    Boolean(preferredCurrency) &&
     passwordMeetsBackendPolicy &&
     passwordsMatch &&
     agreeTerms;
@@ -120,6 +123,8 @@ export const Register: React.FC = () => {
       else if (!isEmailValid) showToast('Please enter a valid email address.', 'error');
       else if (!isPhoneValid) showToast('Please enter a valid contact number.', 'error');
       else if (!isDobValid) showToast('Please enter a valid Date of Birth. Age must be at least 13.', 'error');
+      else if (!country) showToast('Please choose your country.', 'error');
+      else if (!preferredCurrency) showToast('Please choose your preferred currency.', 'error');
       else if (!passwordMeetsBackendPolicy) showToast('Use a stronger password: uppercase, lowercase, number and symbol.', 'error');
       else if (!passwordsMatch) showToast('Passwords do not match.', 'error');
       else if (!agreeTerms) showToast('Please accept the Terms & Privacy Policy.', 'error');
@@ -227,7 +232,7 @@ export const Register: React.FC = () => {
                   icon={<Globe2 size={15} strokeWidth={2} />}
                 >
                   {countries.map((c) => (
-                    <option key={c}>{c}</option>
+                    <option key={c} value={c}>{c}</option>
                   ))}
                 </AuthSelect>
                 <AuthSelect id="reg-currency" label="Preferred Currency" value={preferredCurrency} onChange={setPreferredCurrency}>

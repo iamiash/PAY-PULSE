@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** Native select with a permanently floated label chip (used by Register). */
+/** Native select whose label floats on focus or after a selection. */
 export type AuthSelectProps = {
   id: string;
   label: string;
@@ -17,7 +17,14 @@ export const AuthSelect: React.FC<AuthSelectProps> = ({ id, label, value, onChan
         {icon}
       </span>
     )}
-    <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="ppa-select">
+    <select
+      id={id}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="ppa-select"
+      required
+    >
+      <option value="" disabled hidden></option>
       {children}
     </select>
     <label htmlFor={id} className="ppa-field__label">
